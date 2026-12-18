@@ -1,0 +1,63 @@
+# Paket · güvenlik duvarından kaç
+
+**[▶ Tarayıcıda oyna: numan-ak.github.io/paket](https://numan-ak.github.io/paket/)** · telefona uygulama olarak kurulur, çevrimdışı çalışır.
+
+Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. *The World's Hardest Game*'den esinlenen, sıfırdan yazılmış bir tarayıcı oyunu.
+
+![Ana menü](docs/menu.jpg)
+
+## Neler var
+
+- **25 bölüm, 5 perde.** DMZ, iç ağ, veri merkezi, çekirdek ve root. Kapılar, yanıp sönen ve dönen lazerler, ışınlanma pedleri, sırayla toplanan şifre anahtarları ve karanlıkta radarla oynanan bölümler var.
+- **Günün paketi.** Her gün tarihten üretilen yeni bir bölüm gelir ve herkes aynı bölümü oynar. Seri sayacı ve paylaşılabilir sonuç da var.
+- **Atölye.** Kendi bölümünü çizersin. Çözücü geçilebildiğini kanıtlayınca bir link alırsın ve bölüm linkin içinde taşınır.
+- **12 rozet**, yıldızlar, toplam ölüm sayacı ve rahat mod.
+- Gerçek ses kayıtları, katmanlı müzik ve titreşim. Mobilde ekranın herhangi bir yerinden sürükleyerek oynanır.
+
+![Oyun](docs/oyun.jpg)
+
+## Nasıl çalışıyor
+
+**Her bölüm kanıtlıdır.** `solver.js`, çeyrek kare ızgarada (x, y, zaman adımı, toplanan anahtarlar) durumlarını gezen bir BFS'tir. Oyuncunun hitbox'ından biraz büyük bir kutuyla oynar. Çözücü çıkışa ulaşamazsa bölüm oyuna girmez. Her bölümün "par" süresi de çözücünün en hızlı yoludur.
+
+**Zorluk ölçülüdür.** Aynı modülde bir insan modeli de var. En iyi hamleyi seçer, ama %15 olasılıkla tereddüt eder ya da fazla kayar. Her bölüm bu modelle yüzlerce kez oynatıldı. Bölümler beklenen ölüm sayısına göre sıralandı; sıra ortadan başlayıp neredeyse imkânsıza çıkar.
+
+**Günün paketi** tarihten tohumlanan bir üreticiden gelir. Bir adayın kabul edilmesi için üç koşul var:
+- normal kutuyla çözülebilmeli,
+- çok büyük bir kutuyla çözülememeli (fazla kolay olmasın),
+- insan modelinde 0,6–6 arası ölüm vermeli.
+
+İlk 90 günün sonucu önceden hesaplanıp tabloya yazıldı. Sonraki günler oyuncunun tarayıcısında üretilir.
+
+**Atölye linkleri sunucusuz çalışır.** Harita run-length ile sıkıştırılır, tehlikeler kısa bir metne çevrilir ve hepsi `#e=` ile URL'ye yazılır. Linki açan herkesin tarayıcısında çözücü bölümü yeniden kanıtlar.
+
+![Atölye](docs/atolye.jpg)
+
+## Kontroller
+
+| | |
+|---|---|
+| Hareket | ok tuşları / WASD, gamepad, mobilde ekranda sürükle |
+| Yeniden başla | R |
+| Duraklat | Esc / P |
+| Tam ekran | sağ üstteki ⛶; telefonda yatay moda kilitler |
+
+iPhone'da Safari tam ekrana izin vermez. Bunun yerine **Paylaş → Ana Ekrana Ekle** ile kurarsan Paket adres çubuğu olmadan, yatay açılır.
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `index.html` | oyun sayfası |
+| `game.js` | oyunun tamamı tek dosyada (`src/`'den derlenir) |
+| `src/` | kaynak: `core.js` kurallar, `levels.js` + `newlevels.js` bölümler, `solver.js` çözücü ve insan modeli, `daily.js` günlük üretici, `audio.js` ses, `ui.js` arayüz ve atölye |
+| `assets/` | ses kayıtları |
+| `sw.js`, `manifest.webmanifest` | çevrimdışı çalışma ve telefona kurulum |
+
+Oynamak için derleme gerekmez; klasörü herhangi bir statik sunucuyla aç (`python3 -m http.server`). Kaynağı değiştirdiysen `cd src && node build.js && mv game.js ..` ile yeniden derle; derleme her bölümü çözücüden geçirir ve çözülemeyen bölüm varsa durur.
+
+## Lisans
+
+Kod MIT lisanslı (bkz. `LICENSE`). Ses kayıtları [Kenney](https://kenney.nl) paketlerinden alındı ve CC0'dır.
+
+Tasarım ve kod: [Numan AK](https://numan-ak.github.io/)

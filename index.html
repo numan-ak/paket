@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Paket · güvenlik duvarından kaç</title>
+<meta name="description" content="Paket: tarayıcıya yakalanmadan anahtarları topla, çıkışa ulaş. 25 bölüm, günün paketi, rozetler ve kendi bölümünü yapıp linkle paylaşabildiğin atölye. Telefona uygulama olarak kurulur, çevrimdışı çalışır.">
+<meta name="theme-color" content="#020604">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paket">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paket · güvenlik duvarından kaç">
+<meta property="og:description" content="25 bölüm, günün paketi ve kendi bölümünü yapıp paylaşabildiğin atölye. Tarayıcıda oyna ya da telefona kur.">
+<meta property="og:image" content="https://numan-ak.github.io/paket/og.png">
+<meta property="og:url" content="https://numan-ak.github.io/paket/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#020604;color:#cfeee0;overflow:hidden}
+  .boot{position:fixed;inset:0;display:grid;place-items:center;font:600 14px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#2ef59a;letter-spacing:.2em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  noscript{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:15px/1.6 system-ui,sans-serif}
+</style>
+<script>window.goatcounter={no_onload:!/github\.io$/.test(location.hostname),path:function(p){return 'paket'+p.replace(/^\/paket/,'');}};
+function gcEvent(path,title){try{if(window.goatcounter&&goatcounter.count&&/github\.io$/.test(location.hostname))goatcounter.count({path:path,title:title||path,event:true});}catch(e){}}</script>
+<script data-goatcounter="https://numan-ak.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<h1 class="sr">Paket: güvenlik duvarından kaç</h1>
+<div class="boot" aria-hidden="true">PAKET</div>
+<noscript>Paket bir tarayıcı oyunu; oynamak için JavaScript'i aç.</noscript>
+<script>
+  /* the game owns the whole page here; its share links and sounds are relative to this folder */
+  window.PAKET_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+  window.__paketQueued=1;
+</script>
+<script src="game.js?v=7" defer></script>
+<script>
+  addEventListener('load',function(){var b=document.querySelector('.boot');if(b)b.remove();});
+  if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+</script>
+</body>
+</html>
