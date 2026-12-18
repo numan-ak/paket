@@ -635,7 +635,11 @@ function open(opt){if(running)return;opt=opt||{};load();dropGhosts();if(!root)bu
     document.addEventListener('gesturestart',function(e){if(running)e.preventDefault();});document.addEventListener('dblclick',function(e){if(running)e.preventDefault();});}
   landApply();fit();title();last=0;raf=requestAnimationFrame(frame);EV('acildi');
   var mh=/[#&]e=([A-Za-z0-9_-]+)/.exec(location.hash);if(mh)openShared(mh[1]);
-  if(!open.hc){open.hc=1;addEventListener('hashchange',function(){var m=/[#&]e=([A-Za-z0-9_-]+)/.exec(location.hash);if(running&&m){G=null;EDIT=null;openShared(m[1]);}});}
+  /* deep links from the portfolio card: #gunluk opens today's packet, #atolye the workshop */
+  else if(/^#(gunluk|daily)$/.test(location.hash)){startDaily();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  else if(/^#(atolye|workshop)$/.test(location.hash)){workshop();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  if(!open.hc){open.hc=1;addEventListener('hashchange',function(){if(!running)return;var m=/[#&]e=([A-Za-z0-9_-]+)/.exec(location.hash),h=location.hash;if(m){G=null;EDIT=null;openShared(m[1]);}
+    else if(/^#(gunluk|daily)$/.test(h)){leaving();G=null;EDIT=null;startDaily();}else if(/^#(atolye|workshop)$/.test(h)){workshop();}});}
   addEventListener('pointerdown',function f(){AU.unlock();AU.music(SV.opt.mus);removeEventListener('pointerdown',f,true);},true);
   if(!STANDALONE_URL&&location.hash!=='#paket')try{history.replaceState(null,'',location.pathname+location.search+'#paket');}catch(e){}}
 function refit(){landApply();fit();clearTimeout(refit.t1);clearTimeout(refit.t2);refit.t1=setTimeout(function(){landApply();fit();},180);refit.t2=setTimeout(function(){landApply();fit();},600);}
