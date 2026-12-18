@@ -917,7 +917,7 @@ function build(){
    +'<div class="pk-bot"><span class="pk-tip"></span><span class="kb"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> · <kbd>R</kbd> '+L2('yeniden','restart')+' · <kbd>Esc</kbd> '+L2('duraklat','pause')+'</span></div></div>');
   document.body.appendChild(root);cv=$('.pk-cv');cx=cv.getContext('2d');
   $('.pk-x').addEventListener('click',close);$('.pk-pause').addEventListener('click',function(){if(scr)return;pause();});$('.pk-fs').addEventListener('click',toggleFs);
-  if(!fsOk()&&!touch)$('.pk-fs').style.display='none';if(!fsOk()&&touch)$('.pk-fs').innerHTML='⟳';if(STANDALONE_URL&&!window.PAKET_EMBED)$('.pk-x').style.display='none';
+  if(!fsOk()||touch)$('.pk-fs').style.display='none';if(STANDALONE_URL&&!window.PAKET_EMBED)$('.pk-x').style.display='none';
   cv.addEventListener('pointerdown',edDown);cv.addEventListener('pointermove',edMove);addEventListener('pointerup',edUp);addEventListener('pointercancel',edUp);
   document.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});document.addEventListener('webkitfullscreenchange',function(){setTimeout(fit,60);});
   root.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;AU.play('ui');act(b.dataset.act,b.dataset.i);});
@@ -1184,7 +1184,7 @@ function edProof(){var E=EDIT.E;edMsg(L2('Çözücü çalışıyor…','The solv
     else{edMsg(L2('Çözücü çıkışa giden bir yol bulamadı: yol duvarla kapalı ya da tehlikeler fazla sıkı.','The solver found no way out: the path is walled off or the hazards are too tight.'),1);AU.play('lock');}},40);}
 function shareLevel(E){var url=shareUrl(E),txt=L2('Paket\'te bir bölüm yaptım: ','I built a level in Paket: ')+E.name+(E.proof&&E.proof.ok?' ('+diffName(E.proof.dm)+')':'')+'\n'+url;EV('atolye/paylas');
   if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){if(EDIT)edMsg(L2('Link panoya kopyalandı.','Link copied to clipboard.'));else flash(L2('Link panoya kopyalandı','Link copied'));});}
-function flash(t){var x=$('.pk-toast');x.innerHTML='<i>↗</i><span><b>'+esc(t)+'</b></span>';x.classList.add('on');setTimeout(function(){x.classList.remove('on');},1800);}
+function flash(t,ic){var x=$('.pk-toast');x.innerHTML='<i>'+(ic||'↗')+'</i><span><b>'+esc(t)+'</b></span>';x.classList.add('on');setTimeout(function(){x.classList.remove('on');},1800);}
 function playCustom(E,from){CUSTOM=toDef(E);CUSTOM.from=from;CUSTOM.E=E;EDIT=null;startLevel(CUS,true);}
 function winCustom(g){AU.play('win');BUZ([20,40,20,40,60]);var E=CUSTOM.E,from=CUSTOM.from;
   setTimeout(function(){var s=$('[data-s="clear"]');
@@ -1313,7 +1313,7 @@ function show(name){scr=name;if(!G&&!DEMO&&name)demo();root.classList.toggle('pk
   AU.muffle(!!name);if(name){var b=root.querySelector('.pk-scr.on .pk-btn.pri')||root.querySelector('.pk-scr.on .pk-btn');if(b&&!touch)setTimeout(function(){try{b.focus({preventScroll:true});}catch(e){}},60);}}
 function tile(a,ic,t,sub,cls){return '<button class="pk-tile'+(cls?' '+cls:'')+'" data-act="'+a+'" type="button"><i>'+ic+'</i><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'<small>&nbsp;</small>')+'</button>';}
 function title(){leaving();EDIT=null;if(DEMO&&DEMO.edit)DEMO=null;var s=$('[data-s="title"]'),dn=PKD.dayNo(),dd=SV.daily[dn],stk=streak(),nx=Math.min(LV.length,SV.open)-1,ac=ACT[actOf(nx)],fin=SV.open>LV.length,
-    nb=0;LV.forEach(function(_,i){if(SV.best[i])nb++;});var pct=Math.round(nb/LV.length*100),fsT=touch&&!fsEl();
+    nb=0;LV.forEach(function(_,i){if(SV.best[i])nb++;});var pct=Math.round(nb/LV.length*100),fsT=false;
   s.innerHTML='<div class="pk-hub"><div class="pk-hl"><p class="pk-logo">PAKET</p><p class="pk-tag">'+L2('Güvenlik duvarından kaç.','Escape the firewall.')+'</p>'
    +'<p class="pk-sub">'+L2('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. '+LV.length+' bölüm, 5 perde; her biri çözücüyle kanıtlandı, son perde neredeyse imkânsız.','You are a data packet. Grab every key without touching a red scanner and reach the exit. '+LV.length+' levels in 5 acts, each proven beatable by a solver; the last act is close to impossible.')+'</p>'
    +'<div class="pk-chips"><span>★ <b>'+starsAll()+'</b>/'+LV.length*3+'</span><span>Σ <b>'+SV.deaths+'</b> '+L2('ölüm','deaths')+'</span><span>🏅 <b>'+nBadges()+'</b>/'+BADGES.length+'</span></div></div>'
@@ -1364,8 +1364,7 @@ function opts(back){if(back)optBack=back;var s=$('[data-s="opts"]'),o=SV.opt;
    +sw('sfx',L2('Efekt sesleri','Sound effects'),L2('Anahtar, ölüm, kontrol noktası, kıl payı…','Keys, deaths, checkpoints, near misses…'))
    +sw('mus',L2('Müzik','Music'),L2('Bölümler zorlaştıkça katman eklenir','Layers build up as the levels get harder'))
    +sw('assist',L2('Rahat mod','Relaxed mode'),L2('Tarayıcılar %30 daha yavaş; bölüm başına en fazla 2 yıldız','Scanners 30% slower; at most 2 stars per level'))
-   +(touch?sw('land',L2('Yatay mod','Landscape mode'),L2('Telefonu dik tutsan da oyun yatay açılır','The game plays sideways even with the phone upright')):'')
-   +(fsOk()?'<button class="pk-opt" type="button" data-act="fs" role="switch" aria-checked="'+!!fsEl()+'"><span><b>'+L2('Tam ekran','Fullscreen')+'</b><small>'+L2('Telefonda oyuna başlarken otomatik açılır','Turns on by itself when you start on a phone')+'</small></span><span class="pk-sw"></span></button>':'')
+   +(fsOk()&&!touch?'<button class="pk-opt" type="button" data-act="fs" role="switch" aria-checked="'+!!fsEl()+'"><span><b>'+L2('Tam ekran','Fullscreen')+'</b><small>'+L2('Telefonda oyuna başlarken otomatik açılır','Turns on by itself when you start on a phone')+'</small></span><span class="pk-sw"></span></button>':'')
    +'</div><div class="pk-acts"><button class="pk-btn pri" data-act="optback" type="button">'+L2('Tamam','Done')+'</button></div></div>';
   show('opts');}
 /* ---------- fullscreen ---------- */
@@ -1374,13 +1373,13 @@ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElem
 var LAND=false;
 /* landscape mode: iPhone cannot lock the screen to landscape, so when the phone is held upright the game
    turns itself 90°; turning the phone sideways for real switches back to the normal layout */
-function landApply(){var want=!!(SV.opt&&SV.opt.land)&&touch&&innerHeight>innerWidth;if(want!==LAND){LAND=want;root.classList.toggle('pk-land',LAND);}
+/* phones and tablets always play sideways: held upright, the whole game turns 90° */
+function landApply(){var want=touch&&innerHeight>innerWidth;if(want!==LAND){LAND=want;root.classList.toggle('pk-land',LAND);if(LAND&&!landApply.told&&running){landApply.told=1;setTimeout(function(){flash(L2('Telefonu sola yatır','Turn your phone left'),'⟳');},600);}}
   if(LAND){root.style.width=innerHeight+'px';root.style.height=innerWidth+'px';root.style.left=innerWidth+'px';}else{root.style.width=root.style.height=root.style.left='';}}
-function toggleLand(){SV.opt.land=!SV.opt.land;save();landApply();setTimeout(fit,60);if(SV.opt.land)flash(innerHeight>innerWidth?L2('Yatay mod açık · telefonu sola yatır','Landscape on · turn your phone left'):L2('Yatay mod açık','Landscape on'));}
 var STANDALONE=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
 function lockLand(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}catch(e){}}
 /* fullscreen on a phone also turns the game sideways; where the browser has no fullscreen (iPhone Safari) it explains the home-screen app instead */
-function toggleFs(){if(!fsOk()){toggleLand();if(scr==='title')title();else if(scr==='opts')opts();return;}try{if(fsEl()){try{screen.orientation.unlock();}catch(e){}(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+function toggleFs(){if(!fsOk())return;try{if(fsEl()){try{screen.orientation.unlock();}catch(e){}(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
   else{var p=(root.requestFullscreen||root.webkitRequestFullscreen).call(root,{navigationUI:'hide'});if(p&&p.then)p.then(function(){if(touch)lockLand();}).catch(function(){});else if(touch)setTimeout(lockLand,200);}}catch(e){}}
 function autoFs(){if(touch&&fsOk()&&!fsEl())toggleFs();}
 function fsHint(){var s=$('[data-s="fsh"]'),back=G&&!G.won?'resume':'title';s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('TAM EKRAN','FULLSCREEN')+'</small>'+L2('Paket\'i uygulama olarak kur','Install Paket as an app')+'</p>'
