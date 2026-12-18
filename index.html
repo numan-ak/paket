@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Paket · güvenlik duvarından kaç</title>
 <meta name="description" content="Paket: tarayıcıya yakalanmadan anahtarları topla, çıkışa ulaş. 25 bölüm, günün paketi, rozetler ve kendi bölümünü yapıp linkle paylaşabildiğin atölye. Telefona uygulama olarak kurulur, çevrimdışı çalışır.">
 <meta name="theme-color" content="#020604">
@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#020604;color:#cfeee0;overflow:hidden}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:none}
+  html,body{margin:0;position:fixed;inset:0;width:100%;height:100%;background:#020604;color:#cfeee0;overflow:hidden;overscroll-behavior:none}
   .boot{position:fixed;inset:0;display:grid;place-items:center;font:600 14px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#2ef59a;letter-spacing:.2em}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   noscript{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:15px/1.6 system-ui,sans-serif}
@@ -42,7 +43,7 @@ function gcEvent(path,title){try{if(window.goatcounter&&goatcounter.count&&/gith
   window.PAKET_URL=location.origin+location.pathname.replace(/index\.html$/,'');
   window.__paketQueued=1;
 </script>
-<script src="game.js?v=7" defer></script>
+<script src="game.js?v=8" defer></script>
 <script>
   addEventListener('load',function(){var b=document.querySelector('.boot');if(b)b.remove();});
   if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
