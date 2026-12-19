@@ -5,6 +5,7 @@ var L=PK.L,O=PK.O,R=PK.R,SP=PK.SP,D=PK.D,Z=PK.Z,RZ=PK.RZ;
 function cols(xs,y0,y1,p,alt){return xs.map(function(x,i){return L(x,y0,x,y1,p,alt?(i%2?.5:0):i/xs.length);});}
 function rows(ys,x0,x1,p,alt){return ys.map(function(y,i){return L(x0,y,x1,y,p,alt?(i%2?.5:0):i/ys.length);});}
 var NEWL=(typeof NEW!=='undefined')?NEW:require('./newlevels.js');
+var NEWL2=(typeof NEW2!=='undefined')?NEW2:require('./newlevels2.js');
 var ALL=[
 {name:['El sıkışma','Handshake'],tip:['Her sütun kendi ritminde. Anahtar en üstte.','Every column keeps its own beat. The key is at the top.'],P:2.5,
  map:[
@@ -332,14 +333,19 @@ var ALL=[
 
 ];
 /* easiest → hardest, ranked by the solver: how much extra hitbox a level tolerates and how slow a packet can still clear it */
-ALL=ALL.concat(NEWL);
+ALL=ALL.concat(NEWL).concat(NEWL2);
 /* five acts of five; each act brings in a mechanic. sp = scanner speed in 16ths (lower = faster), tuned with the human model */
-var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data centre'],['Çekirdek','Kernel'],['Root','Root']];
-var ORDER=[['Packet loss',14],['Port scan',12],['Turnstile',10],['Handshake',14],['Cage',16],
-  ['Pillars',13],['Firewall',16],['Traffic',10],['Zero-day',10],['Port knocking',16],
-  ['Laser grid',6],['Crossfire',10],['Wave',8],['Radar',14],['Vault',12],
-  ['Snake',10],['Orbit',14],['Cipher',10],['Tunnel',12],['Clock',10],
-  ['Privilege',11],['Spiral',10],['Blackout',12],['Mirror',13],['Root',10]];
+var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data centre'],['Bulut','Cloud'],['Çekirdek','Kernel'],['Karanlık ağ','Darknet'],['Root','Root'],['Sıfır noktası','Ground zero']];
+/* 40 levels, eight acts of five, ordered by the human model's expected deaths (dark levels count double):
+   1.8 at the start, about 80 at the end, never easier than the level before. sp = scanner speed in 16ths (lower = faster). */
+var ORDER=[['Handshake',9],['Port scan',5],['Turnstile',9],['Laser grid',5],['Laser maze',10],
+  ['Firewall',9],['Relay',7],['Wave',8],['Cage',10],['Packet loss',8],
+  ['Zero-day',8],['Port knocking',6],['Traffic',6],['Pillars',10],['Orbit',14],
+  ['Gears',10],['Clock tower',6],['Crossfire',7],['Symmetry',6],['Black hole',10],
+  ['Snake',9],['Gatekeeper',10],['Clock',10],['Radar',12],['Cipher',8],
+  ['Meltdown',8],['Spiral',10],['Tunnel',11],['Vault',7],['Conveyor',7],
+  ['Lockdown',5],['Static',7],['Root',10],['Privilege',10],['Blackout',10],
+  ['Mirror',11],['Shadow cipher',5],['Echo',9],['Kernel panic',6],['Doomsday',11]];
 return ORDER.map(function(o,i){var d=ALL.filter(function(x){return x.name[1]===o[0];})[0];if(!d)throw new Error('missing '+o[0]);return Object.assign({},d,{sp:o[1]/16,act:Math.floor(i/5),actName:ACTS[Math.floor(i/5)]});});
 })();
 if(typeof module!=='undefined')module.exports=PK_LEVELS;

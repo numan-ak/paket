@@ -4,5 +4,5 @@ function dailyTable(){var fs=require('fs'),t=[];try{JSON.parse(fs.readFileSync('
 var fs=require('fs'),solve=require('./solver.js'),LV=require('./levels.js');
 var par=(process.env.FAST?LV.map(function(){return 10;}):null)||LV.map(function(d,i){var r=solve(d);if(!r.ok)throw new Error('level '+(i+1)+' is not solvable');return r.time;});
 var out='/* Paket · a firewall-escape game by Numan AK · inspired by The World\'s Hardest Game */\n(function(){\n'
- +fs.readFileSync('core.js','utf8')+'\n'+fs.readFileSync('newlevels.js','utf8')+'\n'+fs.readFileSync('levels.js','utf8')+'\n'+fs.readFileSync('audio.js','utf8')+'\n'+fs.readFileSync('solver.js','utf8')+'\n'+fs.readFileSync('daily.js','utf8')+'\nvar PK_DAILY='+JSON.stringify(dailyTable())+';\nvar PK_PAR='+JSON.stringify(par)+';\n'+fs.readFileSync('ui.js','utf8')+'\n})();\n';
+ +fs.readFileSync('core.js','utf8')+'\n'+fs.readFileSync('newlevels.js','utf8')+'\n'+fs.readFileSync('newlevels2.js','utf8')+'\n'+fs.readFileSync('levels.js','utf8')+'\n'+fs.readFileSync('audio.js','utf8')+'\n'+fs.readFileSync('solver.js','utf8')+'\n'+fs.readFileSync('daily.js','utf8')+'\nvar PK_DAILY='+JSON.stringify(dailyTable())+';\nvar PK_PAR='+JSON.stringify(par)+';\n'+fs.readFileSync('ui.js','utf8')+'\n})();\n';
 fs.writeFileSync('game.js',out);console.log('game.js',out.length,'bytes · par',par.join(' '));
