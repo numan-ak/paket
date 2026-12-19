@@ -196,6 +196,278 @@ return [
 ];})();
 if(typeof module!=='undefined')module.exports=NEW;
 
+/* fifteen more, for the hard half of the game. Each one mixes the mechanics the earlier acts taught
+   (ordered keys, pads, darkness, gates, lasers) into a single idea, in the spirit of Cipher, Tunnel,
+   Blackout and Root. All are checked by the solver when the game is built. */
+var NEW2=(function(){var L=PK.L,O=PK.O,R=PK.R,SP=PK.SP,D=PK.D,Z=PK.Z,RZ=PK.RZ;
+function cols(xs,y0,y1,p,alt,ph0){return xs.map(function(x,i){return L(x,y0,x,y1,p,(ph0||0)+(alt?(i%2?.5:0):i/xs.length));});}
+function rows(ys,x0,x1,p,alt,ph0){return ys.map(function(y,i){return L(x0,y,x1,y,p,(ph0||0)+(alt?(i%2?.5:0):i/ys.length));});}
+return [
+
+/* 1 · Echo: six rooms joined only by pads; the numbered keys send you back and forth between them */
+{name:['Yankı','Echo'],tip:['Odalar sadece pedlerle bağlı. Anahtarlar sırayla, odalar arasında gidip gelerek.','The rooms are joined only by pads. Keys in order, hopping back and forth.'],P:5,
+ map:[
+ '####################',
+ '#SS...#....#.......#',
+ '#SS...#.2..#....1..#',
+ '#SS...#....#.......#',
+ '#SS...#....#.......#',
+ '####################',
+ '#.....#....#.....EE#',
+ '#..3..#....#.....EE#',
+ '#.....#..4.#.....EE#',
+ '#.....#....#.....EE#',
+ '####################',
+ '####################'],
+ tp:[[5,4,7,1],[10,4,12,1],[18,4,1,9],[5,9,7,9],[10,9,12,9]],
+ hz:[cols([8,10],1,4,2.5,true),rows([2,3],13,18,2.5,true),O(15.5,2.5,1.6,2.5,0,1),cols([2,4],6,9,1.25,true),rows([6,8],7,10,2.5,true),cols([13,15],6,9,1.25,true,.25)]},
+
+/* 2 · Shadow cipher: the numbered keys of Cipher, in the dark */
+{name:['Gölge şifre','Shadow cipher'],tip:['Karanlıkta sıralı anahtarlar. Radar her saniye tarayıcıları gösterir.','Ordered keys in the dark. The radar shows the scanners every second.'],P:5,dark:true,
+ map:[
+ '####################',
+ '#SS.............1.E#',
+ '#SS...............E#',
+ '#SS.......3.......E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS.......2.......E#',
+ '#SS...............E#',
+ '#SS.4.............E#',
+ '####################',
+ '####################'],
+ hz:[cols([5,7,9,11,13,15,17],1,9,2.5,true),O(10,5,2.4,5,0,1),O(10,5,2.4,5,.5,1)]},
+
+/* 3 · Gatekeeper: a corridor of crushing gates with a scanner pacing every chamber, World's-Hardest style */
+{name:['Bekçi','Gatekeeper'],tip:['Her odada bir bekçi, her odanın kapısı ayrı ritimde. Odada bekle, kapı açılınca geç.','A guard in every room, every gate on its own beat. Wait in the room, cross when the gate opens.'],P:5,
+ map:[
+ '####################',
+ '####################',
+ '####################',
+ '#SS..............EE#',
+ '#SS....k.......k.EE#',
+ '#SS..............EE#',
+ '#SS........k.....EE#',
+ '#SS..............EE#',
+ '####################',
+ '####################',
+ '####################',
+ '####################'],
+ hz:[D(5,3,1,5,2.5,0,.4,0),D(9,3,1,5,2.5,0,.4,.3),D(13,3,1,5,2.5,0,.4,.6),
+     L(6,3,8,3,1.25,0),L(8,7,6,7,1.25,0),L(10,3,10,7,1.25,0),L(12,7,12,3,1.25,.5),L(14,3,16,7,2.5,0),L(16,3,14,7,2.5,.5)]},
+
+/* 4 · Laser maze: four turning lasers, one per quarter; the safe slices keep moving */
+{name:['Lazer labirenti','Laser maze'],tip:['Dört dönen lazer. Güvenli dilim sürekli yer değiştirir.','Four turning lasers. The safe slice keeps moving.'],P:5,
+ map:[
+ '####################',
+ '#SS...............E#',
+ '#SS...k...........E#',
+ '#SS...............E#',
+ '#SS.........k.....E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS.....k.........E#',
+ '#SS...............E#',
+ '#SS.............k.E#',
+ '####################',
+ '####################'],
+ hz:[RZ(6.5,3,2.4,5,0,1,2),RZ(13.5,3,2.4,5,.25,-1,2),RZ(6.5,7,2.4,5,.5,-1,2),RZ(13.5,7,2.4,5,.75,1,2)]},
+
+/* 5 · Gears: three rings of scanners turning against each other around the keys */
+{name:['Çark','Gears'],tip:['Üç çark birbirine ters döner. Dişlerin arasından geç.','Three gears turn against each other. Slip between the teeth.'],P:5,
+ map:[
+ '####################',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS....k....k....kE#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '####################',
+ '####################'],
+ hz:[SP(7,4,[1.2,2.4],5,0,3,1),SP(12,4,[1.2,2.4],5,.17,3,-1),SP(17,4,[1.2],5,0,2,1),rows([7,8],3,18,2.5,true)]},
+
+/* 6 · Conveyor: a long gauntlet of close columns in a travelling wave, one checkpoint halfway */
+{name:['Konveyör','Conveyor'],tip:['Sütunlar dalga gibi akar. Ortadaki yeşil bölge kontrol noktası.','The columns move like a wave. The green strip halfway is a checkpoint.'],P:5,
+ map:[
+ '####################',
+ '####################',
+ '####################',
+ '#SS.......CC......E#',
+ '#SS.......CC......E#',
+ '#SS...k...CC...k..E#',
+ '#SS.......CC......E#',
+ '#SS.......CC......E#',
+ '####################',
+ '####################',
+ '####################',
+ '####################'],
+ hz:[[3,4,5,6,7,8,9].map(function(x,i){return L(x,3,x,7,2.5,i*.25);}),[12,13,14,15,16,17].map(function(x,i){return L(x,7,x,3,2.5,i*.25);})]},
+
+/* 7 · Black hole: a spiral in the dark, the key at its centre */
+{name:['Kara delik','Black hole'],tip:['Karanlıkta bir sarmal. Anahtar tam merkezde, kollar ters yönde.','A spiral in the dark. The key sits at its heart; the arms turn both ways.'],P:5,dark:true,
+ map:[
+ '####################',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS.....k......EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '##SS............EE##',
+ '####################',
+ '####################'],
+ hz:[SP(9,5,[1,2,3,4],5,0,2,1),SP(9,5,[1.5,2.5,3.5],5,.25,1,-1)]},
+
+/* 8 · Static: blinking laser rows in the dark; only the warning lines and the radar tell you when */
+{name:['Parazit','Static'],tip:['Karanlıkta yanıp sönen lazer satırları. Kesikli çizgi: ateşlenmek üzere.','Blinking laser rows in the dark. A dashed line: about to fire.'],P:5,dark:true,
+ map:[
+ '####################',
+ '####################',
+ '#SS..............EE#',
+ '#SS..k...........EE#',
+ '#SS..............EE#',
+ '#SS.........k....EE#',
+ '#SS..............EE#',
+ '#SS.....k........EE#',
+ '#SS..............EE#',
+ '#SS...........k..EE#',
+ '####################',
+ '####################'],
+ hz:[[2,3,4,5,6,7,8,9].map(function(y,i){return Z(3,y,16,y,2.5,0,.32,i*.25);}),[6,10,14].map(function(x,i){return L(x,2,x,9,2.5,i%2?.5:0);})]},
+
+/* 9 · Relay: pads drop you into moving lanes; the landing is the hard part */
+{name:['Röle','Relay'],tip:['Pedler seni şeritlerin ortasına bırakır. İnmeden önce zamanla.','The pads drop you in the middle of the lanes. Time it before you step on.'],P:5,
+ map:[
+ '####################',
+ '#SS..#.....#......E#',
+ '#SS..#..k..#......E#',
+ '#SS..#.....#......E#',
+ '#SS..#.....#..k...E#',
+ '#SS..#.....#......E#',
+ '#SS..#.....#......E#',
+ '#SS..#..k..#......E#',
+ '#SS..#.....#......E#',
+ '#SS..#.....#......E#',
+ '####################',
+ '####################'],
+ tp:[[4,2,6,5],[10,8,12,1],[4,8,6,9],[10,2,12,9]],
+ hz:[rows([2,4,6,8],6,10,1.25,true),cols([13,15,17],1,9,2.5,true),L(12,5,18,5,2.5,0)]},
+
+/* 10 · Lockdown: ordered keys behind gates; each gate is open only while the next key is reachable */
+{name:['Karantina','Lockdown'],tip:['Sıralı anahtarlar kapıların ardında. Kapılar sırayla açılır, sıra senden beklemez.','Ordered keys behind gates. The gates open in turn and will not wait for you.'],P:5,
+ map:[
+ '####################',
+ '#SS..............1.#',
+ '#SS................#',
+ '#SS..3.....2.......#',
+ '#SS................#',
+ '#SS................#',
+ '#SS................#',
+ '#SS........4.......#',
+ '#SS..............EE#',
+ '#SS..............EE#',
+ '####################',
+ '####################'],
+ hz:[D(8,1,1,9,5,0,.45,0),D(14,1,1,9,5,0,.45,.5),cols([4,6],1,9,2.5,true),O(11,5,2,2.5,0,1),O(11,5,2,2.5,.5,1),rows([3,6],15,18,1.25,true)]},
+
+/* 11 · Clock tower: three laser hands of different speeds over a field of patrols */
+{name:['Saat kulesi','Clock tower'],tip:['Üç ibre farklı hızda döner. Hepsinin dışında kalan anı bul.','Three hands turn at different speeds. Find the moment you are clear of all of them.'],P:5,
+ map:[
+ '####################',
+ '#SS...............E#',
+ '#SS.k.....k.......E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS.............k.E#',
+ '####################',
+ '####################'],
+ hz:[RZ(10,5,4.2,5,0,1,1),RZ(10,5,3,2.5,.5,-1,1),RZ(10,5,1.6,1.25,0,1,1),cols([4,16],1,9,2.5,true)]},
+
+/* 12 · Symmetry: two mirrored halves; every scanner has a twin running the other way */
+{name:['Simetri','Symmetry'],tip:['İki yarı birbirinin aynası, tarayıcılar ters yönde. Ortada buluşma.','Two halves mirror each other, the scanners run opposite ways. Meet in the middle.'],P:5,
+ map:[
+ '####################',
+ '#SS......##......CC#',
+ '#........##........#',
+ '#..k.....##.....k..#',
+ '#........##........#',
+ '#..................#',
+ '#..................#',
+ '#........##........#',
+ '#..k.....##.....k..#',
+ '#........##........#',
+ '#........EE........#',
+ '####################'],
+ hz:[rows([2,4,7,9],1,8,2.5,true),rows([2,4,7,9],11,18,2.5,true,.5),L(9,5,10,5,1.25,0),L(10,6,9,6,1.25,0),cols([4,15],1,10,2.5,true)]},
+
+/* 13 · Meltdown: everything at once; two checkpoints and nowhere to rest between them */
+{name:['Erime','Meltdown'],tip:['Her şey bir arada. İki kontrol noktası, aralarında nefes yok.','Everything at once. Two checkpoints and no breath between them.'],P:5,
+ map:[
+ '####################',
+ '#SS....#.....CC....#',
+ '#SS....#..k..CC..k.#',
+ '#SS....#.....CC....#',
+ '#SS..........CC....#',
+ '#######......#######',
+ '#..CC..#..........E#',
+ '#.kCC..#....k.....E#',
+ '#..CC.............E#',
+ '#..CC..#..........E#',
+ '####################',
+ '####################'],
+ tp:[[18,4,1,9]],
+ hz:[cols([3,5],1,4,1.25,true),D(7,4,1,1,2.5,0,.45,0),rows([1,2,3,4],8,12,2.5,true),O(16.5,2.5,1.3,2.5,0,1),O(16.5,2.5,1.3,2.5,.5,1),
+     cols([1,5],6,9,1.25,true),D(7,8,1,1,2.5,0,.45,.5),Z(8,6,17,6,2.5,0,.35,0),Z(8,9,17,9,2.5,0,.35,.5),SP(13,7.5,[1.2],2.5,0,2,-1),cols([9,16],6,9,1.25,true)]},
+
+/* 14 · Kernel panic: dark, pads and ordered keys together; the map is learned by dying */
+{name:['Çekirdek paniği','Kernel panic'],tip:['Karanlık, pedler ve sıralı anahtarlar. Harita ölerek öğrenilir.','Dark, pads and ordered keys. You learn the map by dying.'],P:5,dark:true,
+ map:[
+ '####################',
+ '#SS...#....#......E#',
+ '#SS...#..2.#......E#',
+ '#SS...#....#......E#',
+ '#SS...#....#..3...E#',
+ '########..##########',
+ '#.....#....#.......#',
+ '#..1..#....#...4...#',
+ '#.....#....#.......#',
+ '#.....#....#.......#',
+ '####################',
+ '####################'],
+ tp:[[5,4,1,6],[5,9,7,6],[10,9,12,9],[18,9,12,1]],
+ hz:[cols([3,5],6,9,1.25,true),rows([1,3],7,10,1.25,true),L(8,6,10,9,2.5,0),O(15,7.5,1.5,2.5,0,1),O(15,7.5,1.5,2.5,.5,1),cols([13,15,17],1,4,1.25,true)]},
+
+/* 15 · Doomsday: the last level. A ring of turning lasers around ordered keys, scanners in every gap, a dark exit lane */
+{name:['Kıyamet','Doomsday'],tip:['Son bölüm. Sıralı anahtarlar, dönen lazerler, her boşlukta bir tarayıcı.','The last level. Ordered keys, turning lasers, a scanner in every gap.'],P:5,
+ map:[
+ '####################',
+ '#SS...............E#',
+ '#SS..1.........2..E#',
+ '#SS.......5.......E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS...............E#',
+ '#SS..4.........3..E#',
+ '#SS...............E#',
+ '####################',
+ '####################'],
+ hz:[RZ(10,5,3.6,5,0,1,3),RZ(10,5,1.6,2.5,0,-1,2),SP(5,2,[1],2.5,0,2,1),SP(15,2,[1],2.5,.25,2,-1),SP(5,8,[1],2.5,.5,2,-1),SP(15,8,[1],2.5,.75,2,1),cols([3,17],1,9,1.25,true)]}
+
+];})();
+if(typeof module!=='undefined')module.exports=NEW2;
+
 /* Paket levels. Map: # wall, . floor, S start, C checkpoint, E exit, k key. 20 x 12 tiles.
    Every hazard period must divide the level period P, and P must be a multiple of 0.078125 s (solver grid). */
 var PK_LEVELS=(function(){
@@ -203,6 +475,7 @@ var L=PK.L,O=PK.O,R=PK.R,SP=PK.SP,D=PK.D,Z=PK.Z,RZ=PK.RZ;
 function cols(xs,y0,y1,p,alt){return xs.map(function(x,i){return L(x,y0,x,y1,p,alt?(i%2?.5:0):i/xs.length);});}
 function rows(ys,x0,x1,p,alt){return ys.map(function(y,i){return L(x0,y,x1,y,p,alt?(i%2?.5:0):i/ys.length);});}
 var NEWL=(typeof NEW!=='undefined')?NEW:require('./newlevels.js');
+var NEWL2=(typeof NEW2!=='undefined')?NEW2:require('./newlevels2.js');
 var ALL=[
 {name:['El sıkışma','Handshake'],tip:['Her sütun kendi ritminde. Anahtar en üstte.','Every column keeps its own beat. The key is at the top.'],P:2.5,
  map:[
@@ -530,14 +803,19 @@ var ALL=[
 
 ];
 /* easiest → hardest, ranked by the solver: how much extra hitbox a level tolerates and how slow a packet can still clear it */
-ALL=ALL.concat(NEWL);
+ALL=ALL.concat(NEWL).concat(NEWL2);
 /* five acts of five; each act brings in a mechanic. sp = scanner speed in 16ths (lower = faster), tuned with the human model */
-var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data centre'],['Çekirdek','Kernel'],['Root','Root']];
-var ORDER=[['Packet loss',14],['Port scan',12],['Turnstile',10],['Handshake',14],['Cage',16],
-  ['Pillars',13],['Firewall',16],['Traffic',10],['Zero-day',10],['Port knocking',16],
-  ['Laser grid',6],['Crossfire',10],['Wave',8],['Radar',14],['Vault',12],
-  ['Snake',10],['Orbit',14],['Cipher',10],['Tunnel',12],['Clock',10],
-  ['Privilege',11],['Spiral',10],['Blackout',12],['Mirror',13],['Root',10]];
+var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data centre'],['Bulut','Cloud'],['Çekirdek','Kernel'],['Karanlık ağ','Darknet'],['Root','Root'],['Sıfır noktası','Ground zero']];
+/* 40 levels, eight acts of five, ordered by the human model's expected deaths (dark levels count double):
+   1.8 at the start, about 80 at the end, never easier than the level before. sp = scanner speed in 16ths (lower = faster). */
+var ORDER=[['Handshake',9],['Port scan',5],['Turnstile',9],['Laser grid',5],['Laser maze',10],
+  ['Firewall',9],['Relay',7],['Wave',8],['Cage',10],['Packet loss',8],
+  ['Zero-day',8],['Port knocking',6],['Traffic',6],['Pillars',10],['Orbit',14],
+  ['Gears',10],['Clock tower',6],['Crossfire',7],['Symmetry',6],['Black hole',10],
+  ['Snake',9],['Gatekeeper',10],['Clock',10],['Radar',12],['Cipher',8],
+  ['Meltdown',8],['Spiral',10],['Tunnel',11],['Vault',7],['Conveyor',7],
+  ['Lockdown',5],['Static',7],['Root',10],['Privilege',10],['Blackout',10],
+  ['Mirror',11],['Shadow cipher',5],['Echo',9],['Kernel panic',6],['Doomsday',11]];
 return ORDER.map(function(o,i){var d=ALL.filter(function(x){return x.name[1]===o[0];})[0];if(!d)throw new Error('missing '+o[0]);return Object.assign({},d,{sp:o[1]/16,act:Math.floor(i/5),actName:ACTS[Math.floor(i/5)]});});
 })();
 if(typeof module!=='undefined')module.exports=PK_LEVELS;
@@ -782,7 +1060,7 @@ var PKD=(function(){
 if(typeof module!=='undefined')module.exports=PKD;
 
 var PK_DAILY=[2,7,4,10,9,16,20,5,16,7,14,3,33,41,17,30,42,11,24,1,1,48,16,11,21,8,30,21,6,22,9,19,6,18,40,25,27,9,7,29,28,8,32,12,1,34,18,27,17,12,3,3,34,7,19,1,24,32,62,5,1,1,19,28,19,27,2,15,8,4,28,9,1,2,1,27,37,36,8,3,12,1,26,5,4,11,8,2,3,3];
-var PK_PAR=[6.25,8.91,12.58,5.47,6.25,9.22,8.52,7.34,6.56,10.08,8.36,10.08,5.39,10.78,8.91,15.55,7.73,14.84,14.38,15.47,18.98,10.94,10.47,16.02,21.8];
+var PK_PAR=[8.52,10,13.2,8.05,10.78,9.22,9.45,5.39,7.66,7.03,8.13,8.91,7.97,13.2,7.73,9.77,9.14,9.69,14.77,8.13,16.41,8.44,15.47,9.69,17.5,17.97,10.94,14.14,10.94,10.86,17.42,9.3,21.8,22.03,16.64,18.44,20.55,18.83,21.02,20.7];
 /* Paket: overlay, rendering, input, menus. Opened with window.Paket.open() */
 (function(){
 var SFXBASE=window.PAKET_URL?'./assets/':(/github\.io$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numan-ak.github.io/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
@@ -799,18 +1077,26 @@ var SFX=function(n,a){try{if(window.sfx&&window.sfx[n])window.sfx[n](a);}catch(e
 var BUZ=function(p){try{if(window.fxBuzz)window.fxBuzz(p);}catch(e){}};
 var EV=function(n){try{if(window.gcEvent)window.gcEvent('oyun/'+n);}catch(e){}};
 /* ---------- saved progress ---------- */
-var KEY='paket.v4',SV;
-/* five acts: colour theme and the mechanic each one introduces */
-var ACT=[{c:'46,245,154',f:['#081a13','#0b2219'],n:['DMZ','DMZ'],m:['Tarayıcılar, yörüngeler, kontrol noktaları.','Scanners, orbits and checkpoints.']},
- {c:'63,210,255',f:['#071722','#0a1d2b'],n:['İç ağ','Internal network'],m:['Güvenlik kapıları: belirli aralıklarla açılır. Kapanırken içinde kalırsan ezilirsin.','Security gates open on a timer. Be inside one as it shuts and you are crushed.']},
+var KEY='paket.v5',SV;
+/* v4 saves are kept: stars and times move to the same level by name, since the order changed when the game grew to 40 */
+var V4ORDER=['Packet loss','Port scan','Turnstile','Handshake','Cage','Pillars','Firewall','Traffic','Zero-day','Port knocking','Laser grid','Crossfire','Wave','Radar','Vault','Snake','Orbit','Cipher','Tunnel','Clock','Privilege','Spiral','Blackout','Mirror','Root'];
+function migrate(){var o;try{o=JSON.parse(localStorage.getItem('paket.v4')||'');}catch(e){o=null;}if(!o||!o.best)return null;
+  var best={},far=-1;Object.keys(o.best).forEach(function(k){var nm=V4ORDER[+k];if(!nm)return;for(var i=0;i<LV.length;i++)if(LV[i].name[1]===nm){best[i]=o.best[k];if(i>far)far=i;}});
+  o.best=best;o.open=Math.max(1,Math.min(LV.length,far+2));o.acts={};o.parHit=0;return o;}
+/* eight acts: colour theme and the mechanic each one introduces */
+var ACT=[{c:'46,245,154',f:['#081a13','#0b2219'],n:['DMZ','DMZ'],m:['Tarayıcılar, yörüngeler, kontrol noktaları. Isınma bitti.','Scanners, orbits and checkpoints. The warm-up is over.']},
+ {c:'63,210,255',f:['#071722','#0a1d2b'],n:['İç ağ','Internal network'],m:['Güvenlik kapıları açılıp kapanır. Kapanırken içinde kalırsan ezilirsin.','Security gates open and shut. Be inside one as it closes and you are crushed.']},
  {c:'255,181,71',f:['#1a1408','#221a0b'],n:['Veri merkezi','Data centre'],m:['Lazerler: yanıp sönenler kesikli çizgiyle uyarır, dönenler hiç durmaz.','Lasers: blinking ones warn with a dashed line, rotating ones never stop.']},
- {c:'181,140,255',f:['#140d22','#1a1230'],n:['Çekirdek','Kernel'],m:['Işınlanma pedleri odaları birbirine bağlar. Numaralı anahtarlar sırayla alınır.','Teleport pads link the rooms. Numbered keys must be taken in order.']},
- {c:'255,92,122',f:['#1a0a0e','#230e13'],n:['Root','Root'],m:['Karanlık ağ: yalnızca paketin çevresi görünür, radar tarayıcıları kısaca gösterir.','The dark network: you only see around the packet; the radar flashes the scanners.']}];
+ {c:'120,170,255',f:['#0b1022','#10162c'],n:['Bulut','Cloud'],m:['Işınlanma pedleri odaları bağlar; numaralı anahtarlar sırayla alınır.','Teleport pads link the rooms; numbered keys are taken in order.']},
+ {c:'181,140,255',f:['#140d22','#1a1230'],n:['Çekirdek','Kernel'],m:['Mekanikler artık birbirine karışıyor. Her bölüm tek bir fikir.','The mechanics start to mix. Every level is one idea.']},
+ {c:'255,120,220',f:['#1c0a19','#250e21'],n:['Karanlık ağ','Darknet'],m:['Işıklar sık sık söner. Haritayı ölerek öğrenirsin.','The lights go out more often. You learn the map by dying.']},
+ {c:'255,92,122',f:['#1a0a0e','#230e13'],n:['Root','Root'],m:['Hata payı yok. Ritmi ezberle, sonra güven.','No margin left. Learn the rhythm, then trust it.']},
+ {c:'255,236,160',f:['#1a1708','#221e0b'],n:['Sıfır noktası','Ground zero'],m:['Son beş bölüm. Neredeyse imkânsız; neredeyse.','The last five. Nearly impossible; nearly.']}];
 function actOf(i){return DEF(i).act||0;}
 function tierOf(i){return actOf(i);}
 var TIERS=ACT.map(function(a){return a.n;});
 var touch=matchMedia('(pointer:coarse)').matches;
-function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(!SV||!SV.best)SV={open:1,best:{},deaths:0};
+function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(!SV||!SV.best){SV=migrate()||{open:1,best:{},deaths:0};if(SV.best&&Object.keys(SV.best).length)try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}}
   var site=!window.sfx||window.sfx.enabled();SV.opt=SV.opt||{sfx:site,mus:site,assist:false};SV.acts=SV.acts||{};SV.daily=SV.daily||{};SV.near=SV.near||0;if(!SV.badges){SV.badges={};badges(true);}AU.set('sfx',SV.opt.sfx);}
 /* the best-run ghost was removed; tidy up what older versions stored */
 function dropGhosts(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('paket.ghost.')===0)localStorage.removeItem(k);}}catch(e){}}
@@ -820,6 +1106,7 @@ function fmt(t){var m=Math.floor(t/60),s=t-m*60;return (m?m+':'+(s<10?'0':''):''
 /* ---------- styles ---------- */
 var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;z-index:9000;background:#020604;color:#cfeee0;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;display:flex;flex-direction:column;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .25s}'
 +'.pk.pk-land{inset:auto;top:0;transform-origin:0 0;transform:rotate(90deg)}'
++'.pk-scr{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.pk.pk-land .pk-scr{padding:16px max(16px,env(safe-area-inset-bottom)) 16px max(16px,env(safe-area-inset-top))}.pk.pk-land .pk-toast{top:10px}'
 +'.pk.pk-land .pk-top{padding-top:8px;padding-left:max(14px,env(safe-area-inset-top));padding-right:max(14px,env(safe-area-inset-bottom))}.pk.pk-land .pk-ed{padding-left:max(10px,env(safe-area-inset-top));padding-right:max(10px,env(safe-area-inset-bottom));padding-bottom:8px}'
 +'.pk.on{opacity:1}.pk *{box-sizing:border-box}'
 +'.pk-top{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid rgba(46,245,154,.14);background:rgba(2,10,7,.9);flex-wrap:nowrap;min-height:52px}'
@@ -1073,13 +1360,13 @@ var BADGES=[
  ['ilk','🩸','İlk düşüş','First fall','Bir tarayıcıya yakalan.','Get caught by a scanner.',function(){return SV.deaths>=1;}],
  ['dmz','🛡','DMZ aşıldı','Past the DMZ','Perde 1\'i bitir.','Finish act 1.',function(){return cleared(4);}],
  ['root','#','root@firewall','root@firewall','Son bölümü geç.','Clear the final level.',function(){return cleared(LV.length-1);}],
- ['temiz','✨','Temiz perde','Clean act','Bir perdenin beş bölümünü de ölmeden geç.','Clear all five levels of an act without dying.',function(){for(var a=0;a<5;a++){var ok=true;for(var i=a*5;i<a*5+5;i++)if(!SV.best[i]||SV.best[i].d!==0)ok=false;if(ok)return true;}return false;}],
+ ['temiz','✨','Temiz perde','Clean act','Bir perdenin beş bölümünü de ölmeden geç.','Clear all five levels of an act without dying.',function(){for(var a=0;a<LV.length/5;a++){var ok=true;for(var i=a*5;i<a*5+5;i++)if(!SV.best[i]||SV.best[i].d!==0)ok=false;if(ok)return true;}return false;}],
  ['karanlik','🌑','Gece görüşü','Night vision','Blackout\'u ölmeden geç.','Clear Blackout without dying.',function(){var i=idx('Blackout');return i>=0&&SV.best[i]&&SV.best[i].d===0;}],
  ['par','⚡','Çözücüden hızlı','Faster than the solver','Bir bölümü çözücünün süresinde ya da altında bitir.','Match or beat the solver\'s time on a level.',function(){return !!SV.parHit;}],
  ['kil','😮‍💨','Kıl payı','By a hair','Toplam 50 kıl payı kaçış.','50 near misses in total.',function(){return SV.near>=50;}],
  ['yuz','💀','Yüz kere düş','A hundred falls','Toplam 100 ölüm.','100 deaths in total.',function(){return SV.deaths>=100;}],
  ['bes','🪨','Pes etmeyen','Never quits','Toplam 500 ölüm.','500 deaths in total.',function(){return SV.deaths>=500;}],
- ['yildiz','★','Kusursuz','Flawless','75 yıldızın hepsini topla.','Collect all 75 stars.',function(){return starsAll()>=LV.length*3;}],
+ ['yildiz','★','Kusursuz','Flawless','Bütün yıldızları topla.','Collect every star.',function(){return starsAll()>=LV.length*3;}],
  ['gunluk','☀','Günaydın','Good morning','Bir günün paketini geç.','Clear a daily packet.',function(){return Object.keys(SV.daily).length>0;}],
  ['seri','🔥','Üç gün üst üste','Three in a row','Günün paketini 3 gün art arda geç.','Clear the daily packet 3 days running.',function(){return streak()>=3;}]];
 function nBadges(){return BADGES.filter(function(b){return SV.badges[b[0]];}).length;}
@@ -1315,7 +1602,7 @@ function tile(a,ic,t,sub,cls){return '<button class="pk-tile'+(cls?' '+cls:'')+'
 function title(){leaving();EDIT=null;if(DEMO&&DEMO.edit)DEMO=null;var s=$('[data-s="title"]'),dn=PKD.dayNo(),dd=SV.daily[dn],stk=streak(),nx=Math.min(LV.length,SV.open)-1,ac=ACT[actOf(nx)],fin=SV.open>LV.length,
     nb=0;LV.forEach(function(_,i){if(SV.best[i])nb++;});var pct=Math.round(nb/LV.length*100),fsT=false;
   s.innerHTML='<div class="pk-hub"><div class="pk-hl"><p class="pk-logo">PAKET</p><p class="pk-tag">'+L2('Güvenlik duvarından kaç.','Escape the firewall.')+'</p>'
-   +'<p class="pk-sub">'+L2('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. '+LV.length+' bölüm, 5 perde; her biri çözücüyle kanıtlandı, son perde neredeyse imkânsız.','You are a data packet. Grab every key without touching a red scanner and reach the exit. '+LV.length+' levels in 5 acts, each proven beatable by a solver; the last act is close to impossible.')+'</p>'
+   +'<p class="pk-sub">'+L2('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. '+LV.length+' bölüm, '+ACT.length+' perde; her biri çözücüyle kanıtlandı, son perde neredeyse imkânsız.','You are a data packet. Grab every key without touching a red scanner and reach the exit. '+LV.length+' levels in '+ACT.length+' acts, each proven beatable by a solver; the last act is close to impossible.')+'</p>'
    +'<div class="pk-chips"><span>★ <b>'+starsAll()+'</b>/'+LV.length*3+'</span><span>Σ <b>'+SV.deaths+'</b> '+L2('ölüm','deaths')+'</span><span>🏅 <b>'+nBadges()+'</b>/'+BADGES.length+'</span></div></div>'
    +'<div class="pk-hr"><button class="pk-go" data-act="play" type="button" style="--ac:'+ac.c+'"><small>'+(fin?L2('HEPSİ BİTTİ · SON BÖLÜM','ALL CLEAR · FINAL LEVEL'):(SV.open>1?L2('DEVAM ET','CONTINUE'):L2('BAŞLA','START'))+' · '+L2('PERDE ','ACT ')+(actOf(nx)+1)+' · '+ac.n[tr()?0:1].toUpperCase())+'</small><b>'+String(nx+1).padStart(2,'0')+' · '+esc(nm(nx))+'</b><i style="width:'+pct+'%"></i><span class="pl" aria-hidden="true">▶</span></button>'
    +'<button class="pk-daily" data-act="daily" type="button"><span class="sun">☀</span><span><b>'+L2('Günün paketi','Daily packet')+' #'+dn+'</b><small>'+(dd?L2('Bugün geçildi · ','Cleared today · ')+fmt(dd.t)+' · '+dd.d+' '+L2('ölüm','deaths'):L2('Herkese aynı, her gün yeni bir bölüm','Same level for everyone, new every day'))+'</small></span>'+(stk?'<span class="stk">🔥 '+stk+'</span>':'')+'</button>'
@@ -1354,8 +1641,8 @@ function help(){var s=$('[data-s="help"]');
   show('help');}
 function pause(){if(!G)return;var s=$('[data-s="pause"]');
   s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('DURAKLATILDI','PAUSED')+'</small>'+tagOf(G.i)+' · '+esc(nm(G.i))+'</p><p class="pk-sub">'+DEF(G.i).tip[tr()?0:1]+'</p>'
-   +'<div class="pk-acts"><button class="pk-btn pri" data-act="resume" type="button">'+L2('Devam','Resume')+'</button><button class="pk-btn" data-act="retry" type="button">'+L2('Baştan başla','Restart level')+'</button>'+(G.i===CUS&&CUSTOM.from==='edit'?'<button class="pk-btn" data-act="edback" type="button">✎ '+L2('Editöre dön','Editor')+'</button>':'<button class="pk-btn" data-act="'+(G.i>=LV.length?'title':'select')+'" type="button">'+(G.i>=LV.length?L2('Ana menü','Menu'):L2('Bölümler','Levels'))+'</button>')+'<button class="pk-btn" data-act="opts" type="button">⚙ '+L2('Ayarlar','Settings')+'</button></div></div>';
-  keys={};keyVec();show('pause');}
+   +'<div class="pk-acts"><button class="pk-btn pri" data-act="resume" type="button">'+L2('Devam','Resume')+'</button><button class="pk-btn" data-act="retry" type="button">'+L2('Baştan başla','Restart level')+'</button>'+(G.i===CUS&&CUSTOM.from==='edit'?'<button class="pk-btn" data-act="edback" type="button">✎ '+L2('Editöre dön','Editor')+'</button>':(G.i<LV.length?'<button class="pk-btn" data-act="select" type="button">⌗ '+L2('Bölümler','Levels')+'</button>':''))+'<button class="pk-btn" data-act="title" type="button">⌂ '+L2('Ana menü','Main menu')+'</button><button class="pk-btn" data-act="opts" type="button">⚙ '+L2('Ayarlar','Settings')+'</button></div></div>';
+  if(G){G.banner=0;$('.pk-banner').classList.remove('on');}keys={};keyVec();show('pause');}
 function resume(){show(null);last=0;}
 var optBack='title';
 function opts(back){if(back)optBack=back;var s=$('[data-s="opts"]'),o=SV.opt;

@@ -8,7 +8,7 @@ Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve ç
 
 ## Neler var
 
-- **25 bölüm, 5 perde.** DMZ, iç ağ, veri merkezi, çekirdek ve root. Kapılar, yanıp sönen ve dönen lazerler, ışınlanma pedleri, sırayla toplanan şifre anahtarları ve karanlıkta radarla oynanan bölümler var.
+- **40 bölüm, 8 perde.** DMZ'den sıfır noktasına; zorluk her bölümde artar, son perde neredeyse imkânsız. Kapılar, yanıp sönen ve dönen lazerler, ışınlanma pedleri, sırayla toplanan şifre anahtarları ve karanlıkta radarla oynanan bölümler var.
 - **Günün paketi.** Her gün tarihten üretilen yeni bir bölüm gelir ve herkes aynı bölümü oynar. Seri sayacı ve paylaşılabilir sonuç da var.
 - **Atölye.** Kendi bölümünü çizersin. Çözücü geçilebildiğini kanıtlayınca bir link alırsın ve bölüm linkin içinde taşınır.
 - **12 rozet**, yıldızlar, toplam ölüm sayacı ve rahat mod.
