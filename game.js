@@ -1144,7 +1144,7 @@ var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:1
 +'.pk-opt[aria-checked="true"] .pk-sw{background:#2ef59a}.pk-opt[aria-checked="true"] .pk-sw:after{transform:translateX(18px);background:#02150c}'
 +'.pk-seg{flex:0 0 auto;display:flex;border:1px solid rgba(46,245,154,.3);border-radius:9px;overflow:hidden}.pk-seg span{padding:6px 10px;font-size:12px;color:#8fb8a6}.pk-seg span.on{background:#2ef59a;color:#02150c;font-weight:700}'
 +'.pk-tier{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:11px;letter-spacing:.16em;color:#7fa596;text-transform:uppercase}.pk-tier:after{content:"";flex:1;height:1px;background:rgba(46,245,154,.15)}.pk-tier i{font-style:normal;width:8px;height:8px;border-radius:50%}'
-+'.pk-grid{grid-template-columns:repeat(5,1fr)!important;margin:0!important}.pk-sel{margin:6px 0 18px}'
++'.pk-grid{grid-template-columns:repeat(5,1fr)!important;margin:0!important}.pk-sel{margin:6px 0 18px}.pk-selbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-start;margin:0 0 6px;pointer-events:none}.pk-selbar .pk-back{pointer-events:auto;width:auto;min-width:0;padding:8px 14px;font-size:13px;background:rgba(3,16,10,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}'
 +'.pk-near{position:absolute;pointer-events:none;font-size:11px;font-weight:700;color:#ffd27a;letter-spacing:.08em;text-shadow:0 0 10px rgba(255,180,60,.6);transform:translate(-50%,-100%);animation:pkn .7s ease-out forwards}@keyframes pkn{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-26px}}'
 +'.pk-stars span.pop{display:inline-block;animation:pks .35s cubic-bezier(.2,1.6,.4,1)}@keyframes pks{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}'
 +'.pk:fullscreen{background:#020604}'
@@ -1622,7 +1622,7 @@ function select(){leaving();var s=$('[data-s="select"]'),h='';
   var TC=ACT.map(function(a){return 'rgb('+a.c+')';}),tot=0;
   LV.forEach(function(d,i){var b=SV.best[i],lock=i+1>SV.open;if(b)tot+=b.s;if(i%5===0)h+=(i?'</div>':'')+'<div class="pk-tier"><i style="background:'+TC[actOf(i)]+'"></i>'+L2('Perde ','Act ')+(actOf(i)+1)+' · '+ACT[actOf(i)].n[tr()?0:1]+'</div><div class="pk-grid">';
     h+='<button class="pk-lv" type="button" data-act="lv" data-i="'+i+'"'+(lock?' disabled aria-label="'+L2('Kilitli','Locked')+'"':' aria-label="'+(i+1)+' · '+esc(nm(i))+'"')+'><b>'+(lock?'🔒':String(i+1).padStart(2,'0'))+'</b><span>'+esc(nm(i))+'</span><i>'+(b?starHtml(b.s).replace(/<span class="off">★<\/span>/g,'☆'):'&nbsp;')+'</i></button>';});
-  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('BÖLÜM SEÇ','SELECT LEVEL')+' · '+tot+' / '+LV.length*3+' ★ · Σ '+SV.deaths+' '+L2('ölüm','deaths')+'</small>'+L2('Güvenlik duvarı','The firewall')+'</p><div class="pk-sel">'+h+'</div></div><div class="pk-acts"><button class="pk-btn" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';
+  s.innerHTML='<div class="pk-card"><div class="pk-selbar"><button class="pk-btn pk-back" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div><p class="pk-h"><small>'+L2('BÖLÜM SEÇ','SELECT LEVEL')+' · '+tot+' / '+LV.length*3+' ★ · Σ '+SV.deaths+' '+L2('ölüm','deaths')+'</small>'+L2('Güvenlik duvarı','The firewall')+'</p><div class="pk-sel">'+h+'</div></div></div>';
   show('select');}
 function help(){var s=$('[data-s="help"]');
   var sq='<svg width="30" height="30" viewBox="0 0 30 30"><rect x="6" y="6" width="18" height="18" fill="#2ef59a" stroke="#cffff0"/><rect x="10" y="10" width="10" height="10" fill="#03140c"/></svg>',
