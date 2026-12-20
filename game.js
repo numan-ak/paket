@@ -1162,7 +1162,7 @@ var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:1
 +'.pk-bd.on{opacity:1;border-color:rgba(255,198,92,.5);background:rgba(255,198,92,.07)}.pk-bd i{font-style:normal;font-size:24px;line-height:1.2}.pk-bd b{font-size:13px;color:#e8fff4}.pk-bd span{font-size:11px;color:#8fb8a6;line-height:1.3}'
 +'.pk-ed{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(rgba(2,8,6,0),rgba(2,8,6,.92) 30%)}'
 +'.pk.pk-editing .pk-ed,.pk.pk-editing .pk-edmsg{display:flex}.pk-edt{display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}.pk-eda{display:flex;gap:6px;flex-wrap:wrap}.pk-eda .pk-btn{min-height:40px;padding:6px 12px}.pk-eda .pk-btn[disabled]{opacity:.35;cursor:not-allowed}'
-+'.pk-tl{appearance:none;font:inherit;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px;padding:6px 4px;border-radius:10px;border:1px solid rgba(46,245,154,.18);background:rgba(2,14,9,.8);color:#a9d3c1;cursor:pointer}.pk-tl i{font-style:normal;font-size:16px;line-height:1.1}.pk-tl span{font-size:10.5px}.pk-tl.on{border-color:#ffc65c;color:#ffe6b0;background:rgba(255,198,92,.14)}'
++'.pk-tl{appearance:none;font:inherit;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px;padding:6px 4px;border-radius:10px;border:1px solid rgba(46,245,154,.18);background:rgba(2,14,9,.8);color:#a9d3c1;cursor:pointer}.pk-tl i{font-style:normal;font-size:16px;line-height:1.1}.pk-tl span{font-size:10.5px}.pk-tl.on{border-color:#ffc65c;color:#ffe6b0;background:rgba(255,198,92,.14)}.pk-tl.tg.on{border-color:#b58cff;color:#e6d8ff;background:rgba(181,140,255,.16)}.pk-edt.more-r{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.pk-edt.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}.pk-edt.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.pk-tlsep{flex:0 0 1px;align-self:stretch;margin:4px 3px;background:rgba(46,245,154,.2)}'
 +'.pk-edmsg{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--edh,64px) + 8px);z-index:6;display:none;max-width:min(680px,94%);text-align:center;font-size:12.5px;color:#cfeee0;background:rgba(2,12,8,.88);border:1px solid rgba(46,245,154,.25);border-radius:99px;padding:6px 14px;pointer-events:none}.pk-edmsg.warn{border-color:rgba(255,92,122,.6);color:#ffc2cd}'
 +'.pk.pk-editing .pk-stats,.pk.pk-editing .pk-pause{visibility:hidden!important}'
 +'@container pk (max-height:520px){.pk-ed{flex-wrap:nowrap;padding-top:4px}.pk-tl{min-width:40px;padding:5px 4px}.pk-tl span{display:none}.pk-tl i{font-size:17px}.pk-eda{flex-wrap:nowrap}.pk-eda .pk-btn{min-height:36px;padding:4px 9px;font-size:12px;white-space:nowrap}.pk-edmsg{font-size:11.5px;padding:4px 12px}}'
@@ -1386,33 +1386,54 @@ function demo(){var pool=[];for(var i=0;i<Math.min(SV.open,LV.length);i++)if(!LV
 /* ---------- workshop ----------
    players draw their own level on the 20×12 grid, the solver has to prove it can be beaten before it
    can be shared, and the whole level travels inside the link (#e=…), so no server is needed */
-var CUS=98,CUSTOM=null,EDIT=null,SHARED=null,MAXHZ=30,MAXK=5;
-function tools(){return [['wall','▦',L2('Duvar','Wall')],['floor','▢',L2('Zemin','Floor')],['S','S',L2('Başlangıç','Start')],['E','E',L2('Çıkış','Exit')],['k','◆',L2('Anahtar','Key')],
-  ['L','●',L2('Tarayıcı','Scanner')],['P','⟳',L2('Döngü','Loop')],['Z','⚡',L2('Lazer','Laser')],['x','⌫',L2('Tehlike sil','Erase hazard')]];}
+var CUS=98,CUSTOM=null,EDIT=null,SHARED=null,MAXHZ=30,MAXK=6;
+function tools(){return [['wall','▦',L2('Duvar','Wall')],['floor','▢',L2('Zemin','Floor')],['S','S',L2('Başlangıç','Start')],['E','E',L2('Çıkış','Exit')],['C','⚑',L2('Kontrol','Checkpoint')],['k','◆',L2('Anahtar','Key')],
+  ['L','●',L2('Tarayıcı','Scanner')],['P','⟳',L2('Döngü','Loop')],['O','◌',L2('Yörünge','Orbit')],['N','✳',L2('Çark','Spinner')],['Z','⚡',L2('Lazer','Laser')],['Y','✺',L2('Dönen lazer','Laser arm')],['D','▥',L2('Kapı','Door')],['T','⊚',L2('Işınlanma','Teleport')],['x','⌫',L2('Sil','Erase')],
+  ['ord','①',L2('Sıralı','Ordered'),1],['dark','◐',L2('Karanlık','Dark'),1]];}
+/* hazards that take two taps: what the second tap means */
+var TWO={L:1,P:1,Z:1,O:1,N:1,Y:1,D:1,T:1},MAXTP=4;
+function isKey(c){return c==='k'||(c>='1'&&c<='9');}
+function keyCount(E){var n=0;E.m.forEach(function(r){r.forEach(function(c){if(isKey(c))n++;});});return n;}
+/* ordered keys are stored as digits 1..n; keep them gap-free after any edit */
+function renum(E){var d=[];E.m.forEach(function(r,y){r.forEach(function(c,x){if(c>='1'&&c<='9')d.push([+c,x,y]);});});d.sort(function(a,b){return a[0]-b[0];});d.forEach(function(q,i){E.m[q[2]][q[1]]=String(i+1);});}
+function setOrd(E,on){var n=0;E.ord=on;if(on){E.m.forEach(function(r){r.forEach(function(c,x){if(c==='k')r[x]=String(++n);});});}else E.m.forEach(function(r){r.forEach(function(c,x){if(c>='1'&&c<='9')r[x]='k';});});}
+function dist(a,b){return Math.hypot(b[0]-a[0],b[1]-a[1]);}
+/* drop pads and doors that a wall has been painted over */
+function tidy(E){E.tp=(E.tp||[]).filter(function(q){return E.m[q[1]][q[0]]!=='#'&&E.m[q[3]][q[2]]!=='#';});
+  E.hz=E.hz.filter(function(z){if(z.k!=='D')return true;for(var y=Math.min(z.a[1],z.b[1]);y<=Math.max(z.a[1],z.b[1]);y++)for(var x=Math.min(z.a[0],z.b[0]);x<=Math.max(z.a[0],z.b[0]);x++)if(E.m[y][x]==='#')return false;return true;});
+  if(E.ord)renum(E);}
 function blankLevel(){var m=[],x,y;for(y=0;y<PK.H;y++){m.push([]);for(x=0;x<PK.W;x++)m[y].push(x===0||y===0||x===PK.W-1||y===PK.H-1?'#':'.');}
   for(y=4;y<=7;y++){m[y][1]=m[y][2]='S';m[y][17]=m[y][18]='E';}m[2][9]='k';m[9][10]='k';
-  return {id:Date.now().toString(36),name:L2('Bölümüm ','My level ')+((SV.my||[]).length+1),sp:1,m:m,hz:[{k:'L',a:[6,1],b:[6,10],ph:0},{k:'L',a:[13,1],b:[13,10],ph:.5},{k:'P',a:[8,4],b:[11,7],ph:0}],proof:null};}
-function toDef(E){var hz=E.hz.map(function(z){var a=z.a,b=z.b;
+  return {id:Date.now().toString(36),name:L2('Bölümüm ','My level ')+((SV.my||[]).length+1),sp:1,m:m,tp:[],dark:false,ord:false,hz:[{k:'L',a:[6,1],b:[6,10],ph:0},{k:'L',a:[13,1],b:[13,10],ph:.5},{k:'P',a:[8,4],b:[11,7],ph:0}],proof:null};}
+function toDef(E,preview){var hz=E.hz.map(function(z){var a=z.a,b=z.b,dir=z.ph?-1:1,r=Math.max(1,Math.round(dist(a,b)*2)/2);
     if(z.k==='L')return PK.L(a[0],a[1],b[0],b[1],2.5,z.ph);
-    if(z.k==='P')return PK.R(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1]),5,z.ph,z.ph?-1:1);
+    if(z.k==='P')return PK.R(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1]),5,z.ph,dir);
+    if(z.k==='O')return PK.O(a[0],a[1],r,5,z.ph,dir);
+    if(z.k==='N'){var rs=[];for(var q=1;q<=Math.floor(r);q++)rs.push(q);return PK.SP(a[0],a[1],rs,5,z.ph,2,dir);}
+    if(z.k==='Y')return PK.RZ(a[0],a[1],r,5,z.ph,dir,1);
+    if(z.k==='D'){var x0=Math.min(a[0],b[0]),y0=Math.min(a[1],b[1]);return PK.D(x0,y0,Math.abs(b[0]-a[0])+1,Math.abs(b[1]-a[1])+1,5,0,.5,z.ph);}
     return PK.Z(a[0],a[1],b[0],b[1],2.5,0,.45,z.ph);});
-  return {name:[E.name,E.name],tip:[L2('Atölye bölümü','Workshop level'),'Workshop level'],P:5,sp:E.sp,map:E.m.map(function(r){return r.join('');}),hz:hz,act:1,custom:1};}
+  return {name:[E.name,E.name],tip:[L2('Atölye bölümü','Workshop level'),'Workshop level'],P:5,sp:E.sp,map:E.m.map(function(r){return r.join('');}),hz:hz,tp:(E.tp||[]).map(function(q){return q.slice();}),dark:!!E.dark&&!preview,act:1,custom:1};}
 /* the link format: version~speed~run-length map~hazards~name, as url-safe base64 */
-function encLevel(E){var m=E.m.map(function(r){return r.join('');}).join(''),r='',i=0;while(i<m.length){var c=m[i],n=1;while(m[i+n]===c)n++;r+=c+(n>1?n:'');i+=n;}
+function encLevel(E){var m=E.m.map(function(r){return r.join('');}).join('').replace(/[1-9]/g,function(d){return 'abcdefghi'[d-1];}),r='',i=0;while(i<m.length){var c=m[i],n=1;while(m[i+n]===c)n++;r+=c+(n>1?n:'');i+=n;}
   var h=E.hz.map(function(z){return z.k+[z.a[0],z.a[1],z.b[0],z.b[1],Math.round(z.ph*4)].join('.');}).join('_');
-  var s=['1',Math.round(E.sp*16),r,h,E.name.replace(/~/g,'-')].join('~');
+  var tp=(E.tp||[]).map(function(q){return q.join('.');}).join('_'),fl=(E.dark?'d':'')+(E.ord?'o':'');
+  var s=(tp||fl)?['2',Math.round(E.sp*16),r,h,fl,tp,E.name.replace(/~/g,'-')].join('~'):['1',Math.round(E.sp*16),r,h,E.name.replace(/~/g,'-')].join('~');
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function decLevel(code){try{var s=decodeURIComponent(escape(atob(code.replace(/-/g,'+').replace(/_/g,'/')))),p=s.split('~');if(p[0]!=='1'||p.length<5)return null;
+function decLevel(code){try{var s=decodeURIComponent(escape(atob(code.replace(/-/g,'+').replace(/_/g,'/')))),p=s.split('~'),v2=p[0]==='2';if(!(p[0]==='1'&&p.length>=5)&&!(v2&&p.length>=7))return null;
     var sp=+p[1]/16;if([.75,1,1.25].indexOf(sp)<0)return null;
-    var flat='',re=/([#.SEk])(\d*)/g,mm;while((mm=re.exec(p[2]))){flat+=new Array((+mm[2]||1)+1).join(mm[1]);if(flat.length>PK.W*PK.H)return null;}
-    if(flat.length!==PK.W*PK.H)return null;var m=[];for(var y=0;y<PK.H;y++)m.push(flat.slice(y*PK.W,(y+1)*PK.W).split(''));
-    var hz=p[3]?p[3].split('_').map(function(t){var k=t[0],n=t.slice(1).split('.').map(Number);if('LPZ'.indexOf(k)<0||n.length!==5||n.some(function(v){return !(v>=0&&v<PK.W);}))throw 0;
+    var flat='',re=v2?/([#.SECka-i])(\d*)/g:/([#.SEk])(\d*)/g,mm;while((mm=re.exec(p[2]))){flat+=new Array((+mm[2]||1)+1).join(mm[1]);if(flat.length>PK.W*PK.H)return null;}
+    if(flat.length!==PK.W*PK.H)return null;flat=flat.replace(/[a-i]/g,function(c){return String(c.charCodeAt(0)-96);});var m=[];for(var y=0;y<PK.H;y++)m.push(flat.slice(y*PK.W,(y+1)*PK.W).split(''));
+    var hz=p[3]?p[3].split('_').map(function(t){var k=t[0],n=t.slice(1).split('.').map(Number);if((v2?'LPZONYD':'LPZ').indexOf(k)<0||n.length!==5||n.some(function(v){return !(v>=0&&v<PK.W);}))throw 0;
       if(n[1]>=PK.H||n[3]>=PK.H)throw 0;return {k:k,a:[n[0],n[1]],b:[n[2],n[3]],ph:(n[4]%4)/4};}):[];
-    if(hz.length>MAXHZ)return null;return {id:Date.now().toString(36),name:p.slice(4).join('-').slice(0,24)||'Paket',sp:sp,m:m,hz:hz,proof:null};}catch(e){return null;}}
+    if(hz.length>MAXHZ)return null;
+    var fl=v2?p[4]:'',tp=v2&&p[5]?p[5].split('_').map(function(t){var n=t.split('.').map(Number);if(n.length!==4||n.some(function(v,j){return !(v>=0&&v<(j%2?PK.H:PK.W));}))throw 0;return n;}):[];
+    if(tp.length>MAXTP)return null;
+    return {id:Date.now().toString(36),name:p.slice(v2?6:4).join('-').slice(0,24)||'Paket',sp:sp,m:m,hz:hz,tp:tp,dark:fl.indexOf('d')>=0,ord:fl.indexOf('o')>=0,proof:null};}catch(e){return null;}}
 function shareUrl(E){return (STANDALONE_URL||location.origin+'/paket/')+'#e='+encLevel(E);}
 function count(E,ch){var n=0;E.m.forEach(function(r){r.forEach(function(c){if(c===ch)n++;});});return n;}
 /* the solver proves the level can be beaten; the human model says how hard it feels */
-function prove(E){var d=toDef(E);try{var a=PKS.solve(d,0.06);if(!a.ok)return {ok:false};var m=PKS.deaths(d,{eps:.15,runs:60});return {ok:true,t:a.time,dm:m.ok?+m.deaths.toFixed(1):null};}catch(e){return {ok:false};}}
+function prove(E){var d=toDef(E);try{var a=PKS.solve(d,0.06);if(!a.ok)return {ok:false};var m=PKS.deaths(d,{eps:.15,runs:60});return {ok:true,t:a.time,dm:m.ok?+(m.deaths*(E.dark?2:1)).toFixed(1):null};}catch(e){return {ok:false};}}
 function diffName(dm){return dm==null?'':dm<1?L2('kolay','easy'):dm<3?L2('orta','medium'):dm<8?L2('zor','hard'):L2('çok zor','brutal');}
 function proofTxt(p){return p&&p.ok?'✓ '+L2('Kanıtlandı','Proven')+' · '+L2('çözücü ','solver ')+fmt(p.t)+(p.dm!=null?' · '+diffName(p.dm):''):'';}
 function saveMy(E){SV.my=SV.my||[];var k=SV.my.findIndex(function(x){return x.id===E.id;});if(k<0)SV.my.unshift(E);else SV.my[k]=E;SV.my=SV.my.slice(0,12);save();}
@@ -1422,7 +1443,7 @@ function workshop(){leaving();EDIT=null;var s=$('[data-s="ws"]'),my=SV.my||[],h=
     +'<div class="pk-wsb"><button class="pk-btn" data-act="wsed" data-i="'+i+'" type="button">✎ '+L2('Düzenle','Edit')+'</button><button class="pk-btn" data-act="wsplay" data-i="'+i+'" type="button">▶ '+L2('Oyna','Play')+'</button>'
     +(E.proof&&E.proof.ok?'<button class="pk-btn" data-act="wsshare" data-i="'+i+'" type="button">↗ '+L2('Paylaş','Share')+'</button>':'')+'<button class="pk-btn" data-act="wsdel" data-i="'+i+'" type="button" aria-label="'+L2('Sil','Delete')+'">🗑</button></div></div>';});
   s.innerHTML='<div class="pk-card wide"><p class="pk-h"><small>'+L2('ATÖLYE','WORKSHOP')+'</small>'+L2('Kendi bölümünü yap','Build your own level')+'</p>'
-   +'<p class="pk-sub">'+L2('Duvarları çiz, tarayıcıları ve lazerleri yerleştir. Çözücü bölümün geçilebildiğini kanıtlayınca bir link alırsın; linki açan herkes senin bölümünü oynar.','Draw the walls, place scanners and lasers. Once the solver proves the level can be beaten you get a link, and anyone who opens it plays your level.')+'</p>'
+   +'<p class="pk-sub">'+L2('Duvarları çiz; tarayıcı, çark, lazer, kapı, ışınlanma pedi koy, istersen karanlığa göm. Çözücü bölümün geçilebildiğini kanıtlayınca bir link alırsın; linki açan herkes senin bölümünü oynar.','Draw the walls; place scanners, spinners, lasers, doors and teleport pads, or plunge it into darkness. Once the solver proves the level can be beaten you get a link, and anyone who opens it plays your level.')+'</p>'
    +'<div class="pk-acts"><button class="pk-btn pri" data-act="wsnew" type="button">+ '+L2('Yeni bölüm','New level')+'</button></div>'
    +(h?'<div class="pk-wsl">'+h+'</div>':'')+'<div class="pk-acts" style="margin-top:16px"><button class="pk-btn" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';
   s.querySelectorAll('.pk-wsn').forEach(function(inp){inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')inp.blur();},true);
@@ -1430,15 +1451,18 @@ function workshop(){leaving();EDIT=null;var s=$('[data-s="ws"]'),my=SV.my||[],h=
   show('ws');}
 /* --- the editor --- */
 function edit(E){EDIT={E:E,tool:'wall',pa:null,drag:false,last:''};edRebuild();show(null);edBar();edMsg(L2('Duvar: sürükleyerek çiz. Araçlar aşağıda.','Wall: drag to draw. Tools are below.'));EV('atolye/duzenle');}
-function edRebuild(){var E=EDIT.E;CUSTOM=toDef(E);var lv;try{lv=PK.load(CUSTOM);}catch(e){return;}
+function edRebuild(){var E=EDIT.E;E.tp=E.tp||[];CUSTOM=toDef(E,true);var lv;try{lv=PK.load(CUSTOM);}catch(e){return;}
   DEMO={demo:1,edit:1,i:CUS,lv:lv,T:DEMO&&DEMO.edit?DEMO.T:0,p:[-9,-9],keys:lv.keys.map(function(){return 0;}),marks:[],pop:[],parts:[],trail:[],dead:0,won:0,shake:0,flash:0,view:{x0:0,y0:0,w:PK.W,h:PK.H},rot:false,tpT:-9,lzOn:{},drShut:{}};
   fit();}
-function edBar(){var b=$('.pk-ed'),E=EDIT.E,h='<div class="pk-edt">';
-  tools().forEach(function(t){h+='<button type="button" class="pk-tl'+(EDIT.tool===t[0]?' on':'')+'" data-act="edtool" data-i="'+t[0]+'" aria-pressed="'+(EDIT.tool===t[0])+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>';});
+function edBar(){var b=$('.pk-ed'),E=EDIT.E,old=b.querySelector('.pk-edt'),sl=old?old.scrollLeft:0,h='<div class="pk-edt">';
+  tools().forEach(function(t){var on=t[3]?!!E[t[0]]:EDIT.tool===t[0];h+=(t[3]&&t[0]==='ord'?'<span class="pk-tlsep" aria-hidden="true"></span>':'')+'<button type="button" class="pk-tl'+(t[3]?' tg':'')+(on?' on':'')+'" data-act="edtool" data-i="'+t[0]+'" aria-pressed="'+on+'" title="'+t[2]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>';});
   var spn=E.sp<1?L2('Hızlı','Fast'):E.sp>1?L2('Yavaş','Slow'):L2('Orta','Medium');
   h+='</div><div class="pk-eda"><button type="button" class="pk-btn" data-act="edspeed">⏱ '+spn+'</button><button type="button" class="pk-btn pri" data-act="edproof">✓ '+L2('Kanıtla','Prove')+'</button><button type="button" class="pk-btn" data-act="edplay">▶ '+L2('Dene','Try')+'</button>'
    +'<button type="button" class="pk-btn" data-act="edshare"'+(E.proof&&E.proof.ok?'':' disabled')+'>↗ '+L2('Paylaş','Share')+'</button><button type="button" class="pk-btn" data-act="edexit">'+L2('Bitti','Done')+'</button></div>';
-  b.innerHTML=h;}
+  b.innerHTML=h;var t=b.querySelector('.pk-edt');t.scrollLeft=sl;
+  /* the strip scrolls on small screens: fade the edge that has more tools behind it */
+  function edge(){t.classList.toggle('more-r',t.scrollLeft+t.clientWidth<t.scrollWidth-2);t.classList.toggle('more-l',t.scrollLeft>2);}
+  t.addEventListener('scroll',edge,{passive:true});edge();requestAnimationFrame(edge);}
 function edMsg(t,warn){var m=$('.pk-edmsg');m.textContent=t;m.classList.toggle('warn',!!warn);}
 function fromScreen(sx,sy){var k=cam.k/dpr*CELL,W=cv.width/dpr,H=cv.height/dpr,oy=(cam.oy||0)/dpr;
   return cam.rot?[cam.cx+(sy-H/2-oy)/k,cam.cy-(sx-W/2)/k]:[cam.cx+(sx-W/2)/k,cam.cy+(sy-H/2-oy)/k];}
@@ -1447,24 +1471,38 @@ function edPaint(c){var E=EDIT.E,t=EDIT.tool,x=c[0],y=c[1],cur=E.m[y][x],edge=x=
   if(t==='wall'){if(cur==='#')return false;if((cur==='S'||cur==='E')&&count(E,cur)<2){edMsg(L2('En az bir başlangıç ve bir çıkış hücresi kalmalı.','Keep at least one start and one exit cell.'),1);return false;}E.m[y][x]='#';return true;}
   if(edge){edMsg(L2('Kenarlar duvar kalır.','The border stays a wall.'),1);return false;}
   if(t==='floor'){if(cur==='.')return false;if((cur==='S'||cur==='E')&&count(E,cur)<2){edMsg(L2('En az bir başlangıç ve bir çıkış hücresi kalmalı.','Keep at least one start and one exit cell.'),1);return false;}E.m[y][x]='.';return true;}
+  if(t==='C'){if(cur==='C')return false;if((cur==='S'||cur==='E')&&count(E,cur)<2)return false;E.m[y][x]='C';return true;}
   if(t==='S'||t==='E'){if(cur===t)return false;var other=t==='S'?'E':'S';if(cur===other&&count(E,other)<2)return false;E.m[y][x]=t;return true;}
   return false;}
 function edDown(e){if(!EDIT||scr||G)return;var c=edCell(e);if(!c)return;e.preventDefault();var E=EDIT.E,t=EDIT.tool,x=c[0],y=c[1];
-  if(t==='k'){if(E.m[y][x]==='k'){E.m[y][x]='.';edChanged();}else if(E.m[y][x]==='.'){if(count(E,'k')>=MAXK){edMsg(L2('En fazla '+MAXK+' anahtar.','At most '+MAXK+' keys.'),1);return;}E.m[y][x]='k';edChanged();}else edMsg(L2('Anahtar boş zemine konur.','Keys go on empty floor.'),1);return;}
-  if(t==='L'||t==='P'||t==='Z'){if(E.m[y][x]==='#'){edMsg(L2('Duvarın içine konmaz, zemine dokun.','Not inside a wall: tap the floor.'),1);return;}
-    if(!EDIT.pa){if(E.hz.length>=MAXHZ){edMsg(L2('En fazla '+MAXHZ+' tehlike.','At most '+MAXHZ+' hazards.'),1);return;}EDIT.pa=c;AU.play('ui');
-      edMsg(t==='P'?L2('Döngünün karşı köşesine dokun.','Tap the opposite corner of the loop.'):L2('Bitiş noktasına dokun.','Tap the end point.'));return;}
-    var a=EDIT.pa;EDIT.pa=null;if(a[0]===x&&a[1]===y){edMsg(L2('İptal edildi.','Cancelled.'));return;}
+  if(t==='k'){var cur=E.m[y][x];
+    if(isKey(cur)){E.m[y][x]='.';edChanged();return;}
+    if(cur!=='.'){edMsg(L2('Anahtar boş zemine konur.','Keys go on empty floor.'),1);return;}
+    if(padIdx(E,x,y)>=0){edMsg(L2('Pedin üstüne anahtar konmaz.','Not on a teleport pad.'),1);return;}
+    if(keyCount(E)>=MAXK){edMsg(L2('En fazla '+MAXK+' anahtar.','At most '+MAXK+' keys.'),1);return;}
+    E.m[y][x]=E.ord?String(keyCount(E)+1):'k';edChanged();if(E.ord)edMsg(L2('Anahtar '+keyCount(E)+': sırayla toplanacak.','Key '+keyCount(E)+': collected in order.'));return;}
+  if(TWO[t]){var floor=E.m[y][x]!=='#';
+    if(!floor){edMsg(L2('Duvarın içine konmaz, zemine dokun.','Not inside a wall: tap the floor.'),1);return;}
+    if(t==='T'&&(E.m[y][x]!=='.'||padIdx(E,x,y)>=0)){edMsg(L2('Ped boş zemine konur, başka pedin üstüne değil.','A pad goes on empty floor, not on another pad.'),1);return;}
+    if(!EDIT.pa){if(t==='T'?E.tp.length>=MAXTP:E.hz.length>=MAXHZ){edMsg(t==='T'?L2('En fazla '+MAXTP+' ped çifti.','At most '+MAXTP+' pad pairs.'):L2('En fazla '+MAXHZ+' tehlike.','At most '+MAXHZ+' hazards.'),1);return;}EDIT.pa=c;AU.play('ui');
+      edMsg({P:L2('Döngünün karşı köşesine dokun.','Tap the opposite corner of the loop.'),O:L2('Merkez seçildi. Yarıçap için bir noktaya dokun.','Centre set. Tap a point to set the radius.'),N:L2('Merkez seçildi. Çarkın kolu nereye kadar uzansın?','Centre set. Tap where the arms should reach.'),Y:L2('Merkez seçildi. Lazer kolunun ucuna dokun.','Centre set. Tap the tip of the laser arm.'),D:L2('Kapının karşı köşesine dokun.','Tap the opposite corner of the door.'),T:L2('İkinci pedi koyacağın yere dokun.','Tap where the second pad goes.')}[t]||L2('Bitiş noktasına dokun.','Tap the end point.'));return;}
+    var a=EDIT.pa;EDIT.pa=null;if(a[0]===x&&a[1]===y&&t!=='D'){edMsg(L2('İptal edildi.','Cancelled.'));return;}
     if(t==='P'&&(a[0]===x||a[1]===y)){edMsg(L2('Döngü için çapraz köşeye dokun.','For a loop, tap the diagonal corner.'),1);return;}
-    var same=E.hz.filter(function(z){return z.k===t;}).length;E.hz.push({k:t,a:a,b:c,ph:(same%2)*.5});edChanged();edMsg(L2('Eklendi. Bir tane daha koymak için yine iki noktaya dokun.','Added. Tap two more points to place another.'));return;}
-  if(t==='x'){var n=E.hz.length;E.hz=E.hz.filter(function(z){return !onPath(z,x+.5,y+.5);});if(E.hz.length<n)edChanged();else edMsg(L2('Burada tehlike yok.','No hazard here.'),1);return;}
+    if(t==='T'){E.tp.push([a[0],a[1],x,y]);edChanged();edMsg(L2('Ped çifti eklendi: birine giren öbüründen çıkar.','Pad pair added: step on one, come out of the other.'));return;}
+    if(t==='D'){for(var yy=Math.min(a[1],y);yy<=Math.max(a[1],y);yy++)for(var xx=Math.min(a[0],x);xx<=Math.max(a[0],x);xx++)if(E.m[yy][xx]==='#'){edMsg(L2('Kapı yalnızca zemine konur; arada duvar var.','A door goes on floor only; there is a wall in the way.'),1);return;}}
+    var same=E.hz.filter(function(z){return z.k===t;}).length;E.hz.push({k:t,a:a,b:c,ph:(same%2)*.5});edChanged();
+    edMsg(t==='D'?L2('Kapı eklendi: periyodun yarısında açık, yarısında kapalı.','Door added: open half the time, shut the other half.'):L2('Eklendi. Bir tane daha koymak için yine iki noktaya dokun.','Added. Tap two more points to place another.'));return;}
+  if(t==='x'){var pi=padIdx(E,x,y);if(pi>=0){E.tp.splice(pi,1);edChanged();return;}var n=E.hz.length;E.hz=E.hz.filter(function(z){return !onPath(z,x+.5,y+.5);});if(E.hz.length<n)edChanged();else edMsg(L2('Burada tehlike ya da ped yok.','No hazard or pad here.'),1);return;}
   EDIT.drag=true;EDIT.last='';if(edPaint(c))edChanged();EDIT.last=c.join();}
 function edMove(e){if(!EDIT||!EDIT.drag)return;var c=edCell(e);if(!c||c.join()===EDIT.last)return;EDIT.last=c.join();if(edPaint(c))edChanged();}
 function edUp(){if(EDIT)EDIT.drag=false;}
-function onPath(z,px,py){var a=[z.a[0]+.5,z.a[1]+.5],b=[z.b[0]+.5,z.b[1]+.5];
+function padIdx(E,x,y){var t=E.tp||[];for(var i=0;i<t.length;i++)if((t[i][0]===x&&t[i][1]===y)||(t[i][2]===x&&t[i][3]===y))return i;return -1;}
+function onPath(z,px,py){var a=[z.a[0]+.5,z.a[1]+.5],b=[z.b[0]+.5,z.b[1]+.5],r=Math.max(1,Math.round(dist(z.a,z.b)*2)/2),dc=dist(a,[px,py]);
+  if(z.k==='O')return Math.abs(dc-r)<.7||dc<.7;if(z.k==='N'||z.k==='Y')return dc<=r+.5;
+  if(z.k==='D')return px>=Math.min(a[0],b[0])-.5&&px<=Math.max(a[0],b[0])+.5&&py>=Math.min(a[1],b[1])-.5&&py<=Math.max(a[1],b[1])+.5;
   function seg(p,q){var dx=q[0]-p[0],dy=q[1]-p[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-p[0])*dx+(py-p[1])*dy)/l)):0,ex=p[0]+t*dx-px,ey=p[1]+t*dy-py;return ex*ex+ey*ey<.36;}
   if(z.k!=='P')return seg(a,b);var c=[b[0],a[1]],d=[a[0],b[1]];return seg(a,c)||seg(c,b)||seg(b,d)||seg(d,a);}
-function edChanged(){EDIT.E.proof=null;edRebuild();edBar();saveMy(EDIT.E);}
+function edChanged(){EDIT.E.proof=null;tidy(EDIT.E);edRebuild();edBar();saveMy(EDIT.E);}
 function edProof(){var E=EDIT.E;edMsg(L2('Çözücü çalışıyor…','The solver is working…'));
   setTimeout(function(){var p=prove(E);E.proof=p;saveMy(E);edBar();
     if(p.ok){edMsg(proofTxt(p)+' · '+L2('paylaşım açıldı','sharing unlocked'));AU.play('allkeys');EV('atolye/kanit');}
@@ -1538,7 +1576,14 @@ function wipe(c,g){var f=g.intro/.55,W=cv.width,H=cv.height,th=ACT[actOf(g.i)],n
 function drawEdit(c,g){camSet(c,0,0);var k=cam.k;c.lineWidth=1/k;c.strokeStyle='rgba(46,245,154,.10)';c.beginPath();
   for(var x=0;x<=PK.W;x++){c.moveTo(x*CELL,0);c.lineTo(x*CELL,PK.H*CELL);}for(var y=0;y<=PK.H;y++){c.moveTo(0,y*CELL);c.lineTo(PK.W*CELL,y*CELL);}c.stroke();
   if(!EDIT)return;c.setLineDash([6,6]);c.lineWidth=2/k*dpr;EDIT.E.hz.forEach(function(z){var a=[(z.a[0]+.5)*CELL,(z.a[1]+.5)*CELL],b=[(z.b[0]+.5)*CELL,(z.b[1]+.5)*CELL];
-    c.strokeStyle=z.k==='Z'?'rgba(255,92,122,.45)':'rgba(255,120,140,.3)';c.beginPath();if(z.k==='P'){c.rect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));}else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);}c.stroke();});
+    var r=Math.max(1,Math.round(dist(z.a,z.b)*2)/2)*CELL;
+    c.strokeStyle=z.k==='Z'||z.k==='Y'?'rgba(255,92,122,.45)':z.k==='D'?'rgba(255,198,92,.5)':'rgba(255,120,140,.3)';c.beginPath();
+    if(z.k==='P'){c.rect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));}
+    else if(z.k==='O'||z.k==='N'||z.k==='Y'){c.arc(a[0],a[1],r,0,Math.PI*2);}
+    else if(z.k==='D'){c.rect(Math.min(a[0],b[0])-CELL/2+2,Math.min(a[1],b[1])-CELL/2+2,Math.abs(b[0]-a[0])+CELL-4,Math.abs(b[1]-a[1])+CELL-4);}
+    else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);}c.stroke();});
+  c.strokeStyle='rgba(190,140,255,.45)';(EDIT.E.tp||[]).forEach(function(q){c.beginPath();c.moveTo((q[0]+.5)*CELL,(q[1]+.5)*CELL);c.lineTo((q[2]+.5)*CELL,(q[3]+.5)*CELL);c.stroke();});
+  if(EDIT.E.dark){c.setLineDash([]);c.strokeStyle='rgba(181,140,255,.55)';c.lineWidth=4/k*dpr;c.strokeRect(2,2,PK.W*CELL-4,PK.H*CELL-4);c.setLineDash([6,6]);}
   c.setLineDash([]);if(EDIT.pa){var q=EDIT.pa,pul=.5+.5*Math.sin(performance.now()/160);c.strokeStyle='rgba(255,198,92,'+(.5+.5*pul)+')';c.lineWidth=3/k*dpr;c.strokeRect(q[0]*CELL+3,q[1]*CELL+3,CELL-6,CELL-6);}}
 function drawKeys(c,g,t,a){var lv=g.lv;c.save();c.globalAlpha=a;
   lv.keys.forEach(function(q,i){if(g.keys[i])return;var next=!lv.ordered||i===0||g.keys[i-1],x=q[0]*CELL,y=q[1]*CELL,b=Math.sin(t*3+i)*2;
@@ -1686,7 +1731,10 @@ function act(a,i){
   else if(a==='daily'){autoFs();startDaily();}else if(a==='badges')badgeScreen();else if(a==='dshare')shareDaily();
   else if(a==='ws')workshop();else if(a==='wsnew'){var E0=blankLevel();saveMy(E0);edit(E0);}else if(a==='wsed')edit(SV.my[+i]);else if(a==='wsplay'){autoFs();playCustom(SV.my[+i],'ws');}
   else if(a==='wsshare')shareLevel(SV.my[+i]);else if(a==='wsdel'){var bt=root.querySelector('[data-act="wsdel"][data-i="'+i+'"]');if(bt&&bt.dataset.sure){SV.my.splice(+i,1);save();workshop();}else if(bt){bt.dataset.sure=1;bt.textContent=L2('Emin misin?','Sure?');}}
-  else if(a==='edtool'){EDIT.tool=i;EDIT.pa=null;edBar();var hint={wall:L2('Duvar: sürükleyerek çiz.','Wall: drag to draw.'),floor:L2('Zemin: duvarları sürükleyerek sil.','Floor: drag to clear walls.'),S:L2('Başlangıç bölgesini boya.','Paint the start zone.'),E:L2('Çıkış bölgesini boya.','Paint the exit zone.'),k:L2('Anahtar koy ya da kaldır (en fazla 5).','Place or remove a key (max 5).'),L:L2('Tarayıcı: iki noktaya dokun, arasında gidip gelir.','Scanner: tap two points; it moves back and forth.'),P:L2('Döngü: iki çapraz köşeye dokun, etrafında döner.','Loop: tap two opposite corners; it circles the box.'),Z:L2('Lazer: iki noktaya dokun, aralıklarla yanar.','Laser: tap two points; it fires in bursts.'),x:L2('Silmek istediğin tehlikenin yoluna dokun.','Tap a hazard\'s path to delete it.')};edMsg(hint[i]||'');}
+  else if(a==='edtool'&&(i==='dark'||i==='ord')){var E3=EDIT.E;EDIT.pa=null;if(i==='dark'){E3.dark=!E3.dark;edMsg(E3.dark?L2('Karanlık açık: oyuncu yalnızca çevresini görür. Düzenlerken her şey görünür kalır.','Dark on: the player only sees around itself. Everything stays visible while you edit.'):L2('Karanlık kapalı.','Dark off.'));}
+    else{setOrd(E3,!E3.ord);edMsg(E3.ord?L2('Sıralı anahtarlar: numara sırasıyla toplanır. Numaralar konduğun sırayla verilir.','Ordered keys: collected by number, numbered in the order you place them.'):L2('Anahtarlar istenen sırayla toplanabilir.','Keys can be collected in any order.'));}
+    edChanged();}
+  else if(a==='edtool'){EDIT.tool=i;EDIT.pa=null;edBar();var hint={wall:L2('Duvar: sürükleyerek çiz.','Wall: drag to draw.'),floor:L2('Zemin: duvarları sürükleyerek sil.','Floor: drag to clear walls.'),S:L2('Başlangıç bölgesini boya.','Paint the start zone.'),E:L2('Çıkış bölgesini boya.','Paint the exit zone.'),C:L2('Kontrol noktası: güvenli bölge boya, ölünce buradan devam edilir.','Checkpoint: paint a safe zone; after a death you respawn here.'),k:L2('Anahtar koy ya da kaldır (en fazla '+MAXK+'). Sıralı için ① düğmesi.','Place or remove a key (max '+MAXK+'). ① makes them ordered.'),O:L2('Yörünge: önce merkeze, sonra yarıçap için bir noktaya dokun.','Orbit: tap the centre, then a point for the radius.'),N:L2('Çark: merkeze ve kolların uzanacağı yere dokun; iki kol halkalar halinde döner.','Spinner: tap the centre and the arm length; two arms of dots turn.'),Y:L2('Dönen lazer: merkeze ve kolun ucuna dokun.','Laser arm: tap the centre and the tip.'),D:L2('Kapı: iki köşeye dokun; açılıp kapanan bir blok.','Door: tap two corners; a block that opens and shuts.'),T:L2('Işınlanma: iki boş hücreye dokun, birbirine bağlanır.','Teleport: tap two empty cells to link them.'),L:L2('Tarayıcı: iki noktaya dokun, arasında gidip gelir.','Scanner: tap two points; it moves back and forth.'),P:L2('Döngü: iki çapraz köşeye dokun, etrafında döner.','Loop: tap two opposite corners; it circles the box.'),Z:L2('Lazer: iki noktaya dokun, aralıklarla yanar.','Laser: tap two points; it fires in bursts.'),x:L2('Silmek istediğin tehlikeye ya da pede dokun.','Tap a hazard or pad to delete it.')};edMsg(hint[i]||'');}
   else if(a==='edspeed'){var E1=EDIT.E;E1.sp=E1.sp===1?.75:E1.sp<1?1.25:1;edChanged();}else if(a==='edproof')edProof();else if(a==='edplay'){autoFs();playCustom(EDIT.E,'edit');}
   else if(a==='edshare'){if(EDIT.E.proof&&EDIT.E.proof.ok)shareLevel(EDIT.E);}else if(a==='edexit')workshop();else if(a==='edback'){var E2=CUSTOM.E;G=null;edit(E2);}
   else if(a==='shplay'){autoFs();playCustom(SHARED,'shared');}else if(a==='shcopy'){var E3=JSON.parse(JSON.stringify(CUSTOM&&CUSTOM.E||SHARED));E3.id=Date.now().toString(36);saveMy(E3);edit(E3);}
