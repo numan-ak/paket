@@ -88,6 +88,8 @@ var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:1
 +'@container pk (max-height:520px){.pk-top{position:absolute;left:0;right:0;top:0;z-index:5;min-height:0;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));background:linear-gradient(rgba(2,8,6,.85),rgba(2,8,6,0));border:0}.pk-top .pk-btn{min-height:32px}.pk-top .pk-ic{width:34px}.pk-bot{display:none}.pk-banner{top:14%}.pk-brand{display:none}}'
 +'.pk-act{width:min(520px,100%);text-align:center}.pk-act .n{font:800 clamp(34px,8vw,58px)/1.05 "Space Grotesk",sans-serif;margin:6px 0 10px}.pk-act .k{letter-spacing:.24em;font-size:12px}'
 +'.pk-stats .tot b{color:#ff9aac}'
++'.pk-edinfo{display:none;margin-left:auto;gap:12px;font-size:12px;color:#8fb8a6;white-space:nowrap}.pk-edinfo b{color:#e8fff4;font-weight:600}.pk-edinfo .full b{color:#ff9aac}.pk-editing .pk-edinfo{display:flex}'
++'.pk-eda .pk-btn.pk-un{min-width:40px;padding:4px 10px;font-size:16px}'
 +'@container pk (max-width:640px){.pk-brand i,.pk-bot .kb{display:none}.pk-stats{gap:10px;font-size:12px}.pk-top{gap:8px;padding:8px 10px}}'
 +'.pk-daily{display:flex;align-items:center;gap:12px;width:min(420px,100%);margin:12px auto 10px;appearance:none;font:inherit;text-align:left;color:#ffe6b0;border:1px solid rgba(255,198,92,.4);background:linear-gradient(90deg,rgba(255,198,92,.12),rgba(255,198,92,.03));border-radius:12px;padding:10px 14px;cursor:pointer;min-height:52px}'
 +'.pk-daily:hover{border-color:rgba(255,198,92,.75);background:rgba(255,198,92,.16)}.pk-daily:focus-visible{outline:2px solid #ffc65c;outline-offset:2px}.pk-daily .sun{font-size:22px}.pk-daily b{display:block;font-size:14px}.pk-daily small{display:block;color:#c9a96a;font-size:11.5px;margin-top:2px}.pk-daily .stk{margin-left:auto;font-weight:700;color:#ffb45c;white-space:nowrap}'
@@ -134,7 +136,7 @@ function build(){
   if(!document.getElementById('pk-css')){var st=document.createElement('style');st.id='pk-css';st.textContent=CSS;document.head.appendChild(st);}
   root=el('<div class="pk" role="dialog" aria-modal="true" aria-label="Paket"><div class="pk-top">'
    +'<div class="pk-brand">PAKET<i></i></div>'
-   +'<div class="pk-stats" aria-live="polite"><span class="k">🔑 <b class="pk-k">0/0</b></span><span title="'+L2('bu bölümde ölüm','deaths this level')+'">✕ <b class="pk-d">0</b></span><span class="tot" title="'+L2('toplam ölüm','total deaths')+'">Σ <b class="pk-dt">0</b></span><span class="tm">⏱ <b class="pk-t">0.00</b></span></div>'
+   +'<div class="pk-stats" aria-live="polite"><span class="k">🔑 <b class="pk-k">0/0</b></span><span title="'+L2('bu bölümde ölüm','deaths this level')+'">✕ <b class="pk-d">0</b></span><span class="tot" title="'+L2('toplam ölüm','total deaths')+'">Σ <b class="pk-dt">0</b></span><span class="tm">⏱ <b class="pk-t">0.00</b></span></div><div class="pk-edinfo" aria-live="polite"></div>'
    +'<button class="pk-btn pk-ic pk-pause" type="button" aria-label="Duraklat">❚❚</button><button class="pk-btn pk-ic fs pk-fs" type="button" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="pk-btn pk-ic pk-x" type="button" aria-label="Kapat">✕</button></div>'
    +'<div class="pk-stage"><canvas class="pk-cv"></canvas><div class="pk-banner"><small></small><b></b><span></span></div><div class="pk-joy"><i></i></div><div class="pk-touchhint"></div>'
    +'<div class="pk-scr" data-s="act"></div><div class="pk-scr" data-s="opts"></div><div class="pk-scr" data-s="title"></div><div class="pk-scr" data-s="select"></div><div class="pk-scr" data-s="help"></div><div class="pk-scr" data-s="pause"></div><div class="pk-scr" data-s="clear"></div><div class="pk-scr" data-s="done"></div><div class="pk-scr" data-s="badges"></div><div class="pk-scr" data-s="daily"></div><div class="pk-scr" data-s="ws"></div><div class="pk-scr" data-s="shared"></div><div class="pk-scr" data-s="fsh"></div><div class="pk-edmsg"></div><div class="pk-ed"></div><div class="pk-toast" aria-live="polite"></div></div>'
@@ -325,8 +327,8 @@ function demo(){var pool=[];for(var i=0;i<Math.min(SV.open,LV.length);i++)if(!LV
    can be shared, and the whole level travels inside the link (#e=…), so no server is needed */
 var CUS=98,CUSTOM=null,EDIT=null,SHARED=null,MAXHZ=30,MAXK=6;
 function tools(){return [['wall','▦',L2('Duvar','Wall')],['floor','▢',L2('Zemin','Floor')],['S','S',L2('Başlangıç','Start')],['E','E',L2('Çıkış','Exit')],['C','⚑',L2('Kontrol','Checkpoint')],['k','◆',L2('Anahtar','Key')],
-  ['L','●',L2('Tarayıcı','Scanner')],['P','⟳',L2('Döngü','Loop')],['O','◌',L2('Yörünge','Orbit')],['N','✳',L2('Çark','Spinner')],['Z','⚡',L2('Lazer','Laser')],['Y','✺',L2('Dönen lazer','Laser arm')],['D','▥',L2('Kapı','Door')],['T','⊚',L2('Işınlanma','Teleport')],['x','⌫',L2('Sil','Erase')],
-  ['ord','①',L2('Sıralı','Ordered'),1],['dark','◐',L2('Karanlık','Dark'),1]];}
+  ['L','●',L2('Tarayıcı','Scanner')],['P','⟳',L2('Döngü','Loop')],['O','◌',L2('Yörünge','Orbit')],['N','✳',L2('Çark','Spinner')],['Z','⚡',L2('Lazer','Laser')],['Y','✺',L2('Dönen lazer','Laser arm')],['D','▥',L2('Kapı','Door')],['T','⊚',L2('Işınlanma','Teleport')],['ph','⏲',L2('Zamanlama','Timing')],['x','⌫',L2('Sil','Erase')],
+  ['ord','①',L2('Sıralı','Ordered'),1],['dark','◐',L2('Karanlık','Dark'),1],['clear','⌧',L2('Temizle','Clear'),2]];}
 /* hazards that take two taps: what the second tap means */
 var TWO={L:1,P:1,Z:1,O:1,N:1,Y:1,D:1,T:1},MAXTP=4;
 function isKey(c){return c==='k'||(c>='1'&&c<='9');}
@@ -342,7 +344,7 @@ function tidy(E){E.tp=(E.tp||[]).filter(function(q){return E.m[q[1]][q[0]]!=='#'
 function blankLevel(){var m=[],x,y;for(y=0;y<PK.H;y++){m.push([]);for(x=0;x<PK.W;x++)m[y].push(x===0||y===0||x===PK.W-1||y===PK.H-1?'#':'.');}
   for(y=4;y<=7;y++){m[y][1]=m[y][2]='S';m[y][17]=m[y][18]='E';}m[2][9]='k';m[9][10]='k';
   return {id:Date.now().toString(36),name:L2('Bölümüm ','My level ')+((SV.my||[]).length+1),sp:1,m:m,tp:[],dark:false,ord:false,hz:[{k:'L',a:[6,1],b:[6,10],ph:0},{k:'L',a:[13,1],b:[13,10],ph:.5},{k:'P',a:[8,4],b:[11,7],ph:0}],proof:null};}
-function toDef(E,preview){var hz=E.hz.map(function(z){var a=z.a,b=z.b,dir=z.ph?-1:1,r=Math.max(1,Math.round(dist(a,b)*2)/2);
+function toDef(E,preview){var hz=E.hz.map(function(z){var a=z.a,b=z.b,dir=z.dir||(z.ph?-1:1),r=Math.max(1,Math.round(dist(a,b)*2)/2);
     if(z.k==='L')return PK.L(a[0],a[1],b[0],b[1],2.5,z.ph);
     if(z.k==='P')return PK.R(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1]),5,z.ph,dir);
     if(z.k==='O')return PK.O(a[0],a[1],r,5,z.ph,dir);
@@ -353,16 +355,17 @@ function toDef(E,preview){var hz=E.hz.map(function(z){var a=z.a,b=z.b,dir=z.ph?-
   return {name:[E.name,E.name],tip:[L2('Atölye bölümü','Workshop level'),'Workshop level'],P:5,sp:E.sp,map:E.m.map(function(r){return r.join('');}),hz:hz,tp:(E.tp||[]).map(function(q){return q.slice();}),dark:!!E.dark&&!preview,act:1,custom:1};}
 /* the link format: version~speed~run-length map~hazards~name, as url-safe base64 */
 function encLevel(E){var m=E.m.map(function(r){return r.join('');}).join('').replace(/[1-9]/g,function(d){return 'abcdefghi'[d-1];}),r='',i=0;while(i<m.length){var c=m[i],n=1;while(m[i+n]===c)n++;r+=c+(n>1?n:'');i+=n;}
-  var h=E.hz.map(function(z){return z.k+[z.a[0],z.a[1],z.b[0],z.b[1],Math.round(z.ph*4)].join('.');}).join('_');
+  var v2=(E.tp&&E.tp.length)||E.dark||E.ord||E.hz.some(function(z){return z.dir||'LPZ'.indexOf(z.k)<0||(z.ph*4)%1;});
+  var h=E.hz.map(function(z){var n=[z.a[0],z.a[1],z.b[0],z.b[1],Math.round(z.ph*4)];if(z.dir)n.push(z.dir>0?1:0);return z.k+n.join('.');}).join('_');
   var tp=(E.tp||[]).map(function(q){return q.join('.');}).join('_'),fl=(E.dark?'d':'')+(E.ord?'o':'');
-  var s=(tp||fl)?['2',Math.round(E.sp*16),r,h,fl,tp,E.name.replace(/~/g,'-')].join('~'):['1',Math.round(E.sp*16),r,h,E.name.replace(/~/g,'-')].join('~');
+  var s=v2?['2',Math.round(E.sp*16),r,h,fl,tp,E.name.replace(/~/g,'-')].join('~'):['1',Math.round(E.sp*16),r,h,E.name.replace(/~/g,'-')].join('~');
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function decLevel(code){try{var s=decodeURIComponent(escape(atob(code.replace(/-/g,'+').replace(/_/g,'/')))),p=s.split('~'),v2=p[0]==='2';if(!(p[0]==='1'&&p.length>=5)&&!(v2&&p.length>=7))return null;
     var sp=+p[1]/16;if([.75,1,1.25].indexOf(sp)<0)return null;
     var flat='',re=v2?/([#.SECka-i])(\d*)/g:/([#.SEk])(\d*)/g,mm;while((mm=re.exec(p[2]))){flat+=new Array((+mm[2]||1)+1).join(mm[1]);if(flat.length>PK.W*PK.H)return null;}
     if(flat.length!==PK.W*PK.H)return null;flat=flat.replace(/[a-i]/g,function(c){return String(c.charCodeAt(0)-96);});var m=[];for(var y=0;y<PK.H;y++)m.push(flat.slice(y*PK.W,(y+1)*PK.W).split(''));
-    var hz=p[3]?p[3].split('_').map(function(t){var k=t[0],n=t.slice(1).split('.').map(Number);if((v2?'LPZONYD':'LPZ').indexOf(k)<0||n.length!==5||n.some(function(v){return !(v>=0&&v<PK.W);}))throw 0;
-      if(n[1]>=PK.H||n[3]>=PK.H)throw 0;return {k:k,a:[n[0],n[1]],b:[n[2],n[3]],ph:(n[4]%4)/4};}):[];
+    var hz=p[3]?p[3].split('_').map(function(t){var k=t[0],n=t.slice(1).split('.').map(Number);if((v2?'LPZONYD':'LPZ').indexOf(k)<0||!(n.length===5||(v2&&n.length===6))||n.some(function(v){return !(v>=0&&v<PK.W);}))throw 0;
+      if(n[1]>=PK.H||n[3]>=PK.H)throw 0;var z={k:k,a:[n[0],n[1]],b:[n[2],n[3]],ph:(n[4]%4)/4};if(n.length===6)z.dir=n[5]?1:-1;return z;}):[];
     if(hz.length>MAXHZ)return null;
     var fl=v2?p[4]:'',tp=v2&&p[5]?p[5].split('_').map(function(t){var n=t.split('.').map(Number);if(n.length!==4||n.some(function(v,j){return !(v>=0&&v<(j%2?PK.H:PK.W));}))throw 0;return n;}):[];
     if(tp.length>MAXTP)return null;
@@ -387,19 +390,28 @@ function workshop(){leaving();EDIT=null;var s=$('[data-s="ws"]'),my=SV.my||[],h=
     inp.addEventListener('change',function(){var E=SV.my[+inp.dataset.i];E.name=inp.value.replace(/~/g,'-').trim().slice(0,24)||E.name;save();});});
   show('ws');}
 /* --- the editor --- */
-function edit(E){EDIT={E:E,tool:'wall',pa:null,drag:false,last:''};edRebuild();show(null);edBar();edMsg(L2('Duvar: sürükleyerek çiz. Araçlar aşağıda.','Wall: drag to draw. Tools are below.'));EV('atolye/duzenle');}
+/* undo / redo: whole-level snapshots (a level is a few KB at most); one drag stroke is one step */
+function snap(E){return JSON.stringify({m:E.m,hz:E.hz,tp:E.tp||[],dark:!!E.dark,ord:!!E.ord,sp:E.sp});}
+function unsnap(E,t){var o=JSON.parse(t);E.m=o.m;E.hz=o.hz;E.tp=o.tp;E.dark=o.dark;E.ord=o.ord;E.sp=o.sp;}
+function edHist(dir){var H=dir<0?EDIT.undo:EDIT.redo,O=dir<0?EDIT.redo:EDIT.undo;if(!H.length){edMsg(dir<0?L2('Geri alınacak bir şey yok.','Nothing to undo.'):L2('İleri alınacak bir şey yok.','Nothing to redo.'),1);return;}
+  O.push(EDIT.cur);EDIT.cur=H.pop();EDIT.pa=null;unsnap(EDIT.E,EDIT.cur);EDIT.E.proof=null;edRebuild();edBar();saveMy(EDIT.E);AU.play('ui');
+  edMsg((dir<0?L2('Geri alındı','Undone'):L2('İleri alındı','Redone'))+' · '+L2('geri ','undo ')+EDIT.undo.length+' · '+L2('ileri ','redo ')+EDIT.redo.length);}
+function edInfo(){var E=EDIT&&EDIT.E,b=$('.pk-edinfo');if(!E||!b)return;var nk=keyCount(E),nh=E.hz.length,nt=(E.tp||[]).length;
+  function it(lbl,n,max){return '<span'+(n>=max?' class="full"':'')+'>'+lbl+' <b>'+n+'/'+max+'</b></span>';}
+  b.innerHTML=it('◆',nk,MAXK)+it('●',nh,MAXHZ)+it('⊚',nt,MAXTP)+(E.proof&&E.proof.ok?'<span style="color:#2ef59a">✓ '+diffName(E.proof.dm)+'</span>':'');}
+function edit(E){EDIT={E:E,tool:'wall',pa:null,drag:false,last:'',undo:[],redo:[],cur:snap(E),hov:null};edRebuild();show(null);edBar();edMsg(L2('Duvar: sürükleyerek çiz. Araçlar aşağıda.','Wall: drag to draw. Tools are below.'));EV('atolye/duzenle');}
 function edRebuild(){var E=EDIT.E;E.tp=E.tp||[];CUSTOM=toDef(E,true);var lv;try{lv=PK.load(CUSTOM);}catch(e){return;}
   DEMO={demo:1,edit:1,i:CUS,lv:lv,T:DEMO&&DEMO.edit?DEMO.T:0,p:[-9,-9],keys:lv.keys.map(function(){return 0;}),marks:[],pop:[],parts:[],trail:[],dead:0,won:0,shake:0,flash:0,view:{x0:0,y0:0,w:PK.W,h:PK.H},rot:false,tpT:-9,lzOn:{},drShut:{}};
   fit();}
 function edBar(){var b=$('.pk-ed'),E=EDIT.E,old=b.querySelector('.pk-edt'),sl=old?old.scrollLeft:0,h='<div class="pk-edt">';
-  tools().forEach(function(t){var on=t[3]?!!E[t[0]]:EDIT.tool===t[0];h+=(t[3]&&t[0]==='ord'?'<span class="pk-tlsep" aria-hidden="true"></span>':'')+'<button type="button" class="pk-tl'+(t[3]?' tg':'')+(on?' on':'')+'" data-act="edtool" data-i="'+t[0]+'" aria-pressed="'+on+'" title="'+t[2]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>';});
+  tools().forEach(function(t){var on=t[3]===1?!!E[t[0]]:t[3]?false:EDIT.tool===t[0];h+=(t[3]&&t[0]==='ord'?'<span class="pk-tlsep" aria-hidden="true"></span>':'')+'<button type="button" class="pk-tl'+(t[3]?' tg':'')+(on?' on':'')+'" data-act="edtool" data-i="'+t[0]+'" aria-pressed="'+on+'" title="'+t[2]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>';});
   var spn=E.sp<1?L2('Hızlı','Fast'):E.sp>1?L2('Yavaş','Slow'):L2('Orta','Medium');
-  h+='</div><div class="pk-eda"><button type="button" class="pk-btn" data-act="edspeed">⏱ '+spn+'</button><button type="button" class="pk-btn pri" data-act="edproof">✓ '+L2('Kanıtla','Prove')+'</button><button type="button" class="pk-btn" data-act="edplay">▶ '+L2('Dene','Try')+'</button>'
+  h+='</div><div class="pk-eda"><button type="button" class="pk-btn pk-un" data-act="edundo" aria-label="'+L2('Geri al','Undo')+'" title="'+L2('Geri al (Ctrl+Z)','Undo (Ctrl+Z)')+'"'+(EDIT.undo.length?'':' disabled')+'>↶</button><button type="button" class="pk-btn pk-un" data-act="edredo" aria-label="'+L2('İleri al','Redo')+'" title="'+L2('İleri al (Ctrl+Shift+Z)','Redo (Ctrl+Shift+Z)')+'"'+(EDIT.redo.length?'':' disabled')+'>↷</button><button type="button" class="pk-btn" data-act="edspeed">⏱ '+spn+'</button><button type="button" class="pk-btn pri" data-act="edproof">✓ '+L2('Kanıtla','Prove')+'</button><button type="button" class="pk-btn" data-act="edplay">▶ '+L2('Dene','Try')+'</button>'
    +'<button type="button" class="pk-btn" data-act="edshare"'+(E.proof&&E.proof.ok?'':' disabled')+'>↗ '+L2('Paylaş','Share')+'</button><button type="button" class="pk-btn" data-act="edexit">'+L2('Bitti','Done')+'</button></div>';
   b.innerHTML=h;var t=b.querySelector('.pk-edt');t.scrollLeft=sl;
   /* the strip scrolls on small screens: fade the edge that has more tools behind it */
   function edge(){t.classList.toggle('more-r',t.scrollLeft+t.clientWidth<t.scrollWidth-2);t.classList.toggle('more-l',t.scrollLeft>2);}
-  t.addEventListener('scroll',edge,{passive:true});edge();requestAnimationFrame(edge);}
+  t.addEventListener('scroll',edge,{passive:true});edge();requestAnimationFrame(edge);edInfo();}
 function edMsg(t,warn){var m=$('.pk-edmsg');m.textContent=t;m.classList.toggle('warn',!!warn);}
 function fromScreen(sx,sy){var k=cam.k/dpr*CELL,W=cv.width/dpr,H=cv.height/dpr,oy=(cam.oy||0)/dpr;
   return cam.rot?[cam.cx+(sy-H/2-oy)/k,cam.cy-(sx-W/2)/k]:[cam.cx+(sx-W/2)/k,cam.cy+(sy-H/2-oy)/k];}
@@ -429,17 +441,24 @@ function edDown(e){if(!EDIT||scr||G)return;var c=edCell(e);if(!c)return;e.preven
     if(t==='D'){for(var yy=Math.min(a[1],y);yy<=Math.max(a[1],y);yy++)for(var xx=Math.min(a[0],x);xx<=Math.max(a[0],x);xx++)if(E.m[yy][xx]==='#'){edMsg(L2('Kapı yalnızca zemine konur; arada duvar var.','A door goes on floor only; there is a wall in the way.'),1);return;}}
     var same=E.hz.filter(function(z){return z.k===t;}).length;E.hz.push({k:t,a:a,b:c,ph:(same%2)*.5});edChanged();
     edMsg(t==='D'?L2('Kapı eklendi: periyodun yarısında açık, yarısında kapalı.','Door added: open half the time, shut the other half.'):L2('Eklendi. Bir tane daha koymak için yine iki noktaya dokun.','Added. Tap two more points to place another.'));return;}
+  if(t==='ph'){var hit=E.hz.filter(function(z){return onPath(z,x+.5,y+.5);});
+    if(!hit.length){edMsg(L2('Zamanlamasını değiştirmek istediğin tehlikeye dokun.','Tap the hazard whose timing you want to change.'),1);return;}
+    var z=hit[hit.length-1];if(!z.dir)z.dir=z.ph?-1:1;z.ph=(Math.round(z.ph*4)+1)%4/4;
+    if(z.ph===0&&'ONYP'.indexOf(z.k)>=0)z.dir=-z.dir;edChanged();
+    edMsg(L2('Faz ','Phase ')+(z.ph*4+1)+'/4'+('ONYP'.indexOf(z.k)>=0?' · '+(z.dir>0?L2('saat yönü','clockwise'):L2('saat yönünün tersi','counter-clockwise')):'')+' · '+L2('dört dokunuşta bir yön değişir','direction flips every fourth tap'));return;}
   if(t==='x'){var pi=padIdx(E,x,y);if(pi>=0){E.tp.splice(pi,1);edChanged();return;}var n=E.hz.length;E.hz=E.hz.filter(function(z){return !onPath(z,x+.5,y+.5);});if(E.hz.length<n)edChanged();else edMsg(L2('Burada tehlike ya da ped yok.','No hazard or pad here.'),1);return;}
-  EDIT.drag=true;EDIT.last='';if(edPaint(c))edChanged();EDIT.last=c.join();}
-function edMove(e){if(!EDIT||!EDIT.drag)return;var c=edCell(e);if(!c||c.join()===EDIT.last)return;EDIT.last=c.join();if(edPaint(c))edChanged();}
-function edUp(){if(EDIT)EDIT.drag=false;}
+  EDIT.drag=true;EDIT.grouped=0;EDIT.last='';if(edPaint(c))edChanged();EDIT.last=c.join();}
+function edMove(e){if(!EDIT)return;var c=edCell(e);if(!EDIT.drag){EDIT.hov=e.pointerType==='mouse'?c:null;return;}if(!c||c.join()===EDIT.last)return;EDIT.last=c.join();if(edPaint(c))edChanged();}
+function edUp(){if(EDIT){EDIT.drag=false;EDIT.grouped=0;}}
 function padIdx(E,x,y){var t=E.tp||[];for(var i=0;i<t.length;i++)if((t[i][0]===x&&t[i][1]===y)||(t[i][2]===x&&t[i][3]===y))return i;return -1;}
 function onPath(z,px,py){var a=[z.a[0]+.5,z.a[1]+.5],b=[z.b[0]+.5,z.b[1]+.5],r=Math.max(1,Math.round(dist(z.a,z.b)*2)/2),dc=dist(a,[px,py]);
   if(z.k==='O')return Math.abs(dc-r)<.7||dc<.7;if(z.k==='N'||z.k==='Y')return dc<=r+.5;
   if(z.k==='D')return px>=Math.min(a[0],b[0])-.5&&px<=Math.max(a[0],b[0])+.5&&py>=Math.min(a[1],b[1])-.5&&py<=Math.max(a[1],b[1])+.5;
   function seg(p,q){var dx=q[0]-p[0],dy=q[1]-p[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-p[0])*dx+(py-p[1])*dy)/l)):0,ex=p[0]+t*dx-px,ey=p[1]+t*dy-py;return ex*ex+ey*ey<.36;}
   if(z.k!=='P')return seg(a,b);var c=[b[0],a[1]],d=[a[0],b[1]];return seg(a,c)||seg(c,b)||seg(b,d)||seg(d,a);}
-function edChanged(){EDIT.E.proof=null;tidy(EDIT.E);edRebuild();edBar();saveMy(EDIT.E);}
+function edChanged(){var E=EDIT.E;E.proof=null;tidy(E);var now=snap(E);
+  if(now!==EDIT.cur){if(!(EDIT.drag&&EDIT.grouped)){EDIT.undo.push(EDIT.cur);if(EDIT.undo.length>150)EDIT.undo.shift();}if(EDIT.drag)EDIT.grouped=1;EDIT.redo=[];EDIT.cur=now;}
+  edRebuild();edBar();saveMy(E);}
 function edProof(){var E=EDIT.E;edMsg(L2('Çözücü çalışıyor…','The solver is working…'));
   setTimeout(function(){var p=prove(E);E.proof=p;saveMy(E);edBar();
     if(p.ok){edMsg(proofTxt(p)+' · '+L2('paylaşım açıldı','sharing unlocked'));AU.play('allkeys');EV('atolye/kanit');}
@@ -521,7 +540,14 @@ function drawEdit(c,g){camSet(c,0,0);var k=cam.k;c.lineWidth=1/k;c.strokeStyle='
     else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);}c.stroke();});
   c.strokeStyle='rgba(190,140,255,.45)';(EDIT.E.tp||[]).forEach(function(q){c.beginPath();c.moveTo((q[0]+.5)*CELL,(q[1]+.5)*CELL);c.lineTo((q[2]+.5)*CELL,(q[3]+.5)*CELL);c.stroke();});
   if(EDIT.E.dark){c.setLineDash([]);c.strokeStyle='rgba(181,140,255,.55)';c.lineWidth=4/k*dpr;c.strokeRect(2,2,PK.W*CELL-4,PK.H*CELL-4);c.setLineDash([6,6]);}
-  c.setLineDash([]);if(EDIT.pa){var q=EDIT.pa,pul=.5+.5*Math.sin(performance.now()/160);c.strokeStyle='rgba(255,198,92,'+(.5+.5*pul)+')';c.lineWidth=3/k*dpr;c.strokeRect(q[0]*CELL+3,q[1]*CELL+3,CELL-6,CELL-6);}}
+  c.setLineDash([]);if(EDIT.pa){var q=EDIT.pa,pul=.5+.5*Math.sin(performance.now()/160);c.strokeStyle='rgba(255,198,92,'+(.5+.5*pul)+')';c.lineWidth=3/k*dpr;c.strokeRect(q[0]*CELL+3,q[1]*CELL+3,CELL-6,CELL-6);
+    /* mouse: a ghost of what the second click would place */
+    var hv=EDIT.hov,t=EDIT.tool;if(hv&&(hv[0]!==q[0]||hv[1]!==q[1])){var A=[(q[0]+.5)*CELL,(q[1]+.5)*CELL],B=[(hv[0]+.5)*CELL,(hv[1]+.5)*CELL],rr=Math.max(1,Math.round(dist(q,hv)*2)/2)*CELL;
+      c.setLineDash([4,6]);c.lineWidth=2/k*dpr;c.strokeStyle='rgba(255,198,92,.55)';c.beginPath();
+      if(t==='P')c.rect(Math.min(A[0],B[0]),Math.min(A[1],B[1]),Math.abs(B[0]-A[0]),Math.abs(B[1]-A[1]));
+      else if(t==='D')c.rect(Math.min(A[0],B[0])-CELL/2+2,Math.min(A[1],B[1])-CELL/2+2,Math.abs(B[0]-A[0])+CELL-4,Math.abs(B[1]-A[1])+CELL-4);
+      else if(t==='O'||t==='N'||t==='Y'){c.arc(A[0],A[1],rr,0,Math.PI*2);c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);}
+      else{c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);}c.stroke();c.setLineDash([]);}}}
 function drawKeys(c,g,t,a){var lv=g.lv;c.save();c.globalAlpha=a;
   lv.keys.forEach(function(q,i){if(g.keys[i])return;var next=!lv.ordered||i===0||g.keys[i-1],x=q[0]*CELL,y=q[1]*CELL,b=Math.sin(t*3+i)*2;
     c.globalAlpha=a*(next?1:.35);if(next)c.drawImage(keySprite,x-26,y-26+b,52,52);
@@ -554,7 +580,10 @@ function frame(ts){raf=requestAnimationFrame(frame);var dt=Math.min(.1,(ts-(last
 /* ---------- input ---------- */
 function keyVec(){input.x=(keys.r?1:0)-(keys.l?1:0);input.y=(keys.d?1:0)-(keys.u?1:0);}
 var KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
-function kd(e){if(!running)return;if(EDIT&&!scr&&!G){if(e.key==='Escape'){e.preventDefault();workshop();}if(e.target&&e.target.tagName==='INPUT')return;e.stopPropagation();return;}if(e.target&&e.target.tagName==='INPUT'){e.stopPropagation();return;}var k=KM[e.code];
+function kd(e){if(!running)return;if(EDIT&&!scr&&!G){if(e.target&&e.target.tagName==='INPUT')return;
+    if(e.key==='Escape'){e.preventDefault();if(EDIT.pa){EDIT.pa=null;edMsg(L2('İptal edildi.','Cancelled.'));}else workshop();}
+    else if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();edHist(e.shiftKey?1:-1);}
+    else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||e.key==='Y')){e.preventDefault();edHist(1);}e.stopPropagation();return;}if(e.target&&e.target.tagName==='INPUT'){e.stopPropagation();return;}var k=KM[e.code];
   if(k){keys[k]=1;keyVec();e.preventDefault();e.stopPropagation();return;}
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(scr==='pause')resume();else if(!scr&&G)pause();else if(scr==='title')close();else if(scr)show(G&&!G.won&&scr!=='select'?null:'title');return;}
   if((e.key==='p'||e.key==='P')&&G&&!scr){pause();e.preventDefault();return;}
@@ -668,10 +697,13 @@ function act(a,i){
   else if(a==='daily'){autoFs();startDaily();}else if(a==='badges')badgeScreen();else if(a==='dshare')shareDaily();
   else if(a==='ws')workshop();else if(a==='wsnew'){var E0=blankLevel();saveMy(E0);edit(E0);}else if(a==='wsed')edit(SV.my[+i]);else if(a==='wsplay'){autoFs();playCustom(SV.my[+i],'ws');}
   else if(a==='wsshare')shareLevel(SV.my[+i]);else if(a==='wsdel'){var bt=root.querySelector('[data-act="wsdel"][data-i="'+i+'"]');if(bt&&bt.dataset.sure){SV.my.splice(+i,1);save();workshop();}else if(bt){bt.dataset.sure=1;bt.textContent=L2('Emin misin?','Sure?');}}
+  else if(a==='edtool'&&i==='clear'){var E4=EDIT.E,b4=blankLevel();EDIT.pa=null;E4.m=b4.m.map(function(r){return r.map(function(c){return c==='k'?'.':c;});});E4.hz=[];E4.tp=[];E4.ord=false;E4.dark=false;edChanged();
+    edMsg(L2('Bölüm temizlendi. Vazgeçtiysen ↶ ile geri al.','Level cleared. Changed your mind? ↶ undoes it.'));}
+  else if(a==='edundo')edHist(-1);else if(a==='edredo')edHist(1);
   else if(a==='edtool'&&(i==='dark'||i==='ord')){var E3=EDIT.E;EDIT.pa=null;if(i==='dark'){E3.dark=!E3.dark;edMsg(E3.dark?L2('Karanlık açık: oyuncu yalnızca çevresini görür. Düzenlerken her şey görünür kalır.','Dark on: the player only sees around itself. Everything stays visible while you edit.'):L2('Karanlık kapalı.','Dark off.'));}
     else{setOrd(E3,!E3.ord);edMsg(E3.ord?L2('Sıralı anahtarlar: numara sırasıyla toplanır. Numaralar konduğun sırayla verilir.','Ordered keys: collected by number, numbered in the order you place them.'):L2('Anahtarlar istenen sırayla toplanabilir.','Keys can be collected in any order.'));}
     edChanged();}
-  else if(a==='edtool'){EDIT.tool=i;EDIT.pa=null;edBar();var hint={wall:L2('Duvar: sürükleyerek çiz.','Wall: drag to draw.'),floor:L2('Zemin: duvarları sürükleyerek sil.','Floor: drag to clear walls.'),S:L2('Başlangıç bölgesini boya.','Paint the start zone.'),E:L2('Çıkış bölgesini boya.','Paint the exit zone.'),C:L2('Kontrol noktası: güvenli bölge boya, ölünce buradan devam edilir.','Checkpoint: paint a safe zone; after a death you respawn here.'),k:L2('Anahtar koy ya da kaldır (en fazla '+MAXK+'). Sıralı için ① düğmesi.','Place or remove a key (max '+MAXK+'). ① makes them ordered.'),O:L2('Yörünge: önce merkeze, sonra yarıçap için bir noktaya dokun.','Orbit: tap the centre, then a point for the radius.'),N:L2('Çark: merkeze ve kolların uzanacağı yere dokun; iki kol halkalar halinde döner.','Spinner: tap the centre and the arm length; two arms of dots turn.'),Y:L2('Dönen lazer: merkeze ve kolun ucuna dokun.','Laser arm: tap the centre and the tip.'),D:L2('Kapı: iki köşeye dokun; açılıp kapanan bir blok.','Door: tap two corners; a block that opens and shuts.'),T:L2('Işınlanma: iki boş hücreye dokun, birbirine bağlanır.','Teleport: tap two empty cells to link them.'),L:L2('Tarayıcı: iki noktaya dokun, arasında gidip gelir.','Scanner: tap two points; it moves back and forth.'),P:L2('Döngü: iki çapraz köşeye dokun, etrafında döner.','Loop: tap two opposite corners; it circles the box.'),Z:L2('Lazer: iki noktaya dokun, aralıklarla yanar.','Laser: tap two points; it fires in bursts.'),x:L2('Silmek istediğin tehlikeye ya da pede dokun.','Tap a hazard or pad to delete it.')};edMsg(hint[i]||'');}
+  else if(a==='edtool'){EDIT.tool=i;EDIT.pa=null;edBar();var hint={wall:L2('Duvar: sürükleyerek çiz.','Wall: drag to draw.'),floor:L2('Zemin: duvarları sürükleyerek sil.','Floor: drag to clear walls.'),S:L2('Başlangıç bölgesini boya.','Paint the start zone.'),E:L2('Çıkış bölgesini boya.','Paint the exit zone.'),C:L2('Kontrol noktası: güvenli bölge boya, ölünce buradan devam edilir.','Checkpoint: paint a safe zone; after a death you respawn here.'),k:L2('Anahtar koy ya da kaldır (en fazla '+MAXK+'). Sıralı için ① düğmesi.','Place or remove a key (max '+MAXK+'). ① makes them ordered.'),O:L2('Yörünge: önce merkeze, sonra yarıçap için bir noktaya dokun.','Orbit: tap the centre, then a point for the radius.'),N:L2('Çark: merkeze ve kolların uzanacağı yere dokun; iki kol halkalar halinde döner.','Spinner: tap the centre and the arm length; two arms of dots turn.'),Y:L2('Dönen lazer: merkeze ve kolun ucuna dokun.','Laser arm: tap the centre and the tip.'),D:L2('Kapı: iki köşeye dokun; açılıp kapanan bir blok.','Door: tap two corners; a block that opens and shuts.'),T:L2('Işınlanma: iki boş hücreye dokun, birbirine bağlanır.','Teleport: tap two empty cells to link them.'),ph:L2('Zamanlama: bir tehlikeye dokun, çeyrek periyot kayar. Aynı ritimdeki tehlikeleri böyle ayır.','Timing: tap a hazard to shift it by a quarter period. Use it to break up hazards that move in step.'),L:L2('Tarayıcı: iki noktaya dokun, arasında gidip gelir.','Scanner: tap two points; it moves back and forth.'),P:L2('Döngü: iki çapraz köşeye dokun, etrafında döner.','Loop: tap two opposite corners; it circles the box.'),Z:L2('Lazer: iki noktaya dokun, aralıklarla yanar.','Laser: tap two points; it fires in bursts.'),x:L2('Silmek istediğin tehlikeye ya da pede dokun.','Tap a hazard or pad to delete it.')};edMsg(hint[i]||'');}
   else if(a==='edspeed'){var E1=EDIT.E;E1.sp=E1.sp===1?.75:E1.sp<1?1.25:1;edChanged();}else if(a==='edproof')edProof();else if(a==='edplay'){autoFs();playCustom(EDIT.E,'edit');}
   else if(a==='edshare'){if(EDIT.E.proof&&EDIT.E.proof.ok)shareLevel(EDIT.E);}else if(a==='edexit')workshop();else if(a==='edback'){var E2=CUSTOM.E;G=null;edit(E2);}
   else if(a==='shplay'){autoFs();playCustom(SHARED,'shared');}else if(a==='shcopy'){var E3=JSON.parse(JSON.stringify(CUSTOM&&CUSTOM.E||SHARED));E3.id=Date.now().toString(36);saveMy(E3);edit(E3);}
