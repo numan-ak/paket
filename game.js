@@ -1076,6 +1076,12 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var SFX=function(n,a){try{if(window.sfx&&window.sfx[n])window.sfx[n](a);}catch(e){}};
 var BUZ=function(p){try{if(window.fxBuzz)window.fxBuzz(p);}catch(e){}};
 var EV=function(n){try{if(window.gcEvent)window.gcEvent('oyun/'+n);}catch(e){}};
+/* play telemetry, counted by GoatCounter as event paths: no personal data, no ids, nothing stored server-side
+   beyond a counter per path. Death spots are capped per level per visit so one stuck player can't flood the counts. */
+var TEL={play:0,far:0,spots:{},sent:0};
+function tbin(s){return s<30?'0-30sn':s<60?'30-60sn':s<180?'1-3dk':s<600?'3-10dk':s<1800?'10-30dk':'30dk+';}
+try{addEventListener('pagehide',function(){telEnd();});document.addEventListener('visibilitychange',function(){if(document.hidden)telEnd();else if(TEL.sent){TEL={play:0,far:G&&G.i<LV.length?G.i+1:0,spots:TEL.spots,sent:0};}});}catch(e){}
+function telEnd(){if(TEL.sent||TEL.play<5)return;TEL.sent=1;leaving();EV('oturum/sure/'+tbin(TEL.play));EV('oturum/en-uzak/'+TEL.far);EV('oturum/cihaz/'+(touch?'dokunmatik':'klavye'));}
 /* ---------- saved progress ---------- */
 var KEY='paket.v5',SV;
 /* v4 saves are kept: stars and times move to the same level by name, since the order changed when the game grew to 40 */
@@ -1267,8 +1273,9 @@ function startLevel(i,skipAct){if(!skipAct&&i%5===0&&!SV.acts[i]){actCard(i);ret
   var b=$('.pk-banner');b.querySelector('small').textContent=(i===CUS?(CUSTOM.from==='shared'?L2('PAYLAŞILAN BÖLÜM','SHARED LEVEL'):L2('ATÖLYE','WORKSHOP')):i===DLY?L2('GÜNÜN PAKETİ · ','DAILY PACKET · ')+dateStr():L2('PERDE ','ACT ')+(actOf(i)+1)+' · '+ACT[actOf(i)].n[tr()?0:1].toUpperCase()+' · '+String(i+1).padStart(2,'0')+'/'+LV.length)+(G.assist?' · '+L2('RAHAT MOD','RELAXED'):'');b.querySelector('small').style.color='rgb('+ACT[actOf(i)].c+')';b.querySelector('b').textContent=nm(i);b.querySelector('span').textContent=DEF(i).tip[tr()?0:1];b.classList.add('on');
   $('.pk-tip').textContent=DEF(i).tip[tr()?0:1];$('.pk-brand i').textContent=tagOf(i)+' · '+nm(i);
   var th=$('.pk-touchhint');th.textContent=L2('Parmağını ekranda sürükle: paket o yöne gider','Drag anywhere on screen to steer');th.style.opacity=touch&&i<2?1:0;
-  EV(i===DLY?'gunluk/basla':i===CUS?'atolye/oyna':'bolum-'+(i+1));G.intro=reduce?0:.55;AU.tier(Math.min(3,actOf(i)));AU.play('start');AU.muffle(false);AU.music(SV.opt.mus);}
-function leaving(){var g=G;if(g&&!g.left&&!g.won&&g.time>3){g.left=1;EV((g.i===DLY?'birakti/gunluk':g.i===CUS?'birakti/atolye':'birakti/'+(g.i+1)));}}
+  EV(i===DLY?'gunluk/basla':i===CUS?'atolye/oyna':'bolum-'+(i+1));if(i<LV.length)TEL.far=Math.max(TEL.far,i+1);G.intro=reduce?0:.55;AU.tier(Math.min(3,actOf(i)));AU.play('start');AU.muffle(false);AU.music(SV.opt.mus);}
+function leaving(){var g=G;if(g&&!g.left&&!g.won&&g.time>3){g.left=1;EV((g.i===DLY?'birakti/gunluk':g.i===CUS?'birakti/atolye':'birakti/'+(g.i+1)));
+  if(g.i<LV.length){EV('birakti-olum/'+(g.i+1)+'/'+bucket(g.deaths));EV('birakti-sure/'+(g.i+1)+'/'+tbin(g.time));}}}
 function hud(){if(!G)return;$('.pk-k').textContent=G.keys.filter(Boolean).length+'/'+G.keys.length;$('.pk-d').textContent=G.deaths;$('.pk-dt').textContent=SV.deaths;$('.pk-t').textContent=G.time.toFixed(2);}
 function update(dt){var g=G;if(!g)return;g.T+=g.won||g.dead>0?dt:dt*(g.assist?.7:1);
   if(g.banner>0){g.banner-=dt;if(g.banner<=0)$('.pk-banner').classList.remove('on');}
@@ -1279,7 +1286,7 @@ function update(dt){var g=G;if(!g)return;g.T+=g.won||g.dead>0?dt:dt*(g.assist?.7
   if(g.dead>0){g.dead-=dt;if(g.dead<=0)respawn();return;}
   var ix=input.x,iy=input.y,m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m;}if(g.rot){var tq=ix;ix=iy;iy=-tq;}
   if(m>0.01){if(!g.moved){g.moved=true;$('.pk-touchhint').style.opacity=0;}}
-  if(g.moved||g.T>0)g.time+=dt;
+  if(g.moved||g.T>0){g.time+=dt;TEL.play+=dt;}
   var v=PK.SPEED*dt,prev=[g.p[0],g.p[1]];PK.move(g.lv,g.p,ix*v,iy*v,g.T);
   if(PK.teleport(g.lv,prev,g.p)){g.tpT=g.T;g.trail=[];g.pop.push({x:prev[0],y:prev[1],t:.45,tp:1},{x:g.p[0],y:g.p[1],t:.45,tp:1});AU.play('teleport');BUZ(18);}
   if(m>0.01){g.trail.push([g.p[0],g.p[1]]);if(g.trail.length>7)g.trail.shift();}else if(g.trail.length)g.trail.shift();
@@ -1300,7 +1307,8 @@ function cues(g){var lv=g.lv,t=g.T;
   lv.dr.forEach(function(d,j){var sh=!PK.doorOpen(d,t);if(sh&&g.drShut[j]===false&&Math.hypot(d.x+d.w/2-g.p[0],d.y+d.h/2-g.p[1])<5)AU.play('door');g.drShut[j]=sh;});}
 function nearText(){floatText(L2('KIL PAYI','CLOSE!'));}
 function floatText(txt,col){var g=G,q=toScreen(g.p[0],g.p[1]-PK.HALF-.15),e=document.createElement('div');e.className='pk-near';e.textContent=txt;if(col){e.style.color=col;e.style.textShadow='0 0 10px rgba(255,60,90,.6)';}e.style.left=q[0]+'px';e.style.top=q[1]+'px';$('.pk-stage').appendChild(e);setTimeout(function(){e.remove();},750);}
-function die(cause){var g=G;g.deaths++;SV.deaths++;save();g.cause=cause;g.dead=.75;g.trail=[];g.marks.push([g.p[0],g.p[1]]);if(g.marks.length>60)g.marks.shift();
+function die(cause){var g=G;g.deaths++;SV.deaths++;save();
+  if(g.i<LV.length){var sk=g.i,n0=TEL.spots[sk]||0;if(n0<12){TEL.spots[sk]=n0+1;EV('olum-yer/'+(g.i+1)+'/'+Math.floor(g.p[0])+'-'+Math.floor(g.p[1])+'/'+(cause==='laser'?'lazer':cause==='door'?'kapi':'tarayici'));}}g.cause=cause;g.dead=.75;g.trail=[];g.marks.push([g.p[0],g.p[1]]);if(g.marks.length>60)g.marks.shift();
   var n=reduce?8:26;for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=1.5+Math.random()*4.5;g.parts.push({x:g.p[0],y:g.p[1],vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.55+Math.random()*.4,c:Math.random()<.5?'0':'1'});}
   floatText(cause==='laser'?L2('LAZER','LASERED'):cause==='door'?L2('EZİLDİN','CRUSHED'):L2('YAKALANDIN','CAUGHT'),'#ff7088');g.shake=reduce?0:(cause==='door'?1.4:1);g.flash=1;AU.play(cause==='laser'?'zap':cause==='door'?'crush':'die');AU.duck();BUZ([30,40,70]);hud();badges();}
 function respawn(){var g=G;g.p=g.spawn.slice();g.keys=g.saved.slice();AU.play('respawn');hud();}
@@ -1309,7 +1317,7 @@ function burst(g){var th=ACT[actOf(g.i)],n=reduce?10:46;for(var k=0;k<n;k++){var
   g.pop.push({x:g.p[0],y:g.p[1],t:.6,cp:1},{x:g.p[0],y:g.p[1],t:.5});}
 function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on');burst(g);if(g.i===DLY){winDaily(g);return;}if(g.i===CUS){winCustom(g);return;}var i=g.i,st=stars(i,g.time,g.deaths,g.assist),b=SV.best[i];
   var rec=!b||g.time<b.t;SV.best[i]={t:rec?+g.time.toFixed(2):b.t,d:b?Math.min(b.d,g.deaths):g.deaths,s:Math.max(st,b?b.s:0)};SV.open=Math.max(SV.open,Math.min(LV.length,i+2));save();
-  if(g.time<=PAR[i]&&!g.assist)SV.parHit=1;save();AU.play('win');BUZ([20,40,20,40,60]);EV('gecti-'+(i+1));EV('olum/'+(i+1)+'/'+bucket(g.deaths));badges();
+  if(g.time<=PAR[i]&&!g.assist)SV.parHit=1;save();AU.play('win');BUZ([20,40,20,40,60]);EV('gecti-'+(i+1));EV('olum/'+(i+1)+'/'+bucket(g.deaths));EV('gecti-sure/'+(i+1)+'/'+tbin(g.time));badges();
   setTimeout(function(){if(i===LV.length-1){done();return;}
     var s=$('[data-s="clear"]');s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('BÖLÜM ','LEVEL ')+String(i+1).padStart(2,'0')+L2(' GEÇİLDİ',' CLEARED')+'</small>'+esc(nm(i))+'</p>'
       +'<div class="pk-stars pk-reveal" aria-label="'+st+' / 3"><span class="off">★</span><span class="off">★</span><span class="off">★</span></div>'
@@ -1796,7 +1804,7 @@ function open(opt){if(running)return;opt=opt||{};load();dropGhosts();if(!root)bu
   if(!STANDALONE_URL&&location.hash!=='#paket')try{history.replaceState(null,'',location.pathname+location.search+'#paket');}catch(e){}}
 function refit(){landApply();fit();clearTimeout(refit.t1);clearTimeout(refit.t2);refit.t1=setTimeout(function(){landApply();fit();},180);refit.t2=setTimeout(function(){landApply();fit();},600);}
 function vis(){if(!running)return;if(document.hidden){AU.music(false);if(G&&!scr)pause();}else AU.music(SV.opt.mus);}
-function close(){if(!running)return;document.removeEventListener('visibilitychange',vis);running=false;cancelAnimationFrame(raf);root.classList.remove('on');setTimeout(function(){if(!running)root.style.display='none';},260);
+function close(){if(!running)return;telEnd();document.removeEventListener('visibilitychange',vis);running=false;cancelAnimationFrame(raf);root.classList.remove('on');setTimeout(function(){if(!running)root.style.display='none';},260);
   removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);removeEventListener('blur',blur);removeEventListener('resize',refit);
   leaving();document.documentElement.style.overflow=prevOverflow;G=null;scr=null;keys={};input.x=input.y=0;AU.stopAll();if(fsEl())toggleFs();
   if(location.hash==='#paket')try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
