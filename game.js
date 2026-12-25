@@ -2072,24 +2072,69 @@ function racePick(){var sel=$('.pk-racelv'),v=sel?sel.value:'n:0',inp=$('.pk-rni
   else{RACE.lv=+v.slice(2);RACE.w=null;}return true;}
 function raceShareLink(){var url=RACE.url;shareCard(cardCanvas({col:'255,150,70',lv:PK.load(DEF(RACE.lv)),kicker:'⚔ '+L2('CANLI YARIŞ','LIVE RACE')+' · '+modeName(RACE.mode).toUpperCase(),title:raceLvName(),line:(RACE.nick?RACE.nick+' ':'')+L2('seni yarışa çağırıyor. Linke dokun, hazır ol, aynı anda başlayalım.','is calling you to a race. Tap the link, get ready, and we start together.')}),
   '⚔ Paket · '+L2('Canlı yarış: ','Live race: ')+raceLvName()+' · '+modeName(RACE.mode),url,'paket-yaris.png');}
-function raceHost(){if(!racePick())return;RACE.role='host';RACE.rReady=false;
+/* ---- two ways to reach the other player, tried together:
+   1. WebRTC through PeerJS: direct, fastest, but some networks (strict NAT, firewalls, VPNs) never let it open;
+   2. a relay over a public MQTT broker (WebSocket, works wherever web pages work). Messages carry the room code
+      in the topic and nothing personal beyond the nickname.
+   The guest sends "join" on both; the host answers on whichever arrives first and sticks with it. */
+try{addEventListener('pagehide',function(){if(RACE.conn)RACE.send({t:'bye'});});}catch(e){}
+var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+function mqttLink(code,role,onMsg,onUp){var dead=false,ws=null,bi=0,buf=new Uint8Array(0),ping=null,up=false,queue=[],me=Math.random().toString(36).slice(2,10);
+  var sub='paketyaris/'+code+'/'+(role==='host'?'g':'h'),pub='paketyaris/'+code+'/'+(role==='host'?'h':'g');
+  function str(t){var b=new TextEncoder().encode(t);return [b.length>>8,b.length&255].concat(Array.from(b));}
+  function len(n){var o=[];do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;}
+  function pkt(h,body){return new Uint8Array([h].concat(len(body.length),body));}
+  function sendRaw(u){if(ws&&ws.readyState===1)ws.send(u);}
+  function connect(){if(dead)return;try{ws=new WebSocket(BROKERS[bi%BROKERS.length],'mqtt');}catch(e){bi++;return setTimeout(connect,800);}ws.binaryType='arraybuffer';
+    var opened=false,t=setTimeout(function(){if(!opened){try{ws.close();}catch(e){}}},6000);
+    ws.onopen=function(){opened=true;clearTimeout(t);sendRaw(pkt(0x10,str('MQTT').concat([4,2,0,60],str('pk'+me))));};
+    ws.onmessage=function(e){var d=new Uint8Array(e.data),nb=new Uint8Array(buf.length+d.length);nb.set(buf);nb.set(d,buf.length);buf=nb;parse();};
+    ws.onclose=function(){clearInterval(ping);up=false;if(dead)return;bi++;setTimeout(connect,opened?500:200);};
+    ws.onerror=function(){};}
+  function parse(){for(;;){if(buf.length<2)return;var m=1,v=0,i=1,b;do{if(i>=buf.length)return;b=buf[i++];v+=(b&127)*m;m*=128;}while(b&128);
+    if(buf.length<i+v)return;var type=buf[0]>>4,body=buf.slice(i,i+v);buf=buf.slice(i+v);
+    if(type===2){sendRaw(pkt(0x82,[0,1].concat(str(sub),[0])));}
+    else if(type===9){up=true;ping=setInterval(function(){sendRaw(new Uint8Array([0xC0,0]));},25000);var q=queue;queue=[];q.forEach(publish);onUp&&onUp(link);}
+    else if(type===3){var tl=(body[0]<<8)|body[1],off=2+tl;try{var o=JSON.parse(new TextDecoder().decode(body.slice(off)));if(o&&o.f!==me)onMsg(o.m,link);}catch(e){}}}}
+  function publish(m){if(!up){queue.push(m);return;}sendRaw(pkt(0x30,str(pub).concat(Array.from(new TextEncoder().encode(JSON.stringify({f:me,m:m}))))));}
+  var link={open:true,kind:'relay',send:publish,close:function(){dead=true;link.open=false;clearInterval(ping);try{sendRaw(new Uint8Array([0xE0,0]));ws&&ws.close();}catch(e){}}};
+  connect();return link;}
+function raceStatus(t){var h=$('[data-s="race"] .pk-h');if(h&&RACE.role==='guest'&&!RACE.conn)raceMsg(t);}
+function raceHost(){if(!racePick())return;RACE.role='host';RACE.rReady=false;RACE.gid=null;RACE.links=[];
   var code=raceCode(),local=/yerel/.test(location.hash+location.search);RACE.url=raceUrl(code)+(local?'&yerel':'');
   raceMsg(L2('Oda açılıyor…','Opening a room…'));
-  var ready=function(){raceWaiting(L2('Oda açık.','Room open.'));if(touch&&navigator.share)raceShareLink();EV('yaris/kur/'+(RACE.lv===CUS?'atolye':'bolum')+'/'+RACE.mode);};
-  if(local){raceSetup(localLink(code,'host',{open:function(){ready();},data:raceOn}));return;}
-  loadPeer(function(){try{var p=new Peer('paket-'+code);RACE.peer=p;p.on('open',ready);p.on('error',function(e){raceMsg(L2('Bağlantı kurulamadı: ','Could not connect: ')+(e&&e.type||''),1);});
-    p.on('connection',function(c){if(RACE.conn){c.on('open',function(){try{c.send({t:'full'});}catch(e){}setTimeout(function(){c.close();},300);});return;}
-      c.on('open',function(){raceSetup(c);});c.on('data',raceOn);c.on('close',function(){if(RACE.conn===c){RACE.conn=null;raceOn({t:'bye'});}});});}catch(e){raceMsg(String(e),1);}});}
-function raceJoin(code,local){RACE.role='guest';RACE.nick=SV.nick||L2('Oyuncu','Player');RACE.meReady=false;var s=$('[data-s="race"]');
+  var shown=false,ready=function(){if(shown)return;shown=true;raceWaiting(L2('Oda açık.','Room open.'));if(touch&&navigator.share)raceShareLink();EV('yaris/kur/'+(RACE.lv===CUS?'atolye':'bolum')+'/'+RACE.mode);};
+  var hostIn=function(m,link){if(!m||!m.t)return;
+    if(m.t==='join'){if(RACE.conn&&RACE.gid&&m.g&&m.g!==RACE.gid){link.send({t:'full'});return;}
+      if(RACE.conn&&RACE.gid===m.g)return;RACE.conn=link;RACE.gid=m.g||'x';}
+    else if(link!==RACE.conn)return;
+    if(m.t==='bye'){RACE.gid=null;RACE.conn=null;}
+    raceOn(m);};
+  if(local){var lc=localLink(code,'host',{open:function(){ready();},data:function(m){hostIn(m,lc);}});RACE.links.push(lc);return;}
+  var relay=mqttLink(code,'host',hostIn,function(){ready();});RACE.links.push(relay);
+  loadPeer(function(){try{var p=new Peer('paket-'+code);RACE.peer=p;p.on('open',ready);p.on('error',function(){});
+    p.on('connection',function(c){c.on('data',function(m){hostIn(m,c);});c.on('close',function(){if(RACE.conn===c){RACE.conn=null;RACE.gid=null;raceOn({t:'bye'});}});});}catch(e){}});
+  setTimeout(function(){if(!shown)raceMsg(L2('Oda açılamadı. İnternet bağlantını kontrol edip tekrar dene.','Could not open a room. Check your connection and try again.'),1);},12000);}
+function raceJoin(code,local){RACE.role='guest';RACE.nick=SV.nick||L2('Oyuncu','Player');RACE.meReady=false;RACE.conn=null;RACE.links=[];var gid=Math.random().toString(36).slice(2,10),s=$('[data-s="race"]');
   s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('YARIŞA KATIL','JOIN RACE')+'</small>'+L2('Bağlanıyor…','Connecting…')+'</p>'
    +'<label class="pk-nick">'+L2('Adın','Your name')+'<input type="text" class="pk-rnick" maxlength="16" value="'+esc(SV.nick||'')+'" placeholder="'+L2('takma ad','nickname')+'"></label>'
    +'<p class="pk-racemsg pk-sub" style="margin:8px auto 10px" aria-live="polite"></p><div class="pk-acts"><button class="pk-btn" data-act="racebye" type="button">'+L2('Vazgeç','Cancel')+'</button></div></div>';show('race');
   var inp=s.querySelector('input');if(inp)inp.addEventListener('change',function(){SV.nick=inp.value.trim().slice(0,16);RACE.nick=SV.nick||RACE.nick;save();RACE.send({t:'hi',nick:RACE.nick});});
-  var onData=function(m){if(m&&m.t==='full'){raceMsg(L2('Bu odada zaten bir yarış var.','This room already has a race going.'),1);return;}raceOn(m);};
-  if(local){raceSetup(localLink(code,'guest',{open:function(c){raceSetup(c);},data:onData}));return;}
-  loadPeer(function(){try{var p=new Peer();RACE.peer=p;p.on('open',function(){var c=p.connect('paket-'+code,{reliable:true});c.on('open',function(){raceSetup(c);c.send({t:'join'});});c.on('data',onData);c.on('close',function(){if(RACE.conn===c){RACE.conn=null;raceOn({t:'bye'});}});});
-    p.on('error',function(e){raceMsg(e&&e.type==='peer-unavailable'?L2('Oda bulunamadı; link eski olabilir ya da oda kapandı.','Room not found; the link may be old or the room closed.'):L2('Bağlantı kurulamadı.','Could not connect.'),1);});}catch(e){raceMsg(String(e),1);}});EV('yaris/katil');}
-function raceBye(){RACE.send({t:'bye'});var c=RACE.conn;RACE.conn=null;try{c&&c.close();}catch(e){}try{RACE.peer&&RACE.peer.destroy();}catch(e){}RACE.peer=null;RACE.role=null;RACE.rReady=RACE.meReady=false;if(G&&G.race){G=null;}title();}
+  var guestIn=function(m,link){if(!m||!m.t)return;
+    if(!RACE.conn){if(m.t!=='hello'&&m.t!=='full')return;RACE.conn=link;RACE.links.forEach(function(l){if(l!==link)try{l.close();}catch(e){}});}
+    else if(link!==RACE.conn)return;
+    if(m.t==='full'){raceMsg(L2('Bu odada zaten bir yarış var.','This room already has a race going.'),1);return;}
+    if(m.t==='bye'&&RACE.conn===link){RACE.conn=null;}
+    raceOn(m);};
+  var join={t:'join',g:gid};
+  if(local){var lc=localLink(code,'guest',{open:function(c){c.send(join);},data:function(m){guestIn(m,lc);}});RACE.links.push(lc);return;}
+  raceStatus(L2('Oda aranıyor…','Looking for the room…'));
+  var relay=mqttLink(code,'guest',guestIn,function(l){if(!RACE.conn)l.send(join);});RACE.links.push(relay);
+  /* the relay may come up before the host's; say join again a few times until someone answers */
+  var tries=0,again=setInterval(function(){if(RACE.conn||RACE.role!=='guest'||++tries>12){clearInterval(again);if(!RACE.conn&&RACE.role==='guest')raceMsg(L2('Oda bulunamadı. Link eski olabilir ya da oda kapanmış; oda sahibinden yeni link iste.','Room not found. The link may be old or the room closed; ask the host for a new link.'),1);return;}relay.send(join);},2500);
+  loadPeer(function(){try{var p=new Peer();RACE.peer=p;p.on('error',function(){});p.on('open',function(){var c=p.connect('paket-'+code,{reliable:true});RACE.links.push(c);
+      c.on('open',function(){if(!RACE.conn)c.send(join);});c.on('data',function(m){guestIn(m,c);});c.on('close',function(){if(RACE.conn===c){RACE.conn=null;raceOn({t:'bye'});}});});}catch(e){}});EV('yaris/katil');}
+function raceBye(){RACE.send({t:'bye'});var c=RACE.conn;RACE.conn=null;try{c&&c.close();}catch(e){}(RACE.links||[]).forEach(function(l){try{l.close();}catch(e){}});RACE.links=[];try{RACE.peer&&RACE.peer.destroy();}catch(e){}RACE.peer=null;RACE.role=null;RACE.rReady=RACE.meReady=false;if(G&&G.race){G=null;}title();}
 function raceReady(){RACE.meReady=!RACE.meReady;RACE.send({t:'ready',on:RACE.meReady});raceLobbyState();}
 function raceGo(){if(!RACE.rReady){raceMsg(L2('Rakip henüz hazır değil.','Your rival is not ready yet.'),1);return;}RACE.busy=true;RACE.send({t:'go',mode:RACE.mode});raceCount(3000);}
 function raceCount(ms){RACE.mine=null;RACE.theirs=null;RACE.rx=null;RACE.busy=true;var s=$('[data-s="race"]'),end=Date.now()+ms;
