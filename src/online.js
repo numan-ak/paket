@@ -116,7 +116,7 @@ function onReadForm(){var g=function(q){var e=$('[data-s="race"] '+q);return e?e
 function onHost(o){onNickSave();onlLeaveRoom(true);var code=raceCode();ONL.role='host';ONL.code=code;ONL.me=onTabId();
   ONL.bus=newBus({will:{topic:ONB+'lobi/'+code,msg:'',obj:null,retain:true}});
   ONL.st={code:code,name:o.name,host:ONL.me,cfg:o.cfg,max:o.max,pub:o.pub,phase:'lobby',round:0,players:[{id:ONL.me,nick:onNick(),ready:true,wins:0,host:1}],res:null,champ:null,ts:Date.now()};
-  ONL.bus.sub(onTopic('u'),hostIn);ONL.bus.sub(onTopic('p'),posIn);ONL.bus.sub(onTopic('h'),evIn);
+  ONL.chat=[];ONL.bus.sub(onTopic('u'),hostIn);ONL.bus.sub(onTopic('p'),posIn);ONL.bus.sub(onTopic('h'),evIn);ONL.bus.sub(onTopic('m'),chatIn);
   ONL.bus.sub(ONB+'ara',function(){if(ONL.role==='host'&&ONL.st&&ONL.st.pub)ONL.bus.pub(ONB+'lobi/'+ONL.st.code,lobbyCard(),true);});
   ONL.bus.onUp(function(){hostPush();});clearInterval(ONL.beat);ONL.beat=setInterval(function(){if(ONL.role==='host')hostPush(true);},10000);
   roomScreen();EV('online/kur/'+(o.pub?'acik':'ozel'));}
@@ -175,7 +175,7 @@ function onPos(g){if(!ONL.bus||!g.race)return;var now=Date.now();if(now-ONL.last
 function onJoin(code){onNickSave();code=String(code||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,6);if(code.length!==6)return onMsg(L2('Oda kodu 6 karakter.','A room code has 6 characters.'),1);
   onlLeaveRoom(true);ONL.role='guest';ONL.code=code;ONL.me=onTabId();
   ONL.bus=newBus({will:{topic:ONB+'oda/'+code+'/u',msg:JSON.stringify({t:'bye',id:ONL.me}),obj:{t:'bye',id:ONL.me},retain:false}});
-  ONL.st=null;ONL.bus.sub(onTopic('s'),stIn);ONL.bus.sub(onTopic('h'),evIn);ONL.bus.sub(onTopic('p'),posIn);
+  ONL.st=null;ONL.chat=[];ONL.bus.sub(onTopic('s'),stIn);ONL.bus.sub(onTopic('h'),evIn);ONL.bus.sub(onTopic('p'),posIn);ONL.bus.sub(onTopic('m'),chatIn);
   var s=$('[data-s="race"]');s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('ODAYA KATIL','JOINING')+' · '+esc(code)+'</small>'+L2('Bağlanıyor…','Connecting…')+'</p><p class="pk-onmsg pk-sub"></p><div class="pk-acts"><button class="pk-btn" data-act="online" type="button">'+L2('Vazgeç','Cancel')+'</button></div></div>';show('race');
   var tries=0,say=function(){ONL.bus.pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});};
   ONL.bus.onUp(function(){say();clearInterval(ONL.joinTry);ONL.joinTry=setInterval(function(){if(++tries>8){clearInterval(ONL.joinTry);ONL.joinTry=null;if(!ONL.st||!ONL.st.players.some(function(p){return p.id===ONL.me;}))onMsg(L2('Oda bulunamadı ya da kapanmış.','Room not found or closed.'),1);return;}say();},2000);});
@@ -187,6 +187,15 @@ function onlLeaveRoom(quiet){clearInterval(ONL.joinTry);ONL.joinTry=null;clearIn
   ONL.bus=null;ONL.role=null;ONL.code=null;ONL.st=null;ONL.fin=null;POS={};}
 try{addEventListener('pagehide',function(){if(ONL.bus)onlLeaveRoom(true);});}catch(e){}
 
+/* ---- room chat: short text lines, everyone in the room sees them */
+function chatIn(m){if(!m||!m.id||typeof m.x!=='string')return;var st=ONL.st;if(st&&!st.players.some(function(p){return p.id===m.id;}))return;
+  var line={id:m.id,nick:String(m.n||'?').slice(0,16),x:m.x.slice(0,120),at:Date.now()};ONL.chat=(ONL.chat||[]).concat([line]).slice(-40);
+  var box=$('.pk-chatlog');if(box){box.innerHTML=chatHtml();box.scrollTop=box.scrollHeight;}
+  else if(m.id!==ONL.me&&!(G&&G.race))flash(line.nick+': '+line.x,'💬');if(m.id!==ONL.me)AU.play('ui');}
+function chatHtml(){return (ONL.chat||[]).slice(-30).map(function(l){var st=ONL.st,i=st?st.players.map(function(p){return p.id;}).indexOf(l.id):-1;
+  return '<p'+(l.id===ONL.me?' class="me"':'')+'><b style="color:rgb('+(i>=0?PCOL[i%4]:'207,233,220')+')">'+esc(l.nick)+'</b> '+esc(l.x)+'</p>';}).join('')||'<p class="pk-sub">'+L2('Henüz mesaj yok. Selam ver!','No messages yet. Say hi!')+'</p>';}
+function chatSend(){var inp=$('.pk-chatin');if(!inp||!ONL.bus)return;var x=inp.value.replace(/\s+/g,' ').trim().slice(0,120);if(!x)return;var now=Date.now();if(now-(ONL.chatT||0)<900){onMsg(L2('Biraz yavaş: saniyede bir mesaj.','Slow down: one message a second.'),1);return;}
+  ONL.chatT=now;inp.value='';ONL.bus.pub(onTopic('m'),{id:ONL.me,n:onNick(),x:x});inp.focus();}
 /* ---- the room screen */
 function roomUrl(){return (STANDALONE_URL||location.origin+'/paket/')+'#yaris='+ONL.code+(onlLocal()?'&yerel':'');}
 function roomScreen(){var s=$('[data-s="race"]'),st=ONL.st;if(!st){return;}var host=ONL.role==='host',me=st.players.filter(function(p){return p.id===ONL.me;})[0]||{},need=Math.ceil((st.cfg.rounds||1)/2);
@@ -203,6 +212,7 @@ function roomScreen(){var s=$('[data-s="race"]'),st=ONL.st;if(!st){return;}var h
     +(st.players.length<st.max?'<div class="pk-pl empty"><i></i><b>'+L2('Boş yer','Open seat')+' · '+(st.max-st.players.length)+'</b></div>':'')+'</div>';
   h+='<p class="pk-sub pk-oncfg">'+esc(st.cfg.rand&&st.phase!=='lobby'?L2('Sıradaki: ','Next: ')+cfgName(st.cfg):cfgName(st.cfg))+' · '+(st.cfg.mode==='rahat'?'🐢 '+L2('Rahat','Relaxed'):'⚡ Normal')+' · '+esc(roundsName(st.cfg.rounds||1))+(st.cfg.rand?' · 🎲':'')+(host?' <button class="pk-lnk" data-act="onedit" type="button">⚙ '+L2('değiştir','change')+'</button>':'')+'</p>';
   h+=(st.players.length<2?linkBox(roomUrl()):'<div class="pk-emos">'+EMOS.map(function(e){return '<button type="button" data-act="onemo" data-i="'+e+'" aria-label="'+e+'">'+e+'</button>';}).join('')+'</div>');
+  h+='<div class="pk-chat"><div class="pk-chatlog" aria-live="polite">'+chatHtml()+'</div><form class="pk-chatf" data-act="onchat"><input type="text" class="pk-chatin" maxlength="120" enterkeyhint="send" placeholder="'+L2('Mesaj yaz…','Write a message…')+'" aria-label="'+L2('Mesaj','Message')+'"><button class="pk-btn" type="submit">'+L2('Gönder','Send')+'</button></form></div>';
   var allReady=st.players.length>=2&&st.players.every(function(p){return p.ready;});
   h+='<p class="pk-onmsg pk-sub" aria-live="polite">'+(host?(st.players.length<2?L2('Linki ya da kodu (#'+st.code+') arkadaşlarına gönder; odalar listesinde de görünüyor.','Send the link or code (#'+st.code+') to friends; the room is also in the room list.'):allReady?L2('Herkes hazır.','Everyone is ready.'):L2('Herkesin hazır olmasını bekle.','Waiting for everyone to be ready.')):(me.ready?L2('Oda sahibinin başlatmasını bekle.','Waiting for the host to start.'):L2('Hazır olunca "Hazırım"a bas.','Tap "Ready" when you are.')))+'</p>';
   h+='<div class="pk-acts">'+(host?'<button class="pk-btn pri" data-act="onstart" type="button"'+(allReady?'':' disabled')+'>▶ '+(st.phase==='final'?L2('Yeni maç','New match'):st.round?L2('Sonraki tur','Next round'):L2('Başlat','Start'))+'</button>'
@@ -210,7 +220,7 @@ function roomScreen(){var s=$('[data-s="race"]'),st=ONL.st;if(!st){return;}var h
     +(res?'<button class="pk-btn pk-ico" data-act="oncard" type="button" title="'+L2('Kartı paylaş','Share card')+'" aria-label="'+L2('Kartı paylaş','Share card')+'">↗</button>':'')
     +'<button class="pk-btn pk-ico" data-act="oncopy" type="button" title="'+L2('Linki kopyala','Copy link')+'" aria-label="'+L2('Linki kopyala','Copy link')+'">⧉</button>'
     +'<button class="pk-btn" data-act="onleave" type="button">'+(host?L2('Kapat','Close'):L2('Ayrıl','Leave'))+'</button></div></div>';
-  s.innerHTML=h;show('race');}
+  var old=$('.pk-chatin'),keep=old?old.value:'',foc=old&&document.activeElement===old;s.innerHTML=h;show('race');var ni=$('.pk-chatin'),lg=$('.pk-chatlog');if(lg)lg.scrollTop=lg.scrollHeight;if(ni){ni.value=keep;if(foc)ni.focus();ni.closest('form').addEventListener('submit',function(e){e.preventDefault();chatSend();});}}
 function waitScreen(){var st=ONL.st,s=$('[data-s="race"]');if(!st)return;var left=st.first?Math.max(0,ROUND_GRACE-Math.round((Date.now()-st.first)/1000)):null;
   s.innerHTML='<div class="pk-card pk-onl pk-owait"><p class="pk-h"><small>⚔ '+L2('TUR ','ROUND ')+st.round+'</small>'+L2('Bitirdin!','You finished!')+(ONL.fin?' '+ONL.fin.time.toFixed(2)+' '+L2('sn','s'):'')+'</p>'
    +'<ol class="pk-podium">'+(st.res||[]).map(function(r,k){return '<li class="'+(r.id===ONL.me?'me':'')+'"><span class="pl">'+(r.time!=null?k+1+'.':'—')+'</span><b>'+esc(r.nick)+'</b><span>'+(r.time!=null?r.time.toFixed(2)+' '+L2('sn','s'):L2('pes etti','gave up'))+'</span></li>';}).join('')+'</ol>'
