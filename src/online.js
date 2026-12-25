@@ -135,7 +135,7 @@ function onCreateScreen(edit){var s=$('[data-s="race"]'),st=edit&&ONL.st,c=st?st
   var dis=lock?' disabled':'';
   s.innerHTML='<div class="pk-card pk-onl"><p class="pk-h"><small>⚔ '+(edit?L2('ODA AYARLARI','ROOM SETTINGS'):L2('YENİ ODA','NEW ROOM'))+'</small>'+(edit?esc(st.name):L2('Oda kur','Create a room'))+'</p>'
    +(edit?'':'<label class="pk-nick">'+L2('Oda adı','Room name')+'<input type="text" class="pk-onname" maxlength="24" value="'+esc(onNick()+L2('\'in odası',"'s room"))+'"></label>')
-   +'<div class="pk-nick pk-mode">'+L2('Bölüm','Level')+[['fix','📍 '+L2('Seçtiğim','My pick')],['rand','🎲 '+L2('Her tur rastgele','Random each round')],['vote','🗳 '+L2('Her tur oylama','Vote each round')]].map(function(o){return '<label><input type="radio" name="pkpick" value="'+o[0]+'"'+(pk===o[0]?' checked':'')+'> '+o[1]+'</label>';}).join('')+'</div>'
+   +'<div class="pk-nick pk-mode">'+L2('Bölüm seçimi','Level pick')+[['fix','📍 '+L2('Seçtiğim','My pick')],['rand','🎲 '+L2('Her tur rastgele','Random each round')],['vote','🗳 '+L2('Her tur oylama','Vote each round')]].map(function(o){return '<label><input type="radio" name="pkpick" value="'+o[0]+'"'+(pk===o[0]?' checked':'')+'> '+o[1]+'</label>';}).join('')+'</div>'
    +'<label class="pk-nick pk-lvrow">'+L2('İlk bölüm','First level')+'<select class="pk-racelv">'+lvOptions(sel)+'</select></label>'
    +modeRadios(c.mode).replace(/<input /g,'<input'+dis+' ')
    +'<div class="pk-nick pk-mode">'+L2('Maç','Match')+[1,3,5].map(function(n){return '<label><input type="radio" name="pkrounds" value="'+n+'"'+((c.rounds||1)===n?' checked':'')+dis+'> '+(n===1?L2('Tek tur','1 round'):n+' '+L2('tur','rounds'))+'</label>';}).join('')+'</div>'
