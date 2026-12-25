@@ -1188,7 +1188,7 @@ var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:1
 +'.pk.pk-demo .pk-scr{background:radial-gradient(ellipse 60% 70% at center,rgba(2,10,7,.9),rgba(1,5,3,.45))}'
 +'@container pk (max-height:520px){.pk-scr[data-s="title"] .pk-sub{display:none}.pk-daily{margin:8px auto}.pk-cred{margin-top:10px}}'
 +'.pk-acts.sm .pk-btn{min-height:40px;min-width:120px;font-size:13px}'
-+'.pk-inst{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,130%);width:min(440px,calc(100% - 32px));padding:14px 16px;border-radius:14px;background:rgba(6,22,15,.97);border:1px solid rgba(46,245,154,.45);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 26px rgba(46,245,154,.15);z-index:10;transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .25s;opacity:0;pointer-events:none;color:#cfe9dc;font-size:13px;line-height:1.45}.pk-inst.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.pk-inst b{color:#e8fff4}.pk-inst .r{display:flex;gap:12px;align-items:flex-start}.pk-inst .ic{flex:0 0 40px;width:40px;height:40px;border-radius:10px;object-fit:cover;background:#04110b;border:1px solid rgba(46,245,154,.4);display:grid;place-items:center;color:#2ef59a;font:700 18px ui-monospace,Menlo,monospace}.pk-inst .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.pk-inst .pk-btn{min-height:0;padding:8px 14px;font-size:13px;width:auto}.pk-inst kbd{display:inline-block;padding:0 5px;border:1px solid rgba(207,233,220,.35);border-radius:4px;font:inherit;color:#e8fff4}.pk.pk-land .pk-inst{bottom:12px}.pk-cardimg{display:block;width:min(520px,100%);margin:6px auto 12px;border-radius:12px;border:1px solid rgba(46,245,154,.3);box-shadow:0 12px 30px rgba(0,0,0,.45)}.pk-nick{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#9fc7b4;margin:8px auto}.pk-nick input,.pk-nick select{font:inherit;color:#e8fff4;background:#04110b;border:1px solid rgba(46,245,154,.35);border-radius:8px;padding:8px 10px;min-width:180px}.pk-count{font:800 96px ui-monospace,Menlo,monospace;color:#ff9646;text-align:center;margin:10px 0;text-shadow:0 0 30px rgba(255,150,70,.5)}.pk-btn.pk-chal{border-color:rgba(255,150,70,.6);color:#ffd2b0}.pk-offer{top:max(64px,env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-160%)}.pk-offer.on{transform:translate(-50%,0)}.pk-toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;border-radius:12px;background:rgba(8,26,19,.96);border:1px solid rgba(255,198,92,.55);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(255,198,92,.2);z-index:9;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s,visibility 0s .35s;pointer-events:none;opacity:0;visibility:hidden}.pk-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s}.pk-toast i{font-style:normal;font-size:24px}.pk-toast small{display:block;font-size:10px;letter-spacing:.14em;color:#ffc65c}.pk-toast b{color:#fff;font-size:14px}'
++'.pk-inst{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,130%);width:min(440px,calc(100% - 32px));padding:14px 16px;border-radius:14px;background:rgba(6,22,15,.97);border:1px solid rgba(46,245,154,.45);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 26px rgba(46,245,154,.15);z-index:10;transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .25s;opacity:0;pointer-events:none;color:#cfe9dc;font-size:13px;line-height:1.45}.pk-inst.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.pk-inst b{color:#e8fff4}.pk-inst .r{display:flex;gap:12px;align-items:flex-start}.pk-inst .ic{flex:0 0 40px;width:40px;height:40px;border-radius:10px;object-fit:cover;background:#04110b;border:1px solid rgba(46,245,154,.4);display:grid;place-items:center;color:#2ef59a;font:700 18px ui-monospace,Menlo,monospace}.pk-inst .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.pk-inst .pk-btn{min-height:0;padding:8px 14px;font-size:13px;width:auto}.pk-inst kbd{display:inline-block;padding:0 5px;border:1px solid rgba(207,233,220,.35);border-radius:4px;font:inherit;color:#e8fff4}.pk.pk-land .pk-inst{bottom:12px}.pk-cardimg{display:block;width:min(520px,100%);margin:6px auto 12px;border-radius:12px;border:1px solid rgba(46,245,154,.3);box-shadow:0 12px 30px rgba(0,0,0,.45)}.pk-nick{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#9fc7b4;margin:8px auto}.pk-nick input,.pk-nick select{font:inherit;color:#e8fff4;background:#04110b;border:1px solid rgba(46,245,154,.35);border-radius:8px;padding:8px 10px;min-width:180px}.pk-mode{flex-wrap:wrap}.pk-nick.pk-mode input[type=radio]{min-width:0;width:auto;padding:0;margin:0;border:0;background:none;accent-color:#2ef59a}.pk-mode label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;padding:6px 10px;border:1px solid rgba(46,245,154,.25);border-radius:8px}.pk-mode label:has(input:checked){border-color:#2ef59a;color:#e8fff4;background:rgba(46,245,154,.1)}.pk-btn[disabled]{opacity:.45;cursor:not-allowed}.pk-count{font:800 96px ui-monospace,Menlo,monospace;color:#ff9646;text-align:center;margin:10px 0;text-shadow:0 0 30px rgba(255,150,70,.5)}.pk-btn.pk-chal{border-color:rgba(255,150,70,.6);color:#ffd2b0}.pk-offer{top:max(64px,env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-160%)}.pk-offer.on{transform:translate(-50%,0)}.pk-toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;border-radius:12px;background:rgba(8,26,19,.96);border:1px solid rgba(255,198,92,.55);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(255,198,92,.2);z-index:9;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s,visibility 0s .35s;pointer-events:none;opacity:0;visibility:hidden}.pk-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s}.pk-toast i{font-style:normal;font-size:24px}.pk-toast small{display:block;font-size:10px;letter-spacing:.14em;color:#ffc65c}.pk-toast b{color:#fff;font-size:14px}'
 +'.pk-bds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 20px}@container pk (max-width:520px){.pk-bds{grid-template-columns:repeat(2,1fr)}}.pk-bd{border:1px solid rgba(46,245,154,.14);border-radius:12px;padding:12px 8px;background:rgba(46,245,154,.03);opacity:.5;display:flex;flex-direction:column;align-items:center;gap:4px}'
 +'.pk-bd.on{opacity:1;border-color:rgba(255,198,92,.5);background:rgba(255,198,92,.07)}.pk-bd i{font-style:normal;font-size:24px;line-height:1.2}.pk-bd b{font-size:13px;color:#e8fff4}.pk-bd span{font-size:11px;color:#8fb8a6;line-height:1.3}'
 +'.pk-ed{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(rgba(2,8,6,0),rgba(2,8,6,.92) 30%)}'
@@ -1289,7 +1289,7 @@ function actCard(i){var a=ACT[actOf(i)],s=$('[data-s="act"]');SV.acts[i]=1;save(
   G=null;show('act');}
 function frameOf(lv){var x0=PK.W,y0=PK.H,x1=0,y1=0;for(var j=0;j<PK.H;j++)for(var i=0;i<PK.W;i++)if(lv.m[j][i]!=='#'){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);}
   x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(PK.W-1,x1+1);y1=Math.min(PK.H-1,y1+1);return {x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1};}
-function startLevel(i,skipAct){if(!skipAct&&i%5===0&&!SV.acts[i]){actCard(i);return;}leaving();root.classList.toggle('pk-cus',i===CUS&&!(CUSTOM&&CUSTOM.from==='shared'));var lv=PK.load(DEF(i));
+function startLevel(i,skipAct){if(!skipAct&&i%5===0&&!SV.acts[i]){actCard(i);return;}leaving();root.classList.toggle('pk-cus',i===CUS&&!!CUSTOM&&CUSTOM.from==='edit');var lv=PK.load(DEF(i));
   G={i:i,lv:lv,p:lv.start.spawn.slice(),spawn:lv.start.spawn.slice(),T:0,time:0,deaths:0,keys:lv.keys.map(function(){return 0;}),saved:lv.keys.map(function(){return 0;}),
      dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,lzOn:{},drShut:{},tpT:-9,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist,aUsed:!!SV.opt.assist,ghost:(i<LV.length&&SV.hintLv&&SV.hintLv[i]&&hasPath(i))?mkGhost(PK_PATH[i]):null,gT0:0,rec:[],recT:0,rivals:null,chal:null,race:0};
   DEMO=null;show(null);fit();hud();
@@ -1355,7 +1355,7 @@ function useHint(){var g=G;if(!g||g.i>=LV.length||!hasPath(g.i))return;if(!(SV.h
 /* ---------- a stuck player is offered help: relaxed mode and/or a hint, again a little later if they say no */
 var OFFER_AT=[8,20,40,70,110];
 function offerHide(){var b=$('.pk-offer');if(b)b.classList.remove('on');clearTimeout(offerHide.t);}
-function offerMaybe(g){if(g.i===CUS||OFFER_AT.indexOf(g.deaths)<0)return;var canA=!g.assist,canH=g.i<LV.length&&hasPath(g.i)&&!g.ghost;if(!canA&&!canH)return;
+function offerMaybe(g){if(g.i===CUS||g.race||g.chal||OFFER_AT.indexOf(g.deaths)<0)return;var canA=!g.assist,canH=g.i<LV.length&&hasPath(g.i)&&!g.ghost;if(!canA&&!canH)return;
   var n=hintsAvail(),b=$('.pk-offer');
   b.innerHTML='<div class="r"><div class="ic" aria-hidden="true">✚</div><div><b>'+L2('Zorlandın mı?','Stuck?')+'</b><br>'+(canA?L2('Rahat modda tarayıcılar %30 yavaşlar.','Relaxed mode slows scanners by 30%.'):'')+(canH?' '+(n?L2('İpucu, bölümün çözüm yolunu bir hayaletle gösterir.','A hint shows the way with a ghost.'):L2('Yeni ipucu hakkı için '+hintNext()+' bölüm daha geç.','Clear '+hintNext()+' more level(s) for a hint.')):'')+' <span style="opacity:.7">'+L2('İkisi de bu bölümde en fazla 2 yıldız verir.','Either caps this level at 2 stars.')+'</span></div></div>'
    +'<div class="bt"><button class="pk-btn" type="button" data-act="offno">'+L2('Devam','Keep going')+'</button>'+(canH&&n?'<button class="pk-btn" type="button" data-act="hint">💡 '+L2('İpucu','Hint')+' ('+n+')</button>':'')+(canA?'<button class="pk-btn pri" type="button" data-act="offrelax">'+L2('Rahat mod','Relaxed')+'</button>':'')+'</div>';
@@ -1779,7 +1779,7 @@ function help(){var s=$('[data-s="help"]');
    +'<div><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="10" fill="rgba(190,140,255,.2)" stroke="#c9a6ff" stroke-width="2" stroke-dasharray="5 3"/></svg><span>'+L2('Mor pedler ışınlar; numaralı anahtarlar sırayla alınır.','Purple pads teleport you; numbered keys go in order.')+'</span></div>'
    +'</div><div class="pk-acts"><button class="pk-btn pri" data-act="play" type="button">'+L2('Anladım, başla','Got it, play')+'</button><button class="pk-btn" data-act="about" type="button">ⓘ '+L2('Nasıl yapıldı','How it was made')+'</button><button class="pk-btn" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';
   show('help');}
-function pause(){if(!G)return;var s=$('[data-s="pause"]');
+function pause(){if(!G)return;if(G.race){flash(L2('Yarışta duraklatma yok.','No pausing in a race.'),'⚔');return;}var s=$('[data-s="pause"]');
   s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('DURAKLATILDI','PAUSED')+'</small>'+tagOf(G.i)+' · '+esc(nm(G.i))+'</p><p class="pk-sub">'+DEF(G.i).tip[tr()?0:1]+'</p>'
    +'<div class="pk-acts"><button class="pk-btn pri" data-act="resume" type="button">'+L2('Devam','Resume')+'</button>'+(G.i<LV.length&&hasPath(G.i)&&!G.ghost?'<button class="pk-btn" data-act="hint" type="button">💡 '+L2('İpucu','Hint')+' · '+(hintsAvail()?hintsAvail()+' '+L2('hak','left'):L2(hintNext()+' bölüm sonra','in '+hintNext()+' levels'))+'</button>':'')+'<button class="pk-btn" data-act="retry" type="button">'+L2('Baştan başla','Restart level')+'</button>'+(G.i===CUS&&CUSTOM.from==='edit'?'<button class="pk-btn" data-act="edback" type="button">✎ '+L2('Editöre dön','Editor')+'</button>':(G.i<LV.length?'<button class="pk-btn" data-act="select" type="button">⌗ '+L2('Bölümler','Levels')+'</button>':''))+'<button class="pk-btn" data-act="title" type="button">⌂ '+L2('Ana menü','Main menu')+'</button><button class="pk-btn" data-act="opts" type="button">⚙ '+L2('Ayarlar','Settings')+'</button></div></div>';
   if(G){G.banner=0;$('.pk-banner').classList.remove('on');}keys={};keyVec();show('pause');}
@@ -1837,7 +1837,7 @@ function act(a,i){if(competeAct(a,i))return;
   else if(a==='lv'){autoFs();startLevel(+i);}
   else if(a==='lvgo'){startLevel(+i,true);}
   else if(a==='opts')opts(G?'pause':'title');else if(a==='optback'){if(optBack==='pause'&&G)pause();else title();}
-  else if(a==='opt'){SV.opt[i]=!SV.opt[i];save();if(i==='sfx')AU.set('sfx',SV.opt.sfx);if(i==='mus')AU.set('mus',SV.opt.mus);if(i==='assist'&&G){G.assist=SV.opt.assist;if(G.assist)G.aUsed=true;}if(i==='land'){landApply();setTimeout(fit,60);}opts();}
+  else if(a==='opt'){SV.opt[i]=!SV.opt[i];save();if(i==='sfx')AU.set('sfx',SV.opt.sfx);if(i==='mus')AU.set('mus',SV.opt.mus);if(i==='assist'&&G&&G.race){SV.opt.assist=!SV.opt.assist;save();flash(L2('Yarışın modu yarış bitene kadar değişmez.','The race mode stays until the race ends.'),'⚔');}else if(i==='assist'&&G){G.assist=SV.opt.assist;if(G.assist)G.aUsed=true;}if(i==='land'){landApply();setTimeout(fit,60);}opts();}
   else if(a==='fs'){var wasOpts=scr==='opts';toggleFs();if(wasOpts&&fsOk())setTimeout(opts,250);else if(fsOk())setTimeout(title,300);}
   else if(a==='resume')resume();else if(a==='retry')startLevel(G.i);
   else if(a==='next')startLevel(Math.min(LV.length-1,G.i+1));
@@ -1991,10 +1991,13 @@ function openChallenge(p){var c=chalDecode(p);try{history.replaceState(null,'',l
    +'<p class="pk-sub" style="margin:10px auto 16px">'+(c.ok?L2('Koşusu turuncu hayalet olarak yanında olacak. Onu geç!','Their run will be beside you as an orange ghost. Beat it!'):L2('Bu kayıt doğrulanamadı; süre yine de hedefin.','This recording could not be verified; the time is still your target.'))+(c.flags?' '+L2('Not: rahat mod ya da ipucuyla yapılmış.','Note: made with relaxed mode or a hint.'):'')+'</p>'
    +'<div class="pk-acts"><button class="pk-btn pri" data-act="chalgo" type="button">▶ '+L2('Kabul et','Accept')+'</button><button class="pk-btn" data-act="title" type="button">'+L2('Sonra','Later')+'</button></div></div>';
   show('chal');EV('meydan/ac/'+(c.i+1));}
-function chalGo(){var c=CHAL;if(!c)return;startLevel(c.i,true);var g=G;g.chal=c;g.rivals=c.ok&&c.rec.length?[recGhost(c.rec,c.nick||L2('rakip','rival'),'255,150,70')]:[];}
+function chalGo(){var c=CHAL;if(!c)return;startLevel(c.i,true);var g=G;g.chal=c;g.ghost=null;g.rivals=c.ok&&c.rec.length?[recGhost(c.rec,c.nick||L2('rakip','rival'),'255,150,70')]:[];}
 
-/* ---- live race */
-var RACE={conn:null,peer:null,role:null,lv:0,nick:'',rival:null,rx:null,send:function(m){try{if(RACE.conn&&RACE.conn.open!==false)RACE.conn.send(m);}catch(e){}},rtt:0};
+/* ---- live race
+   The host picks a level (one of theirs or a proven workshop level) and the mode (normal or relaxed, fixed for the
+   whole race). The guest must press "ready" before the host can start; after every race both are unready again. */
+var RACE={conn:null,peer:null,role:null,lv:0,w:null,mode:'normal',nick:'',rival:null,rx:null,rReady:false,meReady:false,
+  send:function(m){try{if(RACE.conn&&RACE.conn.open!==false)RACE.conn.send(m);}catch(e){}},rtt:0};
 function loadPeer(cb){if(window.Peer)return cb();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=cb;s.onerror=function(){raceMsg(L2('Bağlantı aracı yüklenemedi. İnternetin açık mı?','Could not load the connection helper. Are you online?'),1);};document.head.appendChild(s);}
 /* for tests and for two tabs on one machine: #yaris=…&yerel uses a BroadcastChannel instead of the network */
 function localLink(code,role,on){var bc=new BroadcastChannel('paket-race-'+code),c={open:true,send:function(m){bc.postMessage({from:role,m:m});},close:function(){bc.close();}};
@@ -2002,67 +2005,100 @@ function localLink(code,role,on){var bc=new BroadcastChannel('paket-race-'+code)
 function raceCode(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
 function raceUrl(code){return (STANDALONE_URL||location.origin+'/paket/')+'#yaris='+code;}
 function raceMsg(t,bad){var e=$('.pk-racemsg');if(e){e.textContent=t;e.style.color=bad?'#ff9aac':'';}}
-function raceScreen(){var s=$('[data-s="race"]'),opts='';for(var i=0;i<Math.min(LV.length,SV.open);i++)opts+='<option value="'+i+'"'+(i===Math.min(LV.length,SV.open)-1?' selected':'')+'>'+tagOf(i)+' · '+esc(nm(i))+'</option>';
+function modeName(m){return m==='rahat'?L2('Rahat mod','Relaxed mode'):L2('Normal mod','Normal mode');}
+function raceLvName(){return RACE.lv===CUS?(CUSTOM&&CUSTOM.name[0])||L2('Atölye bölümü','Workshop level'):nm(RACE.lv);}
+function raceLvTag(){return RACE.lv===CUS?'✎':tagOf(RACE.lv);}
+function raceScreen(){var s=$('[data-s="race"]'),opts='<optgroup label="'+L2('Bölümler','Levels')+'">',n=Math.min(LV.length,SV.open);
+  for(var i=0;i<n;i++)opts+='<option value="n:'+i+'"'+(i===n-1?' selected':'')+'>'+tagOf(i)+' · '+esc(nm(i))+'</option>';opts+='</optgroup>';
+  var my=(SV.my||[]).filter(function(E){return E.proof&&E.proof.ok;});
+  if(my.length){opts+='<optgroup label="'+L2('Atölyem (kanıtlanmış)','My workshop (proven)')+'">';my.forEach(function(E){opts+='<option value="w:'+esc(E.id)+'">✎ '+esc(E.name)+'</option>';});opts+='</optgroup>';}
   s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('YARIŞ','RACE')+'</small>'+L2('Arkadaşınla aynı anda oyna','Play a friend at the same time')+'</p>'
-   +'<p class="pk-sub" style="margin:0 auto 12px">'+L2('Bir bölüm seç, linki gönder. Arkadaşın açınca ikiniz aynı bölümde, aynı anda başlarsınız; rakibin turuncu görünür. Çıkışa ilk ulaşan kazanır.','Pick a level and send the link. When your friend opens it you both start the same level at once; your rival shows in orange. First to the exit wins.')+'</p>'
+   +'<p class="pk-sub" style="margin:0 auto 12px">'+L2('Bölümü ve modu seç, linki gönder. Arkadaşın açıp "Hazırım" deyince başlatırsın; ikiniz aynı anda başlarsınız, rakibin turuncu görünür. Çıkışa ilk ulaşan kazanır.','Pick the level and mode, send the link. When your friend opens it and taps "Ready", you start; you both begin at once and your rival shows in orange. First to the exit wins.')+'</p>'
    +'<label class="pk-nick">'+L2('Bölüm','Level')+'<select class="pk-racelv">'+opts+'</select></label>'
-   +'<label class="pk-nick">'+L2('Adın','Your name')+'<input type="text" maxlength="16" value="'+esc(SV.nick||'')+'" placeholder="'+L2('takma ad','nickname')+'"></label>'
+   +'<div class="pk-nick pk-mode" role="radiogroup" aria-label="'+L2('Mod','Mode')+'">'+L2('Mod','Mode')
+     +'<label><input type="radio" name="pkmode" value="normal" checked> '+L2('Normal','Normal')+'</label><label><input type="radio" name="pkmode" value="rahat"> '+L2('Rahat (%30 yavaş)','Relaxed (30% slower)')+'</label></div>'
+   +'<label class="pk-nick">'+L2('Adın','Your name')+'<input type="text" class="pk-rnick" maxlength="16" value="'+esc(SV.nick||'')+'" placeholder="'+L2('takma ad','nickname')+'"></label>'
    +'<p class="pk-racemsg pk-sub" style="margin:8px auto 10px" aria-live="polite"></p>'
    +'<div class="pk-acts"><button class="pk-btn pri" data-act="racehost" type="button">'+L2('Oda kur ve linki gönder','Open a room and send the link')+'</button><button class="pk-btn" data-act="racebye" type="button">← '+L2('Geri','Back')+'</button></div>'
    +'<p class="pk-sub" style="margin:14px auto 0;opacity:.75">'+L2('Canlı yarış istemiyorsan: bir bölümü bitirince "Meydan oku" ile koşunu link olarak gönderebilirsin.','Not live? Clear a level and use "Challenge" to send your run as a link.')+'</p></div>';
   show('race');}
 function raceSetup(c){RACE.conn=c;}
 function raceOn(m){if(!m||!m.t)return;
-  if(m.t==='join'&&RACE.role==='host'){RACE.send({t:'hello',lv:LV[RACE.lv].name[1],nick:RACE.nick});}
-  else if(m.t==='hello'&&RACE.role==='guest'){var i=-1;for(var k=0;k<LV.length;k++)if(LV[k].name[1]===m.lv)i=k;if(i<0){raceMsg(L2('Bu bölüm sende yok; oyunu yenile.','You do not have this level; reload the game.'),1);return;}
-    RACE.lv=i;RACE.rival=m.nick||L2('Rakip','Rival');RACE.send({t:'hi',nick:RACE.nick});RACE.send({t:'ping',at:Date.now()});raceLobby();}
+  if(m.t==='join'&&RACE.role==='host'){if(RACE.busy)return;RACE.rReady=false;RACE.send({t:'hello',lv:RACE.lv===CUS?null:LV[RACE.lv].name[1],w:RACE.w,mode:RACE.mode,nick:RACE.nick});}
+  else if(m.t==='hello'&&RACE.role==='guest'){
+    if(m.w){var E=decLevel(m.w);if(!E){raceMsg(L2('Atölye bölümü açılamadı.','Could not open the workshop level.'),1);return;}CUSTOM=toDef(E);CUSTOM.from='race';CUSTOM.E=E;RACE.lv=CUS;RACE.w=m.w;}
+    else{var i=-1;for(var k=0;k<LV.length;k++)if(LV[k].name[1]===m.lv)i=k;if(i<0){raceMsg(L2('Bu bölüm sende yok; oyunu yenile.','You do not have this level; reload the game.'),1);return;}RACE.lv=i;RACE.w=null;}
+    RACE.mode=m.mode==='rahat'?'rahat':'normal';RACE.rival=m.nick||L2('Rakip','Rival');RACE.meReady=false;RACE.send({t:'hi',nick:RACE.nick});RACE.send({t:'ping',at:Date.now()});raceLobby();}
   else if(m.t==='hi'&&RACE.role==='host'){RACE.rival=m.nick||L2('Rakip','Rival');raceLobby();}
+  else if(m.t==='ready'&&RACE.role==='host'){RACE.rReady=!!m.on;raceLobbyState();if(m.on)AU.play('ui');}
   else if(m.t==='ping')RACE.send({t:'pong',at:m.at});
   else if(m.t==='pong')RACE.rtt=Date.now()-m.at;
-  else if(m.t==='go'){raceCount(Math.max(800,3000-RACE.rtt/2));}
+  else if(m.t==='go'&&RACE.role==='guest'){if(!RACE.meReady)return;RACE.mode=m.mode==='rahat'?'rahat':RACE.mode;raceCount(Math.max(800,3000-RACE.rtt/2));}
   else if(m.t==='p'){RACE.rx=m;}
   else if(m.t==='win'){RACE.theirs=m;raceCheck();}
-  else if(m.t==='bye'){raceMsg(L2('Rakip ayrıldı.','Your rival left.'),1);if(G&&G.race)flash(L2('Rakip ayrıldı','Rival left'),'⚠');}}
-function raceLobby(){var s=$('[data-s="race"]');RACE.mine=null;RACE.theirs=null;
-  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('YARIŞ HAZIR','RACE READY')+'</small>'+esc(RACE.nick||L2('Sen','You'))+' vs '+esc(RACE.rival)+'</p>'
-   +'<div class="pk-res"><div><b>'+tagOf(RACE.lv)+'</b><span>'+esc(nm(RACE.lv))+'</span></div></div>'
-   +'<p class="pk-racemsg pk-sub" style="margin:10px auto 14px" aria-live="polite">'+(RACE.role==='host'?L2('Hazır olunca başlat; ikinizde de geri sayım başlar.','Start when ready; the countdown runs on both screens.'):L2('Oda sahibinin başlatmasını bekle.','Waiting for the host to start.'))+'</p>'
-   +'<div class="pk-acts">'+(RACE.role==='host'?'<button class="pk-btn pri" data-act="racego" type="button">▶ '+L2('Başlat','Start')+'</button>':'')+'<button class="pk-btn" data-act="racebye" type="button">'+L2('Ayrıl','Leave')+'</button></div></div>';
-  show('race');AU.play('ui');}
-function raceHost(){var sel=$('.pk-racelv'),inp=$('[data-s="race"] input');RACE.lv=sel?+sel.value:0;if(inp){SV.nick=inp.value.trim().slice(0,16);save();}RACE.nick=SV.nick||L2('Oyuncu','Player');RACE.role='host';
-  var code=raceCode(),url=raceUrl(code),local=/yerel/.test(location.hash+location.search);
+  else if(m.t==='bye'){RACE.rReady=false;RACE.meReady=false;RACE.rx=null;
+    if(G&&G.race){G.race=0;G.rivals=[];flash(L2('Rakip ayrıldı; yarış bitti.','Your rival left; the race is over.'),'⚠');setTimeout(function(){G=null;raceWaiting(L2('Rakip ayrıldı.','Your rival left.'));},1400);}
+    else raceWaiting(L2('Rakip ayrıldı.','Your rival left.'));}}
+/* host: back to waiting for someone to open the link */
+function raceWaiting(msg){if(RACE.role!=='host'){var s0=$('[data-s="race"]');s0.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('YARIŞ','RACE')+'</small>'+esc(msg)+'</p><div class="pk-acts"><button class="pk-btn" data-act="racebye" type="button">⌂ '+L2('Ana menü','Main menu')+'</button></div></div>';show('race');return;}
+  var s=$('[data-s="race"]');s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('ODA AÇIK','ROOM OPEN')+'</small>'+esc(raceLvName())+'</p><p class="pk-sub" style="margin:6px auto">'+esc(modeName(RACE.mode))+'</p>'
+   +'<p class="pk-racemsg pk-sub" style="margin:10px auto 14px" aria-live="polite">'+esc(msg||'')+' '+L2('Link hâlâ geçerli; biri açınca burada görünecek.','The link still works; whoever opens it appears here.')+'</p>'
+   +'<div class="pk-acts"><button class="pk-btn" data-act="raceresend" type="button">↗ '+L2('Linki tekrar gönder','Send the link again')+'</button><button class="pk-btn" data-act="racebye" type="button">'+L2('Odayı kapat','Close the room')+'</button></div></div>';show('race');}
+function raceLobby(){var s=$('[data-s="race"]');RACE.mine=null;RACE.theirs=null;RACE.busy=false;
+  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('YARIŞ ODASI','RACE ROOM')+'</small>'+esc(RACE.nick||L2('Sen','You'))+' vs '+esc(RACE.rival)+'</p>'
+   +'<div class="pk-res"><div><b>'+raceLvTag()+'</b><span>'+esc(raceLvName())+'</span></div><div><b>'+(RACE.mode==='rahat'?'🐢':'⚡')+'</b><span>'+esc(modeName(RACE.mode))+'</span></div></div>'
+   +'<p class="pk-racemsg pk-sub" style="margin:10px auto 14px" aria-live="polite"></p><div class="pk-acts pk-lobbyacts"></div></div>';
+  show('race');raceLobbyState();AU.play('ui');}
+function raceLobbyState(){var acts=$('.pk-lobbyacts');if(!acts)return;
+  if(RACE.role==='host'){acts.innerHTML='<button class="pk-btn pri" data-act="racego" type="button"'+(RACE.rReady?'':' disabled')+'>▶ '+L2('Başlat','Start')+'</button><button class="pk-btn" data-act="racebye" type="button">'+L2('Odayı kapat','Close the room')+'</button>';
+    raceMsg(RACE.rReady?RACE.rival+' '+L2('hazır. Başlatınca ikinizde de geri sayım başlar.','is ready. Start and the countdown runs on both screens.'):L2('Rakibin "Hazırım" demesini bekle.','Waiting for your rival to tap "Ready".'));}
+  else{acts.innerHTML='<button class="pk-btn'+(RACE.meReady?'':' pri')+'" data-act="raceready" type="button">'+(RACE.meReady?'✓ '+L2('Hazırım (geri al)','Ready (undo)'):L2('Hazırım','Ready'))+'</button><button class="pk-btn" data-act="racebye" type="button">'+L2('Ayrıl','Leave')+'</button>';
+    raceMsg(RACE.meReady?L2('Oda sahibinin başlatmasını bekle.','Waiting for the host to start.'):L2('Hazır olunca "Hazırım"a bas. Mod: ','Tap "Ready" when you are. Mode: ')+modeName(RACE.mode)+'.');}}
+function racePick(){var sel=$('.pk-racelv'),v=sel?sel.value:'n:0',inp=$('.pk-rnick'),md=$('[data-s="race"] input[name=pkmode]:checked');
+  if(inp){SV.nick=inp.value.trim().slice(0,16);save();}RACE.nick=SV.nick||L2('Oyuncu','Player');RACE.mode=md&&md.value==='rahat'?'rahat':'normal';
+  if(v.slice(0,2)==='w:'){var id=v.slice(2),E=(SV.my||[]).filter(function(x){return x.id===id;})[0];if(!E)return false;CUSTOM=toDef(E);CUSTOM.from='race';CUSTOM.E=E;RACE.lv=CUS;RACE.w=encLevel(E);}
+  else{RACE.lv=+v.slice(2);RACE.w=null;}return true;}
+function raceShareLink(){var url=RACE.url;shareCard(cardCanvas({col:'255,150,70',lv:PK.load(DEF(RACE.lv)),kicker:'⚔ '+L2('CANLI YARIŞ','LIVE RACE')+' · '+modeName(RACE.mode).toUpperCase(),title:raceLvName(),line:(RACE.nick?RACE.nick+' ':'')+L2('seni yarışa çağırıyor. Linke dokun, hazır ol, aynı anda başlayalım.','is calling you to a race. Tap the link, get ready, and we start together.')}),
+  '⚔ Paket · '+L2('Canlı yarış: ','Live race: ')+raceLvName()+' · '+modeName(RACE.mode),url,'paket-yaris.png');}
+function raceHost(){if(!racePick())return;RACE.role='host';RACE.rReady=false;
+  var code=raceCode(),local=/yerel/.test(location.hash+location.search);RACE.url=raceUrl(code)+(local?'&yerel':'');
   raceMsg(L2('Oda açılıyor…','Opening a room…'));
-  var ready=function(){raceMsg(L2('Link hazır. Arkadaşın açınca burada görünecek.','Link ready. Your friend appears here when they open it.'));
-    shareCard(cardCanvas({col:'255,150,70',lv:PK.load(LV[RACE.lv]),kicker:'⚔ '+L2('CANLI YARIŞ','LIVE RACE'),title:nm(RACE.lv),line:(RACE.nick?RACE.nick+' ':'')+L2('seni yarışa çağırıyor. Linke dokun, aynı anda başlayalım.','is calling you to a race. Tap the link and we start together.')}),
-      '⚔ Paket · '+L2('Canlı yarış: ','Live race: ')+nm(RACE.lv),url+(local?'&yerel':''),'paket-yaris.png');EV('yaris/kur');};
+  var ready=function(){raceWaiting(L2('Link hazır.','Link ready.'));raceShareLink();EV('yaris/kur/'+(RACE.lv===CUS?'atolye':'bolum')+'/'+RACE.mode);};
   if(local){raceSetup(localLink(code,'host',{open:function(){ready();},data:raceOn}));return;}
   loadPeer(function(){try{var p=new Peer('paket-'+code);RACE.peer=p;p.on('open',ready);p.on('error',function(e){raceMsg(L2('Bağlantı kurulamadı: ','Could not connect: ')+(e&&e.type||''),1);});
-    p.on('connection',function(c){if(RACE.conn){c.close();return;}c.on('open',function(){raceSetup(c);});c.on('data',raceOn);c.on('close',function(){raceOn({t:'bye'});RACE.conn=null;});});}catch(e){raceMsg(String(e),1);}});}
-function raceJoin(code,local){RACE.role='guest';RACE.nick=SV.nick||L2('Oyuncu','Player');raceScreen();var s=$('[data-s="race"]');
-  s.querySelector('.pk-acts').innerHTML='<button class="pk-btn" data-act="racebye" type="button">'+L2('Vazgeç','Cancel')+'</button>';s.querySelector('.pk-racelv').closest('label').remove();
-  s.querySelector('.pk-h').innerHTML='<small>⚔ '+L2('YARIŞA KATIL','JOIN RACE')+'</small>'+L2('Bağlanıyor…','Connecting…');
+    p.on('connection',function(c){if(RACE.conn){c.on('open',function(){try{c.send({t:'full'});}catch(e){}setTimeout(function(){c.close();},300);});return;}
+      c.on('open',function(){raceSetup(c);});c.on('data',raceOn);c.on('close',function(){if(RACE.conn===c){RACE.conn=null;raceOn({t:'bye'});}});});}catch(e){raceMsg(String(e),1);}});}
+function raceJoin(code,local){RACE.role='guest';RACE.nick=SV.nick||L2('Oyuncu','Player');RACE.meReady=false;var s=$('[data-s="race"]');
+  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+L2('YARIŞA KATIL','JOIN RACE')+'</small>'+L2('Bağlanıyor…','Connecting…')+'</p>'
+   +'<label class="pk-nick">'+L2('Adın','Your name')+'<input type="text" class="pk-rnick" maxlength="16" value="'+esc(SV.nick||'')+'" placeholder="'+L2('takma ad','nickname')+'"></label>'
+   +'<p class="pk-racemsg pk-sub" style="margin:8px auto 10px" aria-live="polite"></p><div class="pk-acts"><button class="pk-btn" data-act="racebye" type="button">'+L2('Vazgeç','Cancel')+'</button></div></div>';show('race');
   var inp=s.querySelector('input');if(inp)inp.addEventListener('change',function(){SV.nick=inp.value.trim().slice(0,16);RACE.nick=SV.nick||RACE.nick;save();RACE.send({t:'hi',nick:RACE.nick});});
-  if(local){raceSetup(localLink(code,'guest',{open:function(c){raceSetup(c);},data:raceOn}));return;}
-  loadPeer(function(){try{var p=new Peer();RACE.peer=p;p.on('open',function(){var c=p.connect('paket-'+code,{reliable:true});c.on('open',function(){raceSetup(c);c.send({t:'join'});});c.on('data',raceOn);c.on('close',function(){raceOn({t:'bye'});RACE.conn=null;});});
-    p.on('error',function(e){raceMsg(e&&e.type==='peer-unavailable'?L2('Oda bulunamadı; link eski olabilir.','Room not found; the link may be old.'):L2('Bağlantı kurulamadı.','Could not connect.'),1);});}catch(e){raceMsg(String(e),1);}});EV('yaris/katil');}
-function raceBye(){RACE.send({t:'bye'});try{RACE.conn&&RACE.conn.close();}catch(e){}try{RACE.peer&&RACE.peer.destroy();}catch(e){}RACE.conn=null;RACE.peer=null;RACE.role=null;if(G&&G.race){G=null;}title();}
-function raceGo(){RACE.send({t:'go'});raceCount(3000);}
-function raceCount(ms){RACE.mine=null;RACE.theirs=null;RACE.rx=null;var s=$('[data-s="race"]'),end=Date.now()+ms;
-  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+esc(RACE.nick)+' vs '+esc(RACE.rival)+'</small>'+esc(nm(RACE.lv))+'</p><p class="pk-count">3</p></div>';show('race');
-  (function tick(){var left=end-Date.now(),e=$('.pk-count');if(left<=0){startLevel(RACE.lv,true);var g=G;g.race=1;g.rivals=[{name:RACE.rival,col:'255,150,70',at:function(){var m=RACE.rx;return m?[m.x,m.y,m.d]:null;}}];AU.play('start');return;}
+  var onData=function(m){if(m&&m.t==='full'){raceMsg(L2('Bu odada zaten bir yarış var.','This room already has a race going.'),1);return;}raceOn(m);};
+  if(local){raceSetup(localLink(code,'guest',{open:function(c){raceSetup(c);},data:onData}));return;}
+  loadPeer(function(){try{var p=new Peer();RACE.peer=p;p.on('open',function(){var c=p.connect('paket-'+code,{reliable:true});c.on('open',function(){raceSetup(c);c.send({t:'join'});});c.on('data',onData);c.on('close',function(){if(RACE.conn===c){RACE.conn=null;raceOn({t:'bye'});}});});
+    p.on('error',function(e){raceMsg(e&&e.type==='peer-unavailable'?L2('Oda bulunamadı; link eski olabilir ya da oda kapandı.','Room not found; the link may be old or the room closed.'):L2('Bağlantı kurulamadı.','Could not connect.'),1);});}catch(e){raceMsg(String(e),1);}});EV('yaris/katil');}
+function raceBye(){RACE.send({t:'bye'});var c=RACE.conn;RACE.conn=null;try{c&&c.close();}catch(e){}try{RACE.peer&&RACE.peer.destroy();}catch(e){}RACE.peer=null;RACE.role=null;RACE.rReady=RACE.meReady=false;if(G&&G.race){G=null;}title();}
+function raceReady(){RACE.meReady=!RACE.meReady;RACE.send({t:'ready',on:RACE.meReady});raceLobbyState();}
+function raceGo(){if(!RACE.rReady){raceMsg(L2('Rakip henüz hazır değil.','Your rival is not ready yet.'),1);return;}RACE.busy=true;RACE.send({t:'go',mode:RACE.mode});raceCount(3000);}
+function raceCount(ms){RACE.mine=null;RACE.theirs=null;RACE.rx=null;RACE.busy=true;var s=$('[data-s="race"]'),end=Date.now()+ms;
+  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+esc(RACE.nick)+' vs '+esc(RACE.rival)+' · '+esc(modeName(RACE.mode))+'</small>'+esc(raceLvName())+'</p><p class="pk-count">3</p></div>';show('race');
+  (function tick(){var left=end-Date.now(),e=$('.pk-count');if(left<=0){startLevel(RACE.lv,true);var g=G;g.race=1;g.ghost=null;g.assist=g.aUsed=RACE.mode==='rahat';
+      g.rivals=[{name:RACE.rival,col:'255,150,70',at:function(){var m=RACE.rx;return m?[m.x,m.y,m.d]:null;}}];AU.play('start');return;}
     if(e){var n=Math.ceil(left/1000);if(e.textContent!==String(n)){e.textContent=n;AU.play('ui');}}setTimeout(tick,50);})();}
 function raceCheck(){var a=RACE.mine,b=RACE.theirs;if(!a&&!b)return;
-  if(a&&b){raceResult(a.time<=b.time);}else if(b&&!a&&G&&G.race){flash(RACE.rival+' '+L2('çıkışa ulaştı!','reached the exit!'),'⚔');setTimeout(function(){if(G&&G.race&&!G.won){G=null;raceResult(false);}},1600);}else if(a&&!b){raceResult(true);}}
-function raceResult(won){var s=$('[data-s="race"]'),a=RACE.mine,b=RACE.theirs;
-  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+esc(nm(RACE.lv))+'</small>'+(won?L2('Kazandın!','You won!'):esc(RACE.rival)+' '+L2('kazandı','won'))+'</p>'
-   +'<div class="pk-res"><div><b>'+(a?a.time.toFixed(2):'—')+'</b><span>'+esc(RACE.nick)+(a?' · '+a.deaths+' '+L2('ölüm','deaths'):'')+'</span></div><div><b>'+(b?b.time.toFixed(2):'…')+'</b><span>'+esc(RACE.rival)+(b?' · '+b.deaths+' '+L2('ölüm','deaths'):'')+'</span></div></div>'
-   +'<p class="pk-racemsg pk-sub" style="margin:10px auto 14px"></p><div class="pk-acts">'+(RACE.role==='host'?'<button class="pk-btn pri" data-act="racego" type="button">↻ '+L2('Rövanş','Rematch')+'</button>':'<span class="pk-sub">'+L2('Rövanşı oda sahibi başlatır.','The host starts a rematch.')+'</span>')+'<button class="pk-btn" data-act="racecard" type="button">↗ '+L2('Kartı paylaş','Share card')+'</button><button class="pk-btn" data-act="racebye" type="button">'+L2('Ayrıl','Leave')+'</button></div></div>';
-  show('race');AU.play(won?'win':'die');RACE.lastWon=won;EV('yaris/bitti/'+(won?'kazandi':'kaybetti'));}
+  if(a&&b){raceResult(a.time<b.time||(a.time===b.time&&a.deaths<=b.deaths)?!RACE.firstThem:false);}
+  else if(b&&!a&&G&&G.race){RACE.firstThem=true;flash(RACE.rival+' '+L2('çıkışa ulaştı!','reached the exit!'),'⚔');setTimeout(function(){if(G&&G.race&&!G.won){G=null;raceResult(false);}},1600);}
+  else if(a&&!b){raceResult(true);}}
+function raceResult(won){var s=$('[data-s="race"]'),a=RACE.mine,b=RACE.theirs;RACE.busy=false;RACE.rReady=false;RACE.meReady=false;RACE.firstThem=false;
+  s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+esc(raceLvName())+' · '+esc(modeName(RACE.mode))+'</small>'+(won?L2('Kazandın!','You won!'):esc(RACE.rival)+' '+L2('kazandı','won'))+'</p>'
+   +'<div class="pk-res"><div><b>'+(a?a.time.toFixed(2):'—')+'</b><span>'+esc(RACE.nick)+(a?' · '+a.deaths+' '+L2('ölüm','deaths'):'')+'</span></div><div><b>'+(b?b.time.toFixed(2):'—')+'</b><span>'+esc(RACE.rival)+(b?' · '+b.deaths+' '+L2('ölüm','deaths'):'')+'</span></div></div>'
+   +'<p class="pk-racemsg pk-sub" style="margin:10px auto 14px" aria-live="polite"></p><div class="pk-acts pk-lobbyacts"></div>'
+   +'<div class="pk-acts" style="margin-top:8px"><button class="pk-btn" data-act="racecard" type="button">↗ '+L2('Kartı paylaş','Share card')+'</button></div></div>';
+  show('race');raceLobbyState();AU.play(won?'win':'die');RACE.lastWon=won;EV('yaris/bitti/'+(won?'kazandi':'kaybetti'));}
 
 /* ---- wins in a challenge or a race never touch progress */
 function competeWin(g){AU.play('win');BUZ([20,40,20,40,60]);
-  if(g.race){RACE.mine={time:+g.time.toFixed(2),deaths:g.deaths};RACE.send({t:'win',time:RACE.mine.time,deaths:g.deaths});setTimeout(function(){G=null;
-      if(RACE.theirs)raceCheck();else{raceResult(true);}},700);return;}
+  if(g.race){RACE.mine={time:+g.time.toFixed(2),deaths:g.deaths};RACE.send({t:'win',time:RACE.mine.time,deaths:g.deaths});var them=!!RACE.theirs;setTimeout(function(){G=null;raceResult(!them);},700);return;}
   var c=g.chal,mine=+g.time.toFixed(2),win=mine<c.time||(mine===c.time&&g.deaths<c.deaths);LASTRUN=runOf(g);
   setTimeout(function(){var s=$('[data-s="chal"]'),d=Math.abs(mine-c.time).toFixed(2);
     s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+esc(nm(c.i))+'</small>'+(win?L2('Geçtin! ','You won! ')+d+' '+L2('sn daha hızlı','s faster'):L2('Bu sefer olmadı: ','Not this time: ')+d+' '+L2('sn geride','s behind'))+'</p>'
@@ -2092,8 +2128,10 @@ function competeAct(a,i){
   if(a==='racehost'){raceHost();return true;}
   if(a==='racego'){raceGo();return true;}
   if(a==='racebye'){raceBye();return true;}
-  if(a==='racecard'){var a2=RACE.mine,b2=RACE.theirs;shareCard(cardCanvas({col:'255,150,70',lv:PK.load(LV[RACE.lv]),kicker:'⚔ '+L2('CANLI YARIŞ','LIVE RACE'),title:nm(RACE.lv),
-      stats:[[a2?a2.time.toFixed(2):'—',RACE.nick||L2('sen','you')],[b2?b2.time.toFixed(2):'—',RACE.rival||L2('rakip','rival')]],line:RACE.lastWon?L2('Yarışı ben kazandım.','I won the race.'):L2('Rövanş istiyorum.','I want a rematch.')}),'⚔ Paket · '+nm(RACE.lv),null,'paket-yaris.png');return true;}
+  if(a==='raceready'){raceReady();return true;}
+  if(a==='raceresend'){raceShareLink();return true;}
+  if(a==='racecard'){var a2=RACE.mine,b2=RACE.theirs;shareCard(cardCanvas({col:'255,150,70',lv:PK.load(DEF(RACE.lv)),kicker:'⚔ '+L2('CANLI YARIŞ','LIVE RACE')+' · '+modeName(RACE.mode).toUpperCase(),title:raceLvName(),
+      stats:[[a2?a2.time.toFixed(2):'—',RACE.nick||L2('sen','you')],[b2?b2.time.toFixed(2):'—',RACE.rival||L2('rakip','rival')]],line:RACE.lastWon?L2('Yarışı ben kazandım.','I won the race.'):L2('Rövanş istiyorum.','I want a rematch.')}),'⚔ Paket · '+raceLvName(),null,'paket-yaris.png');return true;}
   if(a==='dailycard'){dailyCard();return true;}
   return false;}
 try{window.__pkVerify=chalVerify;window.__pkDecode=chalDecode;window.__pkPaths=typeof PK_PATH!=='undefined'?PK_PATH:null;window.__pkMkGhost=mkGhost;}catch(e){}
