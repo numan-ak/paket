@@ -102,7 +102,7 @@ var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:1
 +'.pk.pk-demo .pk-scr{background:radial-gradient(ellipse 60% 70% at center,rgba(2,10,7,.9),rgba(1,5,3,.45))}'
 +'@container pk (max-height:520px){.pk-scr[data-s="title"] .pk-sub{display:none}.pk-daily{margin:8px auto}.pk-cred{margin-top:10px}}'
 +'.pk-acts.sm .pk-btn{min-height:40px;min-width:120px;font-size:13px}'
-+'.pk-toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;border-radius:12px;background:rgba(8,26,19,.96);border:1px solid rgba(255,198,92,.55);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(255,198,92,.2);z-index:9;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s,visibility 0s .35s;pointer-events:none;opacity:0;visibility:hidden}.pk-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s}.pk-toast i{font-style:normal;font-size:24px}.pk-toast small{display:block;font-size:10px;letter-spacing:.14em;color:#ffc65c}.pk-toast b{color:#fff;font-size:14px}'
++'.pk-inst{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,130%);width:min(440px,calc(100% - 32px));padding:14px 16px;border-radius:14px;background:rgba(6,22,15,.97);border:1px solid rgba(46,245,154,.45);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 26px rgba(46,245,154,.15);z-index:10;transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .25s;opacity:0;pointer-events:none;color:#cfe9dc;font-size:13px;line-height:1.45}.pk-inst.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.pk-inst b{color:#e8fff4}.pk-inst .r{display:flex;gap:12px;align-items:flex-start}.pk-inst .ic{flex:0 0 40px;height:40px;border-radius:10px;background:#04110b;border:1px solid rgba(46,245,154,.4);display:grid;place-items:center;color:#2ef59a;font:700 18px ui-monospace,Menlo,monospace}.pk-inst .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.pk-inst .pk-btn{min-height:0;padding:8px 14px;font-size:13px;width:auto}.pk-inst kbd{display:inline-block;padding:0 5px;border:1px solid rgba(207,233,220,.35);border-radius:4px;font:inherit;color:#e8fff4}.pk.pk-land .pk-inst{bottom:12px}.pk-toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;border-radius:12px;background:rgba(8,26,19,.96);border:1px solid rgba(255,198,92,.55);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(255,198,92,.2);z-index:9;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s,visibility 0s .35s;pointer-events:none;opacity:0;visibility:hidden}.pk-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .2s}.pk-toast i{font-style:normal;font-size:24px}.pk-toast small{display:block;font-size:10px;letter-spacing:.14em;color:#ffc65c}.pk-toast b{color:#fff;font-size:14px}'
 +'.pk-bds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 20px}@container pk (max-width:520px){.pk-bds{grid-template-columns:repeat(2,1fr)}}.pk-bd{border:1px solid rgba(46,245,154,.14);border-radius:12px;padding:12px 8px;background:rgba(46,245,154,.03);opacity:.5;display:flex;flex-direction:column;align-items:center;gap:4px}'
 +'.pk-bd.on{opacity:1;border-color:rgba(255,198,92,.5);background:rgba(255,198,92,.07)}.pk-bd i{font-style:normal;font-size:24px;line-height:1.2}.pk-bd b{font-size:13px;color:#e8fff4}.pk-bd span{font-size:11px;color:#8fb8a6;line-height:1.3}'
 +'.pk-ed{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(rgba(2,8,6,0),rgba(2,8,6,.92) 30%)}'
@@ -145,7 +145,7 @@ function build(){
    +'<div class="pk-stats" aria-live="polite"><span class="k">🔑 <b class="pk-k">0/0</b></span><span title="'+L2('bu bölümde ölüm','deaths this level')+'">✕ <b class="pk-d">0</b></span><span class="tot" title="'+L2('toplam ölüm','total deaths')+'">Σ <b class="pk-dt">0</b></span><span class="tm">⏱ <b class="pk-t">0.00</b></span></div><div class="pk-edinfo" aria-live="polite"></div>'
    +'<button class="pk-btn pk-ic pk-pause" type="button" aria-label="Duraklat">❚❚</button><button class="pk-btn pk-ic fs pk-fs" type="button" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="pk-btn pk-ic pk-x" type="button" aria-label="Kapat">✕</button></div>'
    +'<div class="pk-stage"><canvas class="pk-cv"></canvas><div class="pk-banner"><small></small><b></b><span></span></div><div class="pk-joy"><i></i></div><div class="pk-touchhint"></div>'
-   +'<div class="pk-scr" data-s="act"></div><div class="pk-scr" data-s="opts"></div><div class="pk-scr" data-s="title"></div><div class="pk-scr" data-s="select"></div><div class="pk-scr" data-s="help"></div><div class="pk-scr" data-s="pause"></div><div class="pk-scr" data-s="clear"></div><div class="pk-scr" data-s="done"></div><div class="pk-scr" data-s="badges"></div><div class="pk-scr" data-s="daily"></div><div class="pk-scr" data-s="ws"></div><div class="pk-scr" data-s="shared"></div><div class="pk-scr" data-s="fsh"></div><div class="pk-edmsg"></div><div class="pk-ed"></div><div class="pk-toast" aria-live="polite"></div></div>'
+   +'<div class="pk-scr" data-s="act"></div><div class="pk-scr" data-s="opts"></div><div class="pk-scr" data-s="title"></div><div class="pk-scr" data-s="select"></div><div class="pk-scr" data-s="help"></div><div class="pk-scr" data-s="pause"></div><div class="pk-scr" data-s="clear"></div><div class="pk-scr" data-s="done"></div><div class="pk-scr" data-s="badges"></div><div class="pk-scr" data-s="daily"></div><div class="pk-scr" data-s="ws"></div><div class="pk-scr" data-s="shared"></div><div class="pk-scr" data-s="fsh"></div><div class="pk-edmsg"></div><div class="pk-ed"></div><div class="pk-toast" aria-live="polite"></div><div class="pk-inst" role="dialog" aria-label="'+L2('Ana ekrana ekle','Add to home screen')+'"></div></div>'
    +'<div class="pk-bot"><span class="pk-tip"></span><span class="kb"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> · <kbd>R</kbd> '+L2('yeniden','restart')+' · <kbd>Esc</kbd> '+L2('duraklat','pause')+'</span></div></div>');
   document.body.appendChild(root);cv=$('.pk-cv');cx=cv.getContext('2d');
   $('.pk-x').addEventListener('click',close);$('.pk-pause').addEventListener('click',function(){if(scr)return;pause();});$('.pk-fs').addEventListener('click',toggleFs);
@@ -205,7 +205,7 @@ function frameOf(lv){var x0=PK.W,y0=PK.H,x1=0,y1=0;for(var j=0;j<PK.H;j++)for(va
   x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(PK.W-1,x1+1);y1=Math.min(PK.H-1,y1+1);return {x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1};}
 function startLevel(i,skipAct){if(!skipAct&&i%5===0&&!SV.acts[i]){actCard(i);return;}leaving();var lv=PK.load(DEF(i));
   G={i:i,lv:lv,p:lv.start.spawn.slice(),spawn:lv.start.spawn.slice(),T:0,time:0,deaths:0,keys:lv.keys.map(function(){return 0;}),saved:lv.keys.map(function(){return 0;}),
-     dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,lzOn:{},drShut:{},tpT:-9,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist,rec:[],recT:0};
+     dead:0,parts:[],marks:[],trail:[],shake:0,flash:0,won:0,moved:false,banner:2.2,cp:lv.start.id,pop:[],view:frameOf(lv),rot:false,lzOn:{},drShut:{},tpT:-9,near:0,nearT:{},lockT:0,assist:!!SV.opt.assist,aUsed:!!SV.opt.assist,rec:[],recT:0};
   DEMO=null;show(null);fit();hud();
   var b=$('.pk-banner');b.querySelector('small').textContent=(i===CUS?(CUSTOM.from==='shared'?L2('PAYLAŞILAN BÖLÜM','SHARED LEVEL'):L2('ATÖLYE','WORKSHOP')):i===DLY?L2('GÜNÜN PAKETİ · ','DAILY PACKET · ')+dateStr():L2('PERDE ','ACT ')+(actOf(i)+1)+' · '+ACT[actOf(i)].n[tr()?0:1].toUpperCase()+' · '+String(i+1).padStart(2,'0')+'/'+LV.length)+(G.assist?' · '+L2('RAHAT MOD','RELAXED'):'');b.querySelector('small').style.color='rgb('+ACT[actOf(i)].c+')';b.querySelector('b').textContent=nm(i);b.querySelector('span').textContent=DEF(i).tip[tr()?0:1];b.classList.add('on');
   $('.pk-tip').textContent=DEF(i).tip[tr()?0:1];$('.pk-brand i').textContent=tagOf(i)+' · '+nm(i);
@@ -252,14 +252,14 @@ function respawn(){var g=G;g.p=g.spawn.slice();g.keys=g.saved.slice();AU.play('r
 function bucket(d){return d===0?'0':d<=3?'1-3':d<=10?'4-10':d<=30?'11-30':'30+';}
 function burst(g){var th=ACT[actOf(g.i)],n=reduce?10:46;for(var k=0;k<n;k++){var a=Math.random()*Math.PI*2,sp=2+Math.random()*6;g.parts.push({x:g.p[0],y:g.p[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:.7+Math.random()*.6,c:Math.random()<.5?'0':'1',col:th.c});}
   g.pop.push({x:g.p[0],y:g.p[1],t:.6,cp:1},{x:g.p[0],y:g.p[1],t:.5});}
-function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on');burst(g);if(g.i===DLY){winDaily(g);return;}if(g.i===CUS){winCustom(g);return;}var i=g.i,st=stars(i,g.time,g.deaths,g.assist),b=SV.best[i];
+function win(){var g=G;g.won=1;g.banner=0;$('.pk-banner').classList.remove('on');burst(g);if(g.i===DLY){winDaily(g);return;}if(g.i===CUS){winCustom(g);return;}var i=g.i,st=stars(i,g.time,g.deaths,g.assist||g.aUsed),b=SV.best[i];
   var rec=!b||g.time<b.t;SV.best[i]={t:rec?+g.time.toFixed(2):b.t,d:b?Math.min(b.d,g.deaths):g.deaths,s:Math.max(st,b?b.s:0)};SV.open=Math.max(SV.open,Math.min(LV.length,i+2));save();
-  if(g.time<=PAR[i]&&!g.assist)SV.parHit=1;save();AU.play('win');BUZ([20,40,20,40,60]);EV('gecti-'+(i+1));EV('olum/'+(i+1)+'/'+bucket(g.deaths));EV('gecti-sure/'+(i+1)+'/'+tbin(g.time));badges();
+  if(g.time<=PAR[i]&&!g.assist&&!g.aUsed)SV.parHit=1;EV('gecti-mod/'+(i+1)+'/'+(g.aUsed?'rahat':'normal'));save();AU.play('win');BUZ([20,40,20,40,60]);EV('gecti-'+(i+1));EV('olum/'+(i+1)+'/'+bucket(g.deaths));EV('gecti-sure/'+(i+1)+'/'+tbin(g.time));badges();
   setTimeout(function(){if(i===LV.length-1){done();return;}
     var s=$('[data-s="clear"]');s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('BÖLÜM ','LEVEL ')+String(i+1).padStart(2,'0')+L2(' GEÇİLDİ',' CLEARED')+'</small>'+esc(nm(i))+'</p>'
       +'<div class="pk-stars pk-reveal" aria-label="'+st+' / 3"><span class="off">★</span><span class="off">★</span><span class="off">★</span></div>'
       +'<div class="pk-res"><div><b>'+fmt(g.time)+'</b><span>'+L2('süre','time')+(rec&&b?' · '+L2('rekor','best'):'')+'</span></div><div><b>'+g.deaths+'</b><span>'+L2('ölüm','deaths')+'</span></div><div><b>'+fmt(PAR[i]*1.6+1.5)+'</b><span>'+L2('3★ hedef','3★ target')+'</span></div></div>'+(g.near?'<p class="pk-sub" style="margin:8px 0 0;color:#ffd27a">'+g.near+' '+L2('kıl payı kaçış','near misses')+'</p>':'')
-      +'<p class="pk-sub" style="margin:10px auto 18px">'+(g.assist?L2('Rahat modda en fazla 2 yıldız alınır.','Relaxed mode caps the run at 2 stars.'):st<3?L2('3 yıldız için ölmeden ve hedef sürenin altında bitir.','For 3 stars: no deaths and under the target time.'):L2('Kusursuz geçiş.','Flawless run.'))+'</p>'
+      +'<p class="pk-sub" style="margin:10px auto 18px">'+(g.assist||g.aUsed?L2('Bu denemede rahat mod açıldığı için en fazla 2 yıldız alınır.','Relaxed mode was on during this run, so it caps at 2 stars.'):st<3?L2('3 yıldız için ölmeden ve hedef sürenin altında bitir.','For 3 stars: no deaths and under the target time.'):L2('Kusursuz geçiş.','Flawless run.'))+'</p>'
       +'<div class="pk-acts"><button class="pk-btn pri" data-act="next" type="button">'+L2('Sonraki bölüm →','Next level →')+'</button><button class="pk-btn" data-act="retry" type="button">'+L2('Tekrar dene','Retry')+'</button><button class="pk-btn" data-act="select" type="button">'+L2('Bölümler','Levels')+'</button></div></div>';
     show('clear');var sp=s.querySelectorAll('.pk-reveal span');for(var q=0;q<st;q++)(function(q){setTimeout(function(){sp[q].className='pop';AU.play('star',q);},280+q*260);})(q);},650);}
 function starHtml(n){var h='';for(var k=1;k<=3;k++)h+=k<=n?'★':'<span class="off">★</span>';return h;}
@@ -286,7 +286,7 @@ function startDaily(){var dn=Math.max(1,PKD.dayNo());if(DAILY&&DAILY.daily===dn)
     if(scr!=='daily')return;if(def){dailyReady(def);return;}
     s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('GÜNÜN PAKETİ','DAILY PACKET')+'</small>'+L2('Bugün bölüm üretilemedi','No level could be made today')+'</p><div class="pk-acts"><button class="pk-btn pri" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';});},60);}
 function winDaily(g){var dn=g.lv.def.daily,b=SV.daily[dn],first=!b;
-  SV.daily[dn]={t:b?Math.min(b.t,+g.time.toFixed(2)):+g.time.toFixed(2),d:b?Math.min(b.d,g.deaths):g.deaths,f:b?b.f:{t:+g.time.toFixed(2),d:g.deaths}};save();
+  SV.daily[dn]={t:b?Math.min(b.t,+g.time.toFixed(2)):+g.time.toFixed(2),d:b?Math.min(b.d,g.deaths):g.deaths,f:b?b.f:{t:+g.time.toFixed(2),d:g.deaths,a:g.aUsed?1:0}};save();
   AU.play('win');BUZ([20,40,20,40,60]);if(first){EV('gunluk/bitti');EV('gunluk/olum/'+bucket(g.deaths));}badges();
   var stk=streak();
   setTimeout(function(){var s=$('[data-s="clear"]'),r=SV.daily[dn];
@@ -297,7 +297,7 @@ function winDaily(g){var dn=g.lv.def.daily,b=SV.daily[dn],first=!b;
      +'<div class="pk-acts"><button class="pk-btn pri" data-act="dshare" type="button">'+L2('Sonucu paylaş','Share result')+'</button><button class="pk-btn" data-act="retry" type="button">'+L2('Tekrar oyna','Play again')+'</button><button class="pk-btn" data-act="title" type="button">'+L2('Ana menü','Menu')+'</button></div></div>';
     show('clear');},650);}
 function shareDaily(){var dn=PKD.dayNo(),r=SV.daily[dn];if(!r)return;var stk=streak(),sq=r.f.d===0?'🟩🟩🟩':r.f.d<=3?'🟩🟩⬛':'🟩⬛⬛';
-  var txt=L2('Paket · Günün paketi #','Paket · Daily packet #')+dn+'\n'+sq+' '+fmt(r.f.t)+' · '+r.f.d+' '+L2('ölüm','deaths')+(stk>1?' · 🔥 '+stk:'')+'\n'+(STANDALONE_URL||location.origin+'/paket/');
+  var txt=L2('Paket · Günün paketi #','Paket · Daily packet #')+dn+'\n'+sq+' '+fmt(r.f.t)+' · '+r.f.d+' '+L2('ölüm','deaths')+(r.f.a?' · '+L2('rahat mod','relaxed'):'')+(stk>1?' · 🔥 '+stk:'')+'\n'+(STANDALONE_URL||location.origin+'/paket/');
   if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){if(window.toast)window.toast(L2('Panoya kopyalandı','Copied to clipboard'));});}
 /* ---------- badges ---------- */
 function idx(en){for(var i=0;i<LV.length;i++)if(LV[i].name[1]===en)return i;return -1;}
@@ -614,11 +614,11 @@ function pollPad(){if(!navigator.getGamepads)return;var ps=navigator.getGamepads
   if(Math.hypot(x,y)>.2){gp=true;input.x=x;input.y=y;}else if(gp){gp=false;input.x=input.y=0;keyVec();}
   var st=p.buttons[9]&&p.buttons[9].pressed;if(st&&!pollPad.st){if(scr==='pause')resume();else if(!scr&&G)pause();}pollPad.st=st;}
 /* ---------- screens ---------- */
-function show(name){scr=name;if(!G&&!DEMO&&name)demo();root.classList.toggle('pk-demo',!G&&!!DEMO&&!DEMO.edit);root.classList.toggle('pk-editing',!!EDIT&&!name&&!G);if(EDIT&&!name)requestAnimationFrame(function(){root.style.setProperty('--edh',$('.pk-ed').offsetHeight+'px');fit();});root.querySelectorAll('.pk-scr').forEach(function(s){s.classList.toggle('on',s.dataset.s===name);});
+function show(name){scr=name;if(name!=='title')instHide();if(!G&&!DEMO&&name)demo();root.classList.toggle('pk-demo',!G&&!!DEMO&&!DEMO.edit);root.classList.toggle('pk-editing',!!EDIT&&!name&&!G);if(EDIT&&!name)requestAnimationFrame(function(){root.style.setProperty('--edh',$('.pk-ed').offsetHeight+'px');fit();});root.querySelectorAll('.pk-scr').forEach(function(s){s.classList.toggle('on',s.dataset.s===name);});
   $('.pk-pause').style.visibility=name?'hidden':'visible';$('.pk-stats').style.visibility=G?'visible':'hidden';if(!G){$('.pk-brand i').textContent='';$('.pk-tip').textContent='';}
   AU.muffle(!!name);if(name){var b=root.querySelector('.pk-scr.on .pk-btn.pri')||root.querySelector('.pk-scr.on .pk-btn');if(b&&!touch)setTimeout(function(){try{b.focus({preventScroll:true});}catch(e){}},60);}}
 function tile(a,ic,t,sub,cls){return '<button class="pk-tile'+(cls?' '+cls:'')+'" data-act="'+a+'" type="button"><i>'+ic+'</i><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'<small>&nbsp;</small>')+'</button>';}
-function title(){leaving();EDIT=null;if(DEMO&&DEMO.edit)DEMO=null;var s=$('[data-s="title"]'),dn=PKD.dayNo(),dd=SV.daily[dn],stk=streak(),nx=Math.min(LV.length,SV.open)-1,ac=ACT[actOf(nx)],fin=SV.open>LV.length,
+function title(){leaving();EDIT=null;setTimeout(function(){if(scr==='title')instAsk();},1400);if(DEMO&&DEMO.edit)DEMO=null;var s=$('[data-s="title"]'),dn=PKD.dayNo(),dd=SV.daily[dn],stk=streak(),nx=Math.min(LV.length,SV.open)-1,ac=ACT[actOf(nx)],fin=SV.open>LV.length,
     nb=0;LV.forEach(function(_,i){if(SV.best[i])nb++;});var pct=Math.round(nb/LV.length*100),fsT=false;
   s.innerHTML='<div class="pk-hub"><div class="pk-hl"><p class="pk-logo">PAKET</p><p class="pk-tag">'+L2('Güvenlik duvarından kaç.','Escape the firewall.')+'</p>'
    +'<p class="pk-sub">'+L2('Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. '+LV.length+' bölüm, '+ACT.length+' perde; her biri çözücüyle kanıtlandı, son perde neredeyse imkânsız.','You are a data packet. Grab every key without touching a red scanner and reach the exit. '+LV.length+' levels in '+ACT.length+' acts, each proven beatable by a solver; the last act is close to impossible.')+'</p>'
@@ -683,6 +683,24 @@ var LAND=false;
 function landApply(){var want=touch&&innerHeight>innerWidth;if(want!==LAND){LAND=want;root.classList.toggle('pk-land',LAND);if(LAND&&!landApply.told&&running){landApply.told=1;setTimeout(function(){flash(L2('Telefonu sola yatır','Turn your phone left'),'⟳');},600);}}
   if(LAND){root.style.width=innerHeight+'px';root.style.height=innerWidth+'px';root.style.left=innerWidth+'px';}else{root.style.width=root.style.height=root.style.left='';}}
 var STANDALONE=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
+/* "add to home screen": the browser's own install dialog where there is one (Chrome, Edge, Android), written steps where
+   there isn't (iPhone/iPad, Safari on a Mac). Only on the game's own page, never inside the installed app; asked at most
+   once a day and never again after two "not now"s or an install. */
+var INST={ev:null,shown:0};
+var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),MACSAFARI=!IOS&&/Macintosh/.test(UA)&&/Safari\//.test(UA)&&!/Chrome|Chromium|Edg|Firefox/.test(UA);
+try{addEventListener('beforeinstallprompt',function(e){e.preventDefault();INST.ev=e;if(scr==='title')setTimeout(instAsk,600);});
+  addEventListener('appinstalled',function(){SV.inst={done:1};save();instHide();EV('kurulum/kuruldu');});}catch(e){}
+function instHide(){var b=$('.pk-inst');if(b)b.classList.remove('on');}
+function instAsk(){if(!STANDALONE_URL||STANDALONE||INST.shown||G||EDIT)return;var st=SV.inst||{};if(st.done||(st.no||0)>=2)return;
+  var today=new Date().toDateString();if(st.last===today)return;
+  var how=INST.ev?'native':IOS?'ios':MACSAFARI?'mac':null;if(!how)return;
+  INST.shown=1;SV.inst={no:st.no||0,last:today};save();
+  var txt=how==='native'?L2('Tam ekran açılır, internet olmadan da oynanır.','Opens full screen and plays offline.')
+    :how==='ios'?L2('Safari\'de <kbd>Paylaş ⬆</kbd> (ya da <kbd>•••</kbd>) menüsünden <b>Ana Ekrana Ekle</b>\'ye dokun. Tam ekran açılır, internet olmadan da oynanır.','In Safari open <kbd>Share ⬆</kbd> (or <kbd>•••</kbd>) and tap <b>Add to Home Screen</b>. Opens full screen and plays offline.')
+    :L2('Menüden <b>Dosya → Dock\'a Ekle</b>. Ayrı bir uygulama gibi açılır, internet olmadan da oynanır.','Choose <b>File → Add to Dock</b>. Opens like its own app and plays offline.');
+  var b=$('.pk-inst');b.innerHTML='<div class="r"><div class="ic" aria-hidden="true">▣</div><div><b>'+(touch?L2('Paket\'i ana ekrana ekle','Add Paket to your home screen'):L2('Paket\'i bilgisayarına yükle','Install Paket on this computer'))+'</b><br>'+txt+'</div></div>'
+   +'<div class="bt"><button class="pk-btn" type="button" data-act="instno">'+L2('Şimdi değil','Not now')+'</button>'+(how==='native'?'<button class="pk-btn pri" type="button" data-act="instyes">'+L2('Yükle','Install')+'</button>':'<button class="pk-btn pri" type="button" data-act="instok">'+L2('Tamam','Got it')+'</button>')+'</div>';
+  requestAnimationFrame(function(){b.classList.add('on');});EV('kurulum/soruldu/'+how);}
 function lockLand(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}catch(e){}}
 /* fullscreen on a phone also turns the game sideways; where the browser has no fullscreen (iPhone Safari) it explains the home-screen app instead */
 function toggleFs(){if(!fsOk())return;try{if(fsEl()){try{screen.orientation.unlock();}catch(e){}(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
@@ -697,7 +715,7 @@ function act(a,i){
   else if(a==='lv'){autoFs();startLevel(+i);}
   else if(a==='lvgo'){startLevel(+i,true);}
   else if(a==='opts')opts(G?'pause':'title');else if(a==='optback'){if(optBack==='pause'&&G)pause();else title();}
-  else if(a==='opt'){SV.opt[i]=!SV.opt[i];save();if(i==='sfx')AU.set('sfx',SV.opt.sfx);if(i==='mus')AU.set('mus',SV.opt.mus);if(i==='assist'&&G)G.assist=SV.opt.assist;if(i==='land'){landApply();setTimeout(fit,60);}opts();}
+  else if(a==='opt'){SV.opt[i]=!SV.opt[i];save();if(i==='sfx')AU.set('sfx',SV.opt.sfx);if(i==='mus')AU.set('mus',SV.opt.mus);if(i==='assist'&&G){G.assist=SV.opt.assist;if(G.assist)G.aUsed=true;}if(i==='land'){landApply();setTimeout(fit,60);}opts();}
   else if(a==='fs'){var wasOpts=scr==='opts';toggleFs();if(wasOpts&&fsOk())setTimeout(opts,250);else if(fsOk())setTimeout(title,300);}
   else if(a==='resume')resume();else if(a==='retry')startLevel(G.i);
   else if(a==='next')startLevel(Math.min(LV.length-1,G.i+1));
@@ -707,6 +725,9 @@ function act(a,i){
   else if(a==='wsshare')shareLevel(SV.my[+i]);else if(a==='wsdel'){var bt=root.querySelector('[data-act="wsdel"][data-i="'+i+'"]');if(bt&&bt.dataset.sure){SV.my.splice(+i,1);save();workshop();}else if(bt){bt.dataset.sure=1;bt.textContent=L2('Emin misin?','Sure?');}}
   else if(a==='edtool'&&i==='clear'){var E4=EDIT.E,b4=blankLevel();EDIT.pa=null;E4.m=b4.m.map(function(r){return r.map(function(c){return c==='k'?'.':c;});});E4.hz=[];E4.tp=[];E4.ord=false;E4.dark=false;edChanged();
     edMsg(L2('Bölüm temizlendi. Vazgeçtiysen ↶ ile geri al.','Level cleared. Changed your mind? ↶ undoes it.'));}
+  else if(a==='instno'){var st=SV.inst||{};st.no=(st.no||0)+1;SV.inst=st;save();instHide();EV('kurulum/hayir');}
+  else if(a==='instok'){instHide();EV('kurulum/tamam');}
+  else if(a==='instyes'){instHide();var ev=INST.ev;INST.ev=null;if(ev){ev.prompt();if(ev.userChoice)ev.userChoice.then(function(c){EV('kurulum/secim/'+(c&&c.outcome==='accepted'?'evet':'hayir'));if(c&&c.outcome==='accepted'){SV.inst={done:1};save();}});}}
   else if(a==='edundo')edHist(-1);else if(a==='edredo')edHist(1);
   else if(a==='edtool'&&(i==='dark'||i==='ord')){var E3=EDIT.E;EDIT.pa=null;if(i==='dark'){E3.dark=!E3.dark;edMsg(E3.dark?L2('Karanlık açık: oyuncu yalnızca çevresini görür. Düzenlerken her şey görünür kalır.','Dark on: the player only sees around itself. Everything stays visible while you edit.'):L2('Karanlık kapalı.','Dark off.'));}
     else{setOrd(E3,!E3.ord);edMsg(E3.ord?L2('Sıralı anahtarlar: numara sırasıyla toplanır. Numaralar konduğun sırayla verilir.','Ordered keys: collected by number, numbered in the order you place them.'):L2('Anahtarlar istenen sırayla toplanabilir.','Keys can be collected in any order.'));}
