@@ -328,7 +328,7 @@ function chatBlock(emo){return '<div class="pk-chat"><div class="pk-chatlog" ari
 function chatSend(){var inp=$('.pk-chatin');if(!inp||!ONL.bus)return;var x=inp.value.replace(/\s+/g,' ').trim().slice(0,120);if(!x)return;var now=Date.now();if(now-(ONL.chatT||0)<900){onMsg(L2('Biraz yavaş: saniyede bir mesaj.','Slow down: one message a second.'),1);return;}
   ONL.chatT=now;inp.value='';ONL.bus.pub(onTopic('m'),{id:ONL.me,n:onNick(),x:x});inp.focus();}
 /* re-rendering keeps what you were typing and where the chat was scrolled */
-function paint(h){var s=$('[data-s="race"]'),old=$('.pk-chatin'),keep=old?old.value:'',foc=old&&document.activeElement===old;s.innerHTML=h;show('race');
+function paint(h){var bn=$('.pk-banner');if(bn)bn.classList.remove('on');var s=$('[data-s="race"]'),old=$('.pk-chatin'),keep=old?old.value:'',foc=old&&document.activeElement===old;s.innerHTML=h;show('race');
   var ni=$('.pk-chatin'),lg=$('.pk-chatlog');if(lg)lg.scrollTop=lg.scrollHeight;if(ni){ni.value=keep;if(foc)ni.focus();ni.closest('form').addEventListener('submit',function(e){e.preventDefault();chatSend();});}}
 
 /* ---- the room screen: standings, round result, vote, settings, chat */
@@ -339,6 +339,7 @@ function roomScreen(){var st=ONL.st;if(!st)return;var host=ONL.role==='host',me=
   var res=st.res&&(st.phase==='result'||st.phase==='final')?st.res:null,champ=st.champ&&byId(st,st.champ),need=readyNeed(st);
   var title=st.phase==='final'?(champ?'🏆 '+esc(champ.nick)+' '+L2('maçı kazandı!','won the match!'):L2('Maç bitti','Match over')):st.phase==='result'?(st.ot?'⚔ '+L2('Uzatma!','Sudden death!'):L2('Tur ','Round ')+st.round+'/'+R+L2(' bitti',' over')):L2('Oda','Room');
   var h='<div class="pk-card pk-onl pk-oroom'+(st.phase==='final'?' fin':'')+'"><p class="pk-h"><small>⚔ '+esc(st.name)+' · <span class="pk-rconn">#'+esc(st.code)+' · '+(st.pub?'🌐':'🔗')+'</span></small>'+title+'</p>';
+  h+='<div class="pk-ocols"><div class="pk-ocl">';
   if(res&&!(st.phase==='final'&&st.hist&&st.hist.length>1))h+='<ol class="pk-podium">'+res.map(resRow).join('')+'</ol>';
   if(st.phase==='result'&&st.ot)h+='<p class="pk-ot">'+L2('Puanlar eşit: ','Level on points: ')+st.ot.map(function(id){var p=byId(st,id);return p?esc(p.nick):'';}).join(' · ')+'. '+L2('Tek tur, ilk bitiren maçı alır; diğerleri izler.','One round, first to finish takes the match; the others watch.')+'</p>';
   if(st.phase==='final'&&st.awards&&st.awards.length)h+='<div class="pk-awards">'+st.awards.map(function(a){return '<span><i>'+a[0]+'</i><b>'+esc(a[1])+'</b>'+esc(a[2])+'<small>'+esc(a[3])+'</small></span>';}).join('')+'</div>';
@@ -353,19 +354,21 @@ function roomScreen(){var st=ONL.st;if(!st)return;var host=ONL.role==='host',me=
       +(host&&!p.host?'<button class="pk-x pk-cr" data-act="onpromote" data-i="'+esc(p.id)+'" type="button" title="'+L2('Odayı ona devret','Hand the room over')+'" aria-label="'+L2('Odayı devret','Hand over')+'">👑</button><button class="pk-x" data-act="onkick" data-i="'+esc(p.id)+'" type="button" aria-label="'+L2('Çıkar','Remove')+'" title="'+L2('Odadan çıkar','Remove from room')+'">✕</button>':'')+'</div>';}).join('')
     +(st.players.length<st.max?'<div class="pk-pl empty"><i></i><b>'+L2('Boş yer','Open seat')+' · '+(st.max-st.players.length)+'</b></div>':'')+'</div>';
   if(st.phase==='final'&&st.hist&&st.hist.length>1)h+=histGrid(st,stand);
+  if(st.players.length>1)h+='<div class="pk-emos">'+EMOS.map(function(e){return '<button type="button" data-act="onemo" data-i="'+e+'" aria-label="'+e+'">'+e+'</button>';}).join('')+'</div>';
+  h+='</div><div class="pk-ocr">@@MSG@@';
   /* the next level: a vote, or the level with what kind of pick it was */
   if(pk==='vote'&&st.vote&&st.phase!=='race'){var mine=st.vote.v[ONL.me];
     h+='<div class="pk-vote"><p class="pk-sub">🗳 '+L2('Sıradaki bölümü seç','Pick the next level')+'</p><div>'+st.vote.o.map(function(lv,k){var who=Object.keys(st.vote.v).filter(function(id){return st.vote.v[id]===k&&byId(st,id);});
       return '<button type="button" class="pk-vo'+(mine===k?' on':'')+'" data-act="onvote" data-i="'+k+'"><b>'+esc(cfgName({lv:lv}))+'</b><span>'+who.map(function(id){return '<i style="background:rgb('+pcol(st,id)+')"></i>';}).join('')+(who.length?'':'&nbsp;')+'</span></button>';}).join('')+'</div></div>';}
   h+='<p class="pk-sub pk-oncfg">'+(pk==='vote'?'🗳 '+L2('Oylamalı','Voted'):esc((started&&st.phase!=='final'?L2('Sıradaki: ','Next: '):'')+cfgName(st.cfg))+(pk==='rand'?' · 🎲':''))+' · '+(st.cfg.mode==='rahat'?'🐢 '+L2('Rahat','Relaxed'):'⚡ Normal')+' · '+esc(roundsName(R))+(started&&st.phase==='result'&&!st.ot?' · '+L2('tur ','round ')+(st.round+1)+'/'+R:'')+(host?' <button class="pk-lnk" data-act="onedit" type="button">⚙ '+L2('değiştir','change')+'</button>':'')+'</p>';
   if(st.players.length<2)h+=linkBox(roomUrl());
-  h+=chatBlock(st.players.length>1);
+  h+=chatBlock(false);
   var msg=host?(st.players.length<2?L2('Linki ya da kodu (#'+st.code+') arkadaşlarına gönder; odalar listesinde de görünüyor.','Send the link or code (#'+st.code+') to friends; the room is also in the room list.')
       :st.auto?L2('Herkes hazır: tur 3 saniye içinde başlıyor.','Everyone is ready: the round starts in 3 seconds.'):need.ok?L2('Herkes hazır.','Everyone is ready.'):L2('Hazır: ','Ready: ')+need.n+'/'+need.of)
     :st.auto?L2('Herkes hazır: tur 3 saniye içinde başlıyor.','Everyone is ready: the round starts in 3 seconds.')
     :st.ot&&st.ot.indexOf(ONL.me)<0?L2('Uzatmayı izleyeceksin.','You will watch the sudden-death round.')
     :me.ready?L2('Diğerleri bekleniyor.','Waiting for the others.'):st.phase==='final'?L2('Rövanş için "Hazırım"a bas.','Tap "Ready" for a rematch.'):L2('Hazır olunca "Hazırım"a bas.','Tap "Ready" when you are.');
-  h+='<p class="pk-onmsg pk-sub" aria-live="polite">'+msg+'</p>';
+  h=h.replace('@@MSG@@','<p class="pk-onmsg pk-sub" aria-live="polite">'+esc(msg)+'</p>');h+='</div></div>';
   h+='<div class="pk-acts">'+(host?'<button class="pk-btn pri" data-act="onstart" type="button"'+(need.ok?'':' disabled')+'>▶ '+(st.phase==='final'?L2('Rövanş','Rematch'):st.ot?L2('Uzatmayı başlat','Start sudden death'):started?L2('Sonraki tur','Next round'):L2('Başlat','Start'))+'</button>'
       :'<button class="pk-btn'+(me.ready?'':' pri')+'" data-act="onready" type="button">'+(me.ready?'✓ ':'')+(st.phase==='final'?L2('Rövanş','Rematch'):L2('Hazırım','Ready'))+'</button>')
     +(res?'<button class="pk-btn pk-ico" data-act="oncard" type="button" title="'+L2('Kartı paylaş','Share card')+'" aria-label="'+L2('Kartı paylaş','Share card')+'">↗</button>':'')
