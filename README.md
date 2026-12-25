@@ -9,6 +9,8 @@ Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve ç
 ## Neler var
 
 - **40 bölüm, 8 perde.** DMZ'den sıfır noktasına; zorluk her bölümde artar, son perde neredeyse imkânsız. Kapılar, yanıp sönen ve dönen lazerler, ışınlanma pedleri, sırayla toplanan şifre anahtarları ve karanlıkta radarla oynanan bölümler var.
+- **Yarış.** Bir bölümü bitirince **meydan okuma linki** gönderirsin: arkadaşın aynı bölümü senin koşunu turuncu bir hayalet olarak yanında görerek oynar. Kayıt açılmadan önce doğrulanır (paketin hızını aşan adım, duvar ya da tarayıcı içinden geçiş, atlanan anahtar varsa kabul edilmez). **Canlı yarışta** iki tarayıcı birbirine doğrudan bağlanır (WebRTC, PeerJS); ikiniz aynı anda başlar, çıkışa ilk ulaşan kazanır. Sonuçlar paylaşılabilir kart olarak çıkar.
+- **İpucu hakları.** Bir hakla başlarsın, her üç bölümde bir hak daha kazanırsın. İpucu, çözücünün bulduğu yolu tarayıcılarla aynı anda koşan bir hayalet olarak gösterir; o bölüm en fazla 2 yıldız verir. Üst üste ölen oyuncuya rahat mod ve ipucu teklif edilir.
 - **Günün paketi.** Her gün tarihten üretilen yeni bir bölüm gelir ve herkes aynı bölümü oynar. Seri sayacı ve paylaşılabilir sonuç da var.
 - **Atölye.** Kendi bölümünü çizersin: duvar, kontrol noktası, sıralı anahtar, tarayıcı, yörünge, çark, lazer, dönen lazer, kapı, ışınlanma pedi ve karanlık mod. Çözücü geçilebildiğini kanıtlayınca bir link alırsın ve bölüm linkin içinde taşınır.
 - **12 rozet**, yıldızlar, toplam ölüm sayacı ve rahat mod.

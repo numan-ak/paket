@@ -37,10 +37,17 @@ function setup(def,ex,spd){ex=ex==null?0.06:ex;spd=spd||16;
     enc:function(x,y,n,m){return ((m*N+n)*GY+y)*GX+x;}};}
 function segBox(x1,y1,x2,y2,bx0,by0,bx1,by1){var t0=0,t1=1,dx=x2-x1,dy=y2-y1,p=[-dx,dx,-dy,dy],q=[x1-bx0,bx1-x1,y1-by0,by1-y1];
   for(var i=0;i<4;i++){if(p[i]===0){if(q[i]<0)return false;}else{var r=q[i]/p[i];if(p[i]<0){if(r>t1)return false;if(r>t0)t0=r;}else{if(r<t0)return false;if(r<t1)t1=r;}}}return true;}
-function solve(def,ex,spd){var G=setup(def,ex,spd),dist=new Int32Array(G.total).fill(-1),q=new Int32Array(G.total),qh=0,qt=0;
+/* wantPath: also return the route as a string, one character per step of DT:
+   '0' stay, 'r' 'l' 'd' 'u' one quarter-tile, or 'T' x '.' y ';' for a jump (teleport pad), in quarter tiles */
+function solve(def,ex,spd,wantPath){var G=setup(def,ex,spd),dist=new Int32Array(G.total).fill(-1),q=new Int32Array(G.total),qh=0,qt=0,prev=wantPath?new Int32Array(G.total):null;
   dist[G.start]=0;q[qt++]=G.start;
-  while(qh<qt){var s=q[qh++];if(G.isGoal(s)){var c=G.dec(s);return {ok:true,time:+(dist[s]*DT).toFixed(2),keys:G.K,states:qt};}
-    var c=G.dec(s);for(var d=0;d<5;d++){var t=G.step(c[0],c[1],c[2],c[3],d);if(t>=0&&dist[t]<0){dist[t]=dist[s]+1;q[qt++]=t;}}}
+  while(qh<qt){var s=q[qh++];if(G.isGoal(s)){var c=G.dec(s),r={ok:true,time:+(dist[s]*DT).toFixed(2),keys:G.K,states:qt};
+      if(wantPath){var ch=[],cur=s;while(cur!==G.start){ch.push(cur);cur=prev[cur];}ch.push(G.start);ch.reverse();var out='';
+        for(var i=1;i<ch.length;i++){var a=G.dec(ch[i-1]),b=G.dec(ch[i]),dx=b[0]-a[0],dy=b[1]-a[1];
+          out+=dx===0&&dy===0?'0':dx===1&&!dy?'r':dx===-1&&!dy?'l':dy===1&&!dx?'d':dy===-1&&!dx?'u':'T'+b[0]+'.'+b[1]+';';}
+        r.path=out;r.sx=G.dec(G.start)[0];r.sy=G.dec(G.start)[1];}
+      return r;}
+    var c=G.dec(s);for(var d=0;d<5;d++){var t=G.step(c[0],c[1],c[2],c[3],d);if(t>=0&&dist[t]<0){dist[t]=dist[s]+1;if(prev)prev[t]=s;q[qt++]=t;}}}
   return {ok:false,states:qt};}
 /* ---- human model ---- */
 function deaths(def,o){o=o||{};var eps=o.eps==null?0.05:o.eps,runs=o.runs||200,G=setup(def,o.ex==null?0.03:o.ex,o.spd);

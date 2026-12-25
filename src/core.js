@@ -8,17 +8,20 @@ var PK=(function(){
   function L(ax,ay,bx,by,p,ph){return {k:'L',a:[ax+.5,ay+.5],b:[bx+.5,by+.5],p:p,ph:ph||0};}
   function O(cx,cy,r,p,ph,dir){return {k:'O',c:[cx+.5,cy+.5],r:r,p:p,ph:ph||0,dir:dir||1};}
   function R(x0,y0,x1,y1,p,ph,dir){var pts=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];if(dir===-1)pts.reverse();return {k:'P',pts:pts.map(function(q){return [q[0]+.5,q[1]+.5];}),p:p,ph:ph||0};}
-  function SP(cx,cy,radii,p,ph,arms,dir){var out=[];arms=arms||1;for(var a=0;a<arms;a++)radii.forEach(function(r){out.push(O(cx,cy,r,p,(ph||0)+a/arms,dir));});return out;}
+  function SP(cx,cy,radii,p,ph,arms,dir,rev){var out=[];arms=arms||1;for(var a=0;a<arms;a++)radii.forEach(function(r){var o=O(cx,cy,r,p,ph||0,dir);o.ao=a/arms;if(rev)o.rev=1;out.push(o);});return out;}
   /* door: a block of wall tiles that is open only while the phase is inside the window [a,b) */
   function D(x,y,w,h,p,a,b,ph){return {k:'D',x:x,y:y,w:w,h:h,p:p,win:[a,b],ph:ph||0};}
   /* laser between two points (tile centres), live while the phase is inside [a,b) */
   function Z(ax,ay,bx,by,p,a,b,ph){return {k:'Z',a:[ax+.5,ay+.5],b:[bx+.5,by+.5],p:p,win:[a,b],ph:ph||0};}
   /* rotating beam(s) from a hub; len in tiles */
-  function RZ(cx,cy,len,p,ph,dir,arms){return {k:'RZ',c:[cx+.5,cy+.5],len:len,p:p,ph:ph||0,dir:dir||1,arms:arms||1};}
+  function RZ(cx,cy,len,p,ph,dir,arms,rev){var z={k:'RZ',c:[cx+.5,cy+.5],len:len,p:p,ph:ph||0,dir:dir||1,arms:arms||1};if(rev)z.rev=1;return z;}
+  /* rev: turns half a circle one way, then half a circle back, over one period, so the spin flips without warning */
+  function swing(u){var f=u-Math.floor(u);return f<.5?f:1-f;}
+  function turn(h,u){return h.rev?swing(u):u;}
   function prep(h){if(h.k==='P'){h.seg=[];h.len=0;for(var i=0;i<h.pts.length;i++){var a=h.pts[i],b=h.pts[(i+1)%h.pts.length],d=Math.hypot(b[0]-a[0],b[1]-a[1]);h.seg.push(d);h.len+=d;}}return h;}
   function pos(h,t){var u=t/h.p+h.ph;
     if(h.k==='L'){var f=tri(u);return [h.a[0]+(h.b[0]-h.a[0])*f,h.a[1]+(h.b[1]-h.a[1])*f];}
-    if(h.k==='O'){var an=2*Math.PI*u*h.dir;return [h.c[0]+Math.cos(an)*h.r,h.c[1]+Math.sin(an)*h.r];}
+    if(h.k==='O'){var an=2*Math.PI*(turn(h,u)+(h.ao||0))*h.dir;return [h.c[0]+Math.cos(an)*h.r,h.c[1]+Math.sin(an)*h.r];}
     var d=(u-Math.floor(u))*h.len,i=0;while(d>h.seg[i]&&i<h.seg.length-1){d-=h.seg[i];i++;}
     var a=h.pts[i],b=h.pts[(i+1)%h.pts.length],f=h.seg[i]?d/h.seg[i]:0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];}
   function doorOpen(d,t){return inWin(frac(t/d.p+d.ph),d.win);}
@@ -26,7 +29,7 @@ var PK=(function(){
   function untilChange(o,t){var f=frac(t/o.p+o.ph),edge=(o.k==='D')?o.win[1]:o.win[0],d=frac(edge-f);return d*o.p;}
   function laserSegs(lv,t,warn){var out=[];lv.lz.forEach(function(z){
       if(z.k==='Z'){var on=inWin(frac(t/z.p+z.ph),z.win);if(on||(warn&&untilChange(z,t)<warn))out.push([z.a[0],z.a[1],z.b[0],z.b[1],on?1:0]);}
-      else{for(var k=0;k<z.arms;k++){var an=2*Math.PI*(t/z.p+z.ph+k/z.arms)*z.dir;out.push([z.c[0],z.c[1],z.c[0]+Math.cos(an)*z.len,z.c[1]+Math.sin(an)*z.len,1]);}}});return out;}
+      else{for(var k=0;k<z.arms;k++){var an=2*Math.PI*(turn(z,t/z.p+z.ph)+k/z.arms)*z.dir;out.push([z.c[0],z.c[1],z.c[0]+Math.cos(an)*z.len,z.c[1]+Math.sin(an)*z.len,1]);}}});return out;}
   function load(def){
     var m=def.map.map(function(r){return (r+'####################').slice(0,W);});
     var sp=def.sp||1,lv={def:def,m:m,hz:[],lz:[],dr:[],keys:[],zones:[],P:def.P*sp,ordered:false,dark:!!def.dark,tp:[]};

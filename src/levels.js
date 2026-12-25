@@ -341,14 +341,18 @@ var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data ce
 /* first revision from real play (GoatCounter, 19–25 Dec): new players quit at Laser grid (8 of 9 quit, deaths at the
    laser rows) and died most at Firewall's doors and Port knocking. Lasers are now taught by Laser maze first, the laser
    and door levels are slower or later, and Port scan is slower. */
+/* second revision, from Numan's own full run (mobile, relaxed mode): Vault, Root, Lockdown and Echo were far too easy
+   for where they stood, Cipher and Privilege were walls. Vault and Root move earlier, Lockdown and Echo are faster,
+   Cipher is a little slower and Privilege moves to the end. Static (all lasers) keeps its speed: lasers are harder
+   with a thumb than with a keyboard. Gears, Black hole, Clock tower and Doomsday each gain a spinner that turns back. */
 var ORDER=[['Handshake',9],['Turnstile',9],['Port scan',7],['Laser maze',10],['Relay',7],
   ['Laser grid',8],['Wave',8],['Cage',10],['Firewall',9],['Packet loss',8],
   ['Zero-day',8],['Traffic',6],['Port knocking',8],['Pillars',10],['Orbit',14],
   ['Gears',10],['Clock tower',6],['Crossfire',7],['Symmetry',6],['Black hole',10],
-  ['Snake',9],['Gatekeeper',10],['Clock',10],['Radar',12],['Cipher',8],
-  ['Meltdown',8],['Spiral',10],['Tunnel',11],['Vault',7],['Conveyor',7],
-  ['Lockdown',5],['Static',7],['Root',10],['Privilege',10],['Blackout',10],
-  ['Mirror',11],['Shadow cipher',5],['Echo',9],['Kernel panic',6],['Doomsday',11]];
+  ['Snake',9],['Gatekeeper',10],['Clock',10],['Radar',12],['Vault',7],
+  ['Cipher',9],['Conveyor',7],['Tunnel',11],['Root',10],['Meltdown',8],
+  ['Spiral',10],['Lockdown',4],['Static',7],['Echo',8],['Shadow cipher',5],
+  ['Blackout',10],['Mirror',11],['Privilege',10],['Kernel panic',6],['Doomsday',11]];
 return ORDER.map(function(o,i){var d=ALL.filter(function(x){return x.name[1]===o[0];})[0];if(!d)throw new Error('missing '+o[0]);return Object.assign({},d,{sp:o[1]/16,act:Math.floor(i/5),actName:ACTS[Math.floor(i/5)]});});
 })();
 if(typeof module!=='undefined')module.exports=PK_LEVELS;

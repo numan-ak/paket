@@ -91,7 +91,7 @@ return [
  '#SS...............E#',
  '####################',
  '####################'],
- hz:[SP(7,4,[1.2,2.4],5,0,3,1),SP(12,4,[1.2,2.4],5,.17,3,-1),SP(17,4,[1.2],5,0,2,1),rows([7,8],3,18,2.5,true)]},
+ hz:[SP(7,4,[1.2,2.4],5,0,3,1),SP(12,4,[1.2,2.4],5,.17,3,-1,1),SP(17,4,[1.2],5,0,2,1),rows([7,8],3,18,2.5,true)]},
 
 /* 6 · Conveyor: a long gauntlet of close columns in a travelling wave, one checkpoint halfway */
 {name:['Konveyör','Conveyor'],tip:['Sütunlar dalga gibi akar. Ortadaki yeşil bölge kontrol noktası.','The columns move like a wave. The green strip halfway is a checkpoint.'],P:5,
@@ -125,7 +125,7 @@ return [
  '##SS............EE##',
  '####################',
  '####################'],
- hz:[SP(9,5,[1,2,3,4],5,0,2,1),SP(9,5,[1.5,2.5,3.5],5,.25,1,-1)]},
+ hz:[SP(9,5,[1,2,3,4],5,0,2,1),SP(9,5,[1.5,2.5,3.5],5,.25,1,-1,1)]},
 
 /* 8 · Static: blinking laser rows in the dark; only the warning lines and the radar tell you when */
 {name:['Parazit','Static'],tip:['Karanlıkta yanıp sönen lazer satırları. Kesikli çizgi: ateşlenmek üzere.','Blinking laser rows in the dark. A dashed line: about to fire.'],P:5,dark:true,
@@ -194,7 +194,7 @@ return [
  '#SS.............k.E#',
  '####################',
  '####################'],
- hz:[RZ(10,5,4.2,5,0,1,1),RZ(10,5,3,2.5,.5,-1,1),RZ(10,5,1.6,1.25,0,1,1),cols([4,16],1,9,2.5,true)]},
+ hz:[RZ(10,5,4.2,5,0,1,1),RZ(10,5,3,2.5,.5,-1,1,1),RZ(10,5,1.6,1.25,0,1,1),cols([4,16],1,9,2.5,true)]},
 
 /* 12 · Symmetry: two mirrored halves; every scanner has a twin running the other way */
 {name:['Simetri','Symmetry'],tip:['İki yarı birbirinin aynası, tarayıcılar ters yönde. Ortada buluşma.','Two halves mirror each other, the scanners run opposite ways. Meet in the middle.'],P:5,
@@ -265,7 +265,7 @@ return [
  '#SS...............E#',
  '####################',
  '####################'],
- hz:[RZ(10,5,3.6,5,0,1,3),RZ(10,5,1.6,2.5,0,-1,2),SP(5,2,[1],2.5,0,2,1),SP(15,2,[1],2.5,.25,2,-1),SP(5,8,[1],2.5,.5,2,-1),SP(15,8,[1],2.5,.75,2,1),cols([3,17],1,9,1.25,true)]}
+ hz:[RZ(10,5,3.6,5,0,1,3),RZ(10,5,1.6,2.5,0,-1,2,1),SP(5,2,[1],2.5,0,2,1),SP(15,2,[1],2.5,.25,2,-1),SP(5,8,[1],2.5,.5,2,-1),SP(15,8,[1],2.5,.75,2,1),cols([3,17],1,9,1.25,true)]}
 
 ];})();
 if(typeof module!=='undefined')module.exports=NEW2;
