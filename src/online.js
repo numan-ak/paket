@@ -1,5 +1,5 @@
 /* ---------- online: public rooms, up to four players, matches over several rounds ----------
-   There is no game server. Everything goes through a public MQTT broker over a WebSocket (EMQX, HiveMQ as
+   There is no game server. Everything goes through a public MQTT broker over a WebSocket (HiveMQ, EMQX as
    backup), the same way a chat would:
      paketyaris/v2/lobi/<code>      the room's card in the room list (retained, cleared by the broker's
                                     "last will" if the host vanishes)
@@ -10,7 +10,7 @@
    The host's browser is the referee: it keeps the roster, starts rounds, decides placings and the match.
    Nothing personal travels except the nickname. */
 
-var ONB='paketyaris/v2/',ONMAX=4,ROUND_GRACE=25,LOBBY_TTL=90000;
+var ONB='paketyaris/v2/',ONMAX=4,ROUND_GRACE=25,LOBBY_TTL=40000;
 var ONL={bus:null,role:null,code:null,me:null,st:null,rooms:{},browse:null,joinTry:null,lastPos:0,fin:null,graceT:null};
 var PCOL=['46,245,154','255,150,70','99,210,255','255,120,220'];
 
@@ -81,9 +81,9 @@ function onlineScreen(){onlLeaveRoom(true);var s=$('[data-s="race"]');
    +'<div class="pk-acts"><button class="pk-btn" data-act="onback" type="button">← '+L2('Geri','Back')+'</button></div></div>';
   show('race');var inp=s.querySelector('.pk-rnick');inp.addEventListener('change',function(){SV.nick=inp.value.trim().slice(0,16);save();});
   ONL.rooms={};if(!ONL.browse){ONL.browse=newBus();ONL.browse.sub(ONB+'lobi/+',function(o,t){var c=t.split('/').pop();if(o&&o.code===c)ONL.rooms[c]=o;else delete ONL.rooms[c];roomList();});
-    ONL.browse.onUp(function(){var e=$('.pk-onstat');if(e)e.textContent='● '+L2('bağlı','online');roomList();});}
-  else{var e=$('.pk-onstat');if(e)e.textContent=ONL.browse.isUp()?'● '+L2('bağlı','online'):L2('bağlanıyor…','connecting…');ONL.browse.unsub(ONB+'lobi/+');ONL.browse.sub(ONB+'lobi/+',function(o,t){var c=t.split('/').pop();if(o&&o.code===c)ONL.rooms[c]=o;else delete ONL.rooms[c];roomList();});}
-  clearInterval(ONL.listT);ONL.listT=setInterval(function(){if(scr==='race'&&$('.pk-rooms'))roomList();else clearInterval(ONL.listT);},5000);
+    ONL.browse.onUp(function(){var e=$('.pk-onstat');if(e)e.textContent='● '+L2('bağlı','online');ONL.browse.pub(ONB+'ara',{t:'ara'});roomList();});}
+  else{var e=$('.pk-onstat');if(e)e.textContent=ONL.browse.isUp()?'● '+L2('bağlı','online'):L2('bağlanıyor…','connecting…');if(ONL.browse.isUp())ONL.browse.pub(ONB+'ara',{t:'ara'});ONL.browse.unsub(ONB+'lobi/+');ONL.browse.sub(ONB+'lobi/+',function(o,t){var c=t.split('/').pop();if(o&&o.code===c)ONL.rooms[c]=o;else delete ONL.rooms[c];roomList();});}
+  clearInterval(ONL.listT);var askN=0;ONL.listT=setInterval(function(){if(scr==='race'&&$('.pk-rooms')){if(ONL.browse&&ONL.browse.isUp()&&++askN%3===0)ONL.browse.pub(ONB+'ara',{t:'ara'});roomList();}else clearInterval(ONL.listT);},5000);
   setTimeout(roomList,1500);EV('online/ac');}
 function liveRooms(){var now=Date.now();return Object.keys(ONL.rooms).map(function(k){return ONL.rooms[k];}).filter(function(r){return r&&r.ts&&now-r.ts<LOBBY_TTL&&r.pub;}).sort(function(a,b){return (a.st==='open'?0:1)-(b.st==='open'?0:1)||b.ts-a.ts;});}
 function roomList(){var box=$('.pk-rooms');if(!box)return;var rs=liveRooms();
@@ -117,7 +117,8 @@ function onHost(o){onNickSave();onlLeaveRoom(true);var code=raceCode();ONL.role=
   ONL.bus=newBus({will:{topic:ONB+'lobi/'+code,msg:'',obj:null,retain:true}});
   ONL.st={code:code,name:o.name,host:ONL.me,cfg:o.cfg,max:o.max,pub:o.pub,phase:'lobby',round:0,players:[{id:ONL.me,nick:onNick(),ready:true,wins:0,host:1}],res:null,champ:null,ts:Date.now()};
   ONL.bus.sub(onTopic('u'),hostIn);ONL.bus.sub(onTopic('p'),posIn);ONL.bus.sub(onTopic('h'),evIn);
-  ONL.bus.onUp(function(){hostPush();});clearInterval(ONL.beat);ONL.beat=setInterval(function(){if(ONL.role==='host')hostPush(true);},15000);
+  ONL.bus.sub(ONB+'ara',function(){if(ONL.role==='host'&&ONL.st&&ONL.st.pub)ONL.bus.pub(ONB+'lobi/'+ONL.st.code,lobbyCard(),true);});
+  ONL.bus.onUp(function(){hostPush();});clearInterval(ONL.beat);ONL.beat=setInterval(function(){if(ONL.role==='host')hostPush(true);},10000);
   roomScreen();EV('online/kur/'+(o.pub?'acik':'ozel'));}
 function lobbyCard(){var s=ONL.st;return {code:s.code,name:s.name,cfg:{lv:s.cfg.lv,w:s.cfg.w?1:0,mode:s.cfg.mode,rounds:s.cfg.rounds,rand:s.cfg.rand},n:s.players.length,max:s.max,pub:s.pub,st:s.phase==='lobby'||s.phase==='result'||s.phase==='final'?'open':'playing',ts:Date.now()};}
 function hostPush(beatOnly){var s=ONL.st;if(!s||ONL.role!=='host')return;s.ts=Date.now();if(s.pub)ONL.bus.pub(ONB+'lobi/'+s.code,lobbyCard(),true);if(!beatOnly){ONL.bus.pub(onTopic('s'),s,true);stIn(s);}}
