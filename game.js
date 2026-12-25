@@ -1812,7 +1812,8 @@ var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform=
 try{addEventListener('beforeinstallprompt',function(e){e.preventDefault();INST.ev=e;if(scr==='title')setTimeout(instAsk,600);});
   addEventListener('appinstalled',function(){SV.inst={done:1};save();instHide();EV('kurulum/kuruldu');});}catch(e){}
 function instHide(){var b=$('.pk-inst');if(b)b.classList.remove('on');}
-function instAsk(){if(!STANDALONE_URL||STANDALONE||INST.shown||G||EDIT)return;var st=SV.inst||{};if(st.done||(st.no||0)>=2)return;
+function instAsk(){try{if(localStorage.getItem('welcome.paket')||document.getElementById('install-welcome'))return;}catch(e){} /* the welcome screen already asked */
+  if(!STANDALONE_URL||STANDALONE||INST.shown||G||EDIT)return;var st=SV.inst||{};if(st.done||(st.no||0)>=2)return;
   var today=new Date().toDateString();if(st.last===today)return;
   var how=INST.ev?'native':IOS?'ios':MACSAFARI?'mac':null;if(!how)return;
   INST.shown=1;SV.inst={no:st.no||0,last:today};save();
