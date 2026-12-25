@@ -808,9 +808,12 @@ ALL=ALL.concat(NEWL).concat(NEWL2);
 var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data centre'],['Bulut','Cloud'],['Çekirdek','Kernel'],['Karanlık ağ','Darknet'],['Root','Root'],['Sıfır noktası','Ground zero']];
 /* 40 levels, eight acts of five, ordered by the human model's expected deaths (dark levels count double):
    1.8 at the start, about 80 at the end, never easier than the level before. sp = scanner speed in 16ths (lower = faster). */
-var ORDER=[['Handshake',9],['Port scan',5],['Turnstile',9],['Laser grid',5],['Laser maze',10],
-  ['Firewall',9],['Relay',7],['Wave',8],['Cage',10],['Packet loss',8],
-  ['Zero-day',8],['Port knocking',6],['Traffic',6],['Pillars',10],['Orbit',14],
+/* first revision from real play (GoatCounter, 19–25 Dec): new players quit at Laser grid (8 of 9 quit, deaths at the
+   laser rows) and died most at Firewall's doors and Port knocking. Lasers are now taught by Laser maze first, the laser
+   and door levels are slower or later, and Port scan is slower. */
+var ORDER=[['Handshake',9],['Turnstile',9],['Port scan',7],['Laser maze',10],['Relay',7],
+  ['Laser grid',8],['Wave',8],['Cage',10],['Firewall',9],['Packet loss',8],
+  ['Zero-day',8],['Traffic',6],['Port knocking',8],['Pillars',10],['Orbit',14],
   ['Gears',10],['Clock tower',6],['Crossfire',7],['Symmetry',6],['Black hole',10],
   ['Snake',9],['Gatekeeper',10],['Clock',10],['Radar',12],['Cipher',8],
   ['Meltdown',8],['Spiral',10],['Tunnel',11],['Vault',7],['Conveyor',7],
@@ -1060,7 +1063,7 @@ var PKD=(function(){
 if(typeof module!=='undefined')module.exports=PKD;
 
 var PK_DAILY=[2,7,4,10,9,16,20,5,16,7,14,3,33,41,17,30,42,11,24,1,1,48,16,11,21,8,30,21,6,22,9,19,6,18,40,25,27,9,7,29,28,8,32,12,1,34,18,27,17,12,3,3,34,7,19,1,24,32,62,5,1,1,19,28,19,27,2,15,8,4,28,9,1,2,1,27,37,36,8,3,12,1,26,5,4,11,8,2,3,3];
-var PK_PAR=[8.52,10,13.2,8.05,10.78,9.22,9.45,5.39,7.66,7.03,8.13,8.91,7.97,13.2,7.73,9.77,9.14,9.69,14.77,8.13,16.41,8.44,15.47,9.69,17.5,17.97,10.94,14.14,10.94,10.86,17.42,9.3,21.8,22.03,16.64,18.44,20.55,18.83,21.02,20.7];
+var PK_PAR=[8.52,13.2,9.77,10.78,9.45,8.52,5.39,7.66,9.22,7.03,8.13,7.97,7.97,13.2,7.73,9.77,9.14,9.69,14.77,8.13,16.41,8.44,15.47,9.69,17.5,17.97,10.94,14.14,10.94,10.86,17.42,9.3,21.8,22.03,16.64,18.44,20.55,18.83,21.02,20.7];
 /* Paket: overlay, rendering, input, menus. Opened with window.Paket.open() */
 (function(){
 var SFXBASE=window.PAKET_URL?'./assets/':(/github\.io$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numan-ak.github.io/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
@@ -1086,6 +1089,11 @@ function telEnd(){if(TEL.sent||TEL.play<5)return;TEL.sent=1;leaving();EV('oturum
 var KEY='paket.v5',SV;
 /* v4 saves are kept: stars and times move to the same level by name, since the order changed when the game grew to 40 */
 var V4ORDER=['Packet loss','Port scan','Turnstile','Handshake','Cage','Pillars','Firewall','Traffic','Zero-day','Port knocking','Laser grid','Crossfire','Wave','Radar','Vault','Snake','Orbit','Cipher','Tunnel','Clock','Privilege','Spiral','Blackout','Mirror','Root'];
+/* level order history inside paket.v5: saves record which order their indices refer to, so a reorder moves stars by name */
+var ORDV=2,ORDERS={1:['Handshake','Port scan','Turnstile','Laser grid','Laser maze','Firewall','Relay','Wave','Cage','Packet loss','Zero-day','Port knocking','Traffic','Pillars','Orbit','Gears','Clock tower','Crossfire','Symmetry','Black hole','Snake','Gatekeeper','Clock','Radar','Cipher','Meltdown','Spiral','Tunnel','Vault','Conveyor','Lockdown','Static','Root','Privilege','Blackout','Mirror','Shadow cipher','Echo','Kernel panic','Doomsday']};
+function reorder(sv){var v=sv.ordv||1;if(v===ORDV)return false;var old=ORDERS[v];if(!old){sv.ordv=ORDV;return true;}
+  var best={},far=-1;Object.keys(sv.best||{}).forEach(function(k){var nm=old[+k];for(var i=0;i<LV.length;i++)if(LV[i].name[1]===nm){best[i]=sv.best[k];if(i>far)far=i;}});
+  sv.best=best;sv.open=Math.max(sv.open||1,Math.min(LV.length,far+2));sv.ordv=ORDV;return true;}
 function migrate(){var o;try{o=JSON.parse(localStorage.getItem('paket.v4')||'');}catch(e){o=null;}if(!o||!o.best)return null;
   var best={},far=-1;Object.keys(o.best).forEach(function(k){var nm=V4ORDER[+k];if(!nm)return;for(var i=0;i<LV.length;i++)if(LV[i].name[1]===nm){best[i]=o.best[k];if(i>far)far=i;}});
   o.best=best;o.open=Math.max(1,Math.min(LV.length,far+2));o.acts={};o.parHit=0;return o;}
@@ -1102,7 +1110,8 @@ function actOf(i){return DEF(i).act||0;}
 function tierOf(i){return actOf(i);}
 var TIERS=ACT.map(function(a){return a.n;});
 var touch=matchMedia('(pointer:coarse)').matches;
-function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(!SV||!SV.best){SV=migrate()||{open:1,best:{},deaths:0};if(SV.best&&Object.keys(SV.best).length)try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}}
+function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(SV&&SV.best&&reorder(SV))try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}
+  if(!SV||!SV.best){SV=migrate()||{open:1,best:{},deaths:0,ordv:ORDV};SV.ordv=ORDV;if(SV.best&&Object.keys(SV.best).length)try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}}
   var site=!window.sfx||window.sfx.enabled();SV.opt=SV.opt||{sfx:site,mus:site,assist:false};SV.acts=SV.acts||{};SV.daily=SV.daily||{};SV.near=SV.near||0;if(!SV.badges){SV.badges={};badges(true);}AU.set('sfx',SV.opt.sfx);}
 /* the best-run ghost was removed; tidy up what older versions stored */
 function dropGhosts(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('paket.ghost.')===0)localStorage.removeItem(k);}}catch(e){}}

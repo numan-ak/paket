@@ -338,9 +338,12 @@ ALL=ALL.concat(NEWL).concat(NEWL2);
 var ACTS=[['DMZ','DMZ'],['İç ağ','Internal network'],['Veri merkezi','Data centre'],['Bulut','Cloud'],['Çekirdek','Kernel'],['Karanlık ağ','Darknet'],['Root','Root'],['Sıfır noktası','Ground zero']];
 /* 40 levels, eight acts of five, ordered by the human model's expected deaths (dark levels count double):
    1.8 at the start, about 80 at the end, never easier than the level before. sp = scanner speed in 16ths (lower = faster). */
-var ORDER=[['Handshake',9],['Port scan',5],['Turnstile',9],['Laser grid',5],['Laser maze',10],
-  ['Firewall',9],['Relay',7],['Wave',8],['Cage',10],['Packet loss',8],
-  ['Zero-day',8],['Port knocking',6],['Traffic',6],['Pillars',10],['Orbit',14],
+/* first revision from real play (GoatCounter, 19–25 Dec): new players quit at Laser grid (8 of 9 quit, deaths at the
+   laser rows) and died most at Firewall's doors and Port knocking. Lasers are now taught by Laser maze first, the laser
+   and door levels are slower or later, and Port scan is slower. */
+var ORDER=[['Handshake',9],['Turnstile',9],['Port scan',7],['Laser maze',10],['Relay',7],
+  ['Laser grid',8],['Wave',8],['Cage',10],['Firewall',9],['Packet loss',8],
+  ['Zero-day',8],['Traffic',6],['Port knocking',8],['Pillars',10],['Orbit',14],
   ['Gears',10],['Clock tower',6],['Crossfire',7],['Symmetry',6],['Black hole',10],
   ['Snake',9],['Gatekeeper',10],['Clock',10],['Radar',12],['Cipher',8],
   ['Meltdown',8],['Spiral',10],['Tunnel',11],['Vault',7],['Conveyor',7],

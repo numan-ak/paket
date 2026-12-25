@@ -23,6 +23,11 @@ function telEnd(){if(TEL.sent||TEL.play<5)return;TEL.sent=1;leaving();EV('oturum
 var KEY='paket.v5',SV;
 /* v4 saves are kept: stars and times move to the same level by name, since the order changed when the game grew to 40 */
 var V4ORDER=['Packet loss','Port scan','Turnstile','Handshake','Cage','Pillars','Firewall','Traffic','Zero-day','Port knocking','Laser grid','Crossfire','Wave','Radar','Vault','Snake','Orbit','Cipher','Tunnel','Clock','Privilege','Spiral','Blackout','Mirror','Root'];
+/* level order history inside paket.v5: saves record which order their indices refer to, so a reorder moves stars by name */
+var ORDV=2,ORDERS={1:['Handshake','Port scan','Turnstile','Laser grid','Laser maze','Firewall','Relay','Wave','Cage','Packet loss','Zero-day','Port knocking','Traffic','Pillars','Orbit','Gears','Clock tower','Crossfire','Symmetry','Black hole','Snake','Gatekeeper','Clock','Radar','Cipher','Meltdown','Spiral','Tunnel','Vault','Conveyor','Lockdown','Static','Root','Privilege','Blackout','Mirror','Shadow cipher','Echo','Kernel panic','Doomsday']};
+function reorder(sv){var v=sv.ordv||1;if(v===ORDV)return false;var old=ORDERS[v];if(!old){sv.ordv=ORDV;return true;}
+  var best={},far=-1;Object.keys(sv.best||{}).forEach(function(k){var nm=old[+k];for(var i=0;i<LV.length;i++)if(LV[i].name[1]===nm){best[i]=sv.best[k];if(i>far)far=i;}});
+  sv.best=best;sv.open=Math.max(sv.open||1,Math.min(LV.length,far+2));sv.ordv=ORDV;return true;}
 function migrate(){var o;try{o=JSON.parse(localStorage.getItem('paket.v4')||'');}catch(e){o=null;}if(!o||!o.best)return null;
   var best={},far=-1;Object.keys(o.best).forEach(function(k){var nm=V4ORDER[+k];if(!nm)return;for(var i=0;i<LV.length;i++)if(LV[i].name[1]===nm){best[i]=o.best[k];if(i>far)far=i;}});
   o.best=best;o.open=Math.max(1,Math.min(LV.length,far+2));o.acts={};o.parHit=0;return o;}
@@ -39,7 +44,8 @@ function actOf(i){return DEF(i).act||0;}
 function tierOf(i){return actOf(i);}
 var TIERS=ACT.map(function(a){return a.n;});
 var touch=matchMedia('(pointer:coarse)').matches;
-function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(!SV||!SV.best){SV=migrate()||{open:1,best:{},deaths:0};if(SV.best&&Object.keys(SV.best).length)try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}}
+function load(){try{SV=JSON.parse(localStorage.getItem(KEY)||'')||null;}catch(e){SV=null;}if(SV&&SV.best&&reorder(SV))try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}
+  if(!SV||!SV.best){SV=migrate()||{open:1,best:{},deaths:0,ordv:ORDV};SV.ordv=ORDV;if(SV.best&&Object.keys(SV.best).length)try{localStorage.setItem(KEY,JSON.stringify(SV));}catch(e){}}
   var site=!window.sfx||window.sfx.enabled();SV.opt=SV.opt||{sfx:site,mus:site,assist:false};SV.acts=SV.acts||{};SV.daily=SV.daily||{};SV.near=SV.near||0;if(!SV.badges){SV.badges={};badges(true);}AU.set('sfx',SV.opt.sfx);}
 /* the best-run ghost was removed; tidy up what older versions stored */
 function dropGhosts(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('paket.ghost.')===0)localStorage.removeItem(k);}}catch(e){}}
