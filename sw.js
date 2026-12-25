@@ -1,8 +1,8 @@
 /* Paket offline: the whole game is a handful of files, so they are cached on install and the game
    keeps working with no connection. Files come from the cache and are refreshed in the background. */
-const CACHE = 'paket-v29';
+const CACHE = 'paket-v30';
 const SFX = ['door','tele','act','key2','allkeys','checkpoint','lock','die','glitch','respawn','start','win','star','ui','near'];
-const SHELL = ['./', './index.html', './welcome.js', './game.js?v=29', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png']
+const SHELL = ['./', './index.html', './welcome.js', './game.js?v=30', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png']
   .concat(SFX.map(n => './assets/pk-' + n + '.mp3'));
 
 self.addEventListener('install', e => {
