@@ -146,7 +146,9 @@ var CSS='.pk{container:pk/size;position:fixed;inset:0;-webkit-text-size-adjust:1
 /* touch: the small room controls (hand over, remove, reactions, settings link) get a finger-sized hit area without making the rows taller */
 +'@media (pointer:coarse){.pk-x{min-width:34px;min-height:34px;margin:-7px 0}.pk-emos button{min-width:38px;min-height:34px}.pk-chatf .pk-emos button{min-width:34px;min-height:34px}.pk-lnk{display:inline-block;padding:9px 6px;margin:-9px 0}}'
 /* the host's player rows (rank, moves, points, ready, hand over, remove) must fit the left column of the room */
-+'.pk-plist>*,.pk-board>*,.pk-podium>*{min-width:0}.pk-ocols .pk-pl{gap:6px}.pk-ocols .pk-pts{min-width:30px}@media (pointer:coarse){.pk-ocols .pk-x{min-width:30px}}';
++'.pk-plist>*,.pk-board>*,.pk-podium>*{min-width:0}.pk-ocols .pk-pl{gap:6px}.pk-ocols .pk-pts{min-width:30px}@media (pointer:coarse){.pk-ocols .pk-x{min-width:30px}}'
++'.pk-mu,.pk-rp{font-size:12px;opacity:.5;filter:grayscale(1)}.pk-mu:hover,.pk-rp:hover,.pk-mu.on{opacity:1;filter:none}.pk-pl .pk-x+.pk-x{margin-left:-4px}'
++'.pk-rules{margin:12px 0 10px;padding-left:20px;text-align:left;color:#cfe9dc;font-size:13.5px;line-height:1.5}.pk-rules li{margin:5px 0}.pk-rlinks a{color:#2ef59a}.pk-chat.off{opacity:.7}.pk-legal a{color:#6fa08a;display:inline-block;padding:8px 2px;margin:-8px 0}';
 /* ---------- state ---------- */
 var root,cv,cx,dpr=1,scale=1,raf=0,running=false,scr=null;
 var G=null; /* current run */
@@ -701,6 +703,7 @@ function about(){var s=$('[data-s="fsh"]');
    +'<div><b>🎲</b><span>'+L2('Zorluk, tereddüt eden ve fazla kayan bir insan modeliyle yüzlerce kez oynatılarak ölçüldü; bölümler bu sayıya göre sıralandı.','Difficulty was measured by letting a human model that hesitates and overshoots play each level hundreds of times; the order follows that number.')+'</span></div>'
    +'<div><b>☀</b><span>'+L2('Günün paketi tarihten üretilir, aynı çözücüyle doğrulanır; herkes aynı bölümü oynar.','The daily packet is generated from the date and checked by the same solver; everyone gets the same level.')+'</span></div>'
    +'<div><b>✎</b><span>'+L2('Atölyede yaptığın bölüm linkin içinde taşınır; sunucu yok, veri toplanmaz.','A workshop level travels inside its link: no server, no accounts.')+'</span></div></div>'
+   +'<p class="pk-sub pk-legal"><a href="https://numan-ak.github.io/paket/gizlilik.html'+(tr()?'':'#en')+'" target="_blank" rel="noopener">'+L2('Gizlilik','Privacy')+'</a> · <a href="https://numan-ak.github.io/paket/kurallar.html'+(tr()?'':'#en')+'" target="_blank" rel="noopener">'+L2('Kullanım koşulları','Terms of use')+'</a> · <a href="mailto:numanak42@gmail.com">'+L2('Destek','Support')+'</a></p>'
    +'<div class="pk-acts"><a class="pk-btn" href="https://github.com/numan-ak/paket" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">GitHub</a><button class="pk-btn pri" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';show('fsh');}
 function select(){leaving();var s=$('[data-s="select"]'),h='';
   var TC=ACT.map(function(a){return 'rgb('+a.c+')';}),tot=0;
@@ -735,6 +738,7 @@ function opts(back){if(back)optBack=back;var s=$('[data-s="opts"]'),o=SV.opt;
    +sw('sfx',L2('Efekt sesleri','Sound effects'),L2('Anahtar, ölüm, kontrol noktası, kıl payı…','Keys, deaths, checkpoints, near misses…'))
    +sw('mus',L2('Müzik','Music'),L2('Bölümler zorlaştıkça katman eklenir','Layers build up as the levels get harder'))
    +sw('assist',L2('Rahat mod','Relaxed mode'),L2('Tarayıcılar %30 daha yavaş; bölüm başına en fazla 2 yıldız','Scanners 30% slower; at most 2 stars per level'))
+   +'<button class="pk-opt" type="button" role="switch" data-act="opt" data-i="chat" aria-checked="'+(o.chat!==false)+'"><span><b>'+L2('Online sohbet','Online chat')+'</b><small>'+L2('Kapalıyken yarış odalarında mesaj görmez ve yazamazsın','When off you neither see nor send messages in race rooms')+'</small></span><span class="pk-sw"></span></button>'
    +(fsOk()&&!touch?'<button class="pk-opt" type="button" data-act="fs" role="switch" aria-checked="'+!!fsEl()+'"><span><b>'+L2('Tam ekran','Fullscreen')+'</b><small>'+L2('Telefonda oyuna başlarken otomatik açılır','Turns on by itself when you start on a phone')+'</small></span><span class="pk-sw"></span></button>':'')
    +'</div><div class="pk-acts"><button class="pk-btn pri" data-act="optback" type="button">'+L2('Tamam','Done')+'</button></div></div>';
   show('opts');}
@@ -781,7 +785,7 @@ function act(a,i){if(competeAct(a,i))return;
   else if(a==='lv'){autoFs();startLevel(+i);}
   else if(a==='lvgo'){startLevel(+i,true);}
   else if(a==='opts')opts(scr&&scr!=='pause'&&scr!=='title'?scr:G?'pause':'title');else if(a==='optback'){if(optBack==='pause'&&G)pause();else if(optBack&&optBack!=='title'&&optBack!=='pause')show(optBack);else title();}
-  else if(a==='opt'){SV.opt[i]=!SV.opt[i];save();if(i==='sfx')AU.set('sfx',SV.opt.sfx);if(i==='mus')AU.set('mus',SV.opt.mus);if(i==='assist'&&G&&G.race){SV.opt.assist=!SV.opt.assist;save();flash(L2('Yarışın modu yarış bitene kadar değişmez.','The race mode stays until the race ends.'),'⚔');}else if(i==='assist'&&G){G.assist=SV.opt.assist;if(G.assist)G.aUsed=true;hud();}if(i==='land'){landApply();setTimeout(fit,60);}opts();var fo=root.querySelector('.pk-scr.on [data-i="'+i+'"]');if(fo&&!touch)setTimeout(function(){try{fo.focus({preventScroll:true});}catch(e){}},80);}
+  else if(a==='opt'){SV.opt[i]=i==='chat'?SV.opt.chat===false:!SV.opt[i];save();if(i==='sfx')AU.set('sfx',SV.opt.sfx);if(i==='mus')AU.set('mus',SV.opt.mus);if(i==='assist'&&G&&G.race){SV.opt.assist=!SV.opt.assist;save();flash(L2('Yarışın modu yarış bitene kadar değişmez.','The race mode stays until the race ends.'),'⚔');}else if(i==='assist'&&G){G.assist=SV.opt.assist;if(G.assist)G.aUsed=true;hud();}if(i==='land'){landApply();setTimeout(fit,60);}opts();var fo=root.querySelector('.pk-scr.on [data-i="'+i+'"]');if(fo&&!touch)setTimeout(function(){try{fo.focus({preventScroll:true});}catch(e){}},80);}
   else if(a==='fs'){var wasOpts=scr==='opts';toggleFs();if(wasOpts&&fsOk())setTimeout(opts,250);else if(fsOk())setTimeout(title,300);}
   else if(a==='resume')resume();else if(a==='retry'){if(G&&G.chal)chalGo();else startLevel(G.i);}
   else if(a==='next')startLevel(Math.min(LV.length-1,G.i+1));
