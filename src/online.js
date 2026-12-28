@@ -1,3 +1,4 @@
+var NOBUS={pub:function(){}};
 /* ---------- online: public rooms, up to four players, matches over several rounds ----------
    There is no game server. Everything goes through a public MQTT broker over a WebSocket (HiveMQ, EMQX as
    backup), the same way a chat would:
@@ -66,6 +67,11 @@ function onId(){return Math.random().toString(36).slice(2,10);}
 function onNick(){return (SV.nick||'').trim()||L2('Oyuncu','Player')+' '+(SV.pid||(SV.pid=Math.floor(Math.random()*900+100)));}
 function lvRef(cfg){if(cfg.w){var E=decLevel(cfg.w);return E?{i:CUS,E:E,name:E.name}:null;}for(var k=0;k<LV.length;k++)if(LV[k].name[1]===cfg.lv)return {i:k,name:nm(k)};return null;}
 function cfgName(cfg){if(cfg&&cfg.w===1)return '✎ '+L2('Atölye bölümü','Workshop level');var r=lvRef(cfg||{});return r?(r.i===CUS?'✎ '+r.name:r.name):'?';}
+/* "Numan'ın odası", "Ali'nin odası", "Oyuncu 123'ün odası": the Turkish genitive follows the last vowel (or how the last number is read) */
+function roomOf(n){if(!tr())return n+"'s room";var t=n.toLocaleLowerCase('tr'),m=/(\d)(0*)$/.exec(t),v,end=0;
+  if(m){var u=m[2].length,d=+m[1];if(u===0){v='ıiiüüiıiiu'[d];end=[0,0,1,0,0,0,1,1,0,0][d];}else if(u===1){v='uuiuıiıiiı'[d];end=[0,0,1,0,0,1,0,0,0,0][d];}else v=u===2?'ü':'i';}
+  else{var vs=t.replace(/[^a-zçğıöşüâîû]/g,'').match(/[aeıioöuüâîû]/g);if(!vs)return n+"'in odası";v={a:'ı',ı:'ı',â:'ı',e:'i',i:'i',î:'i',o:'u',u:'u',û:'u',ö:'ü',ü:'ü'}[vs[vs.length-1]];end=/[aeıioöuüâîû]$/.test(t)?1:0;}
+  return n+"'"+(end?'n':'')+v+'n odası';}
 function roundsName(n){return n>1?L2(n+' tur · puanlı',n+' rounds · points'):L2('Tek tur','Single round');}
 function byId(s,id){for(var k=0;s&&k<s.players.length;k++)if(s.players[k].id===id)return s.players[k];return null;}
 function pickOf(cfg){return cfg&&(cfg.pick||(cfg.rand?'rand':'fix'))||'fix';}
@@ -113,9 +119,9 @@ function onlineScreen(){onlLeaveRoom(true);var s=$('[data-s="race"]');
        and age is measured on this device's clock, never the host's */
     o.live=!ret||!!(prev&&prev.live);o.seen=ret?(prev?prev.seen:0):Date.now();ONL.rooms[c]=o;roomList();};
   ONL.rooms={};if(!ONL.browse){ONL.browse=newBus();ONL.browse.sub(ONB+'lobi/+',card);
-    ONL.browse.onUp(function(){var e=$('.pk-onstat');if(e)e.textContent='● '+L2('bağlı','online');ONL.browse.pub(ONB+'ara',{t:'ara'});roomList();});}
-  else{var e=$('.pk-onstat');if(e)e.textContent=ONL.browse.isUp()?'● '+L2('bağlı','online'):L2('bağlanıyor…','connecting…');ONL.browse.unsub(ONB+'lobi/+');ONL.browse.sub(ONB+'lobi/+',card);if(ONL.browse.isUp())ONL.browse.pub(ONB+'ara',{t:'ara'});}
-  clearInterval(ONL.listT);var askN=0;ONL.listT=setInterval(function(){if(scr==='race'&&$('.pk-rooms')){if(ONL.browse&&ONL.browse.isUp()&&++askN%3===0)ONL.browse.pub(ONB+'ara',{t:'ara'});roomList();}else clearInterval(ONL.listT);},5000);
+    ONL.browse.onUp(function(){var e=$('.pk-onstat');if(e)e.textContent='● '+L2('bağlı','online');(ONL.browse||NOBUS).pub(ONB+'ara',{t:'ara'});roomList();});}
+  else{var e=$('.pk-onstat');if(e)e.textContent=ONL.browse.isUp()?'● '+L2('bağlı','online'):L2('bağlanıyor…','connecting…');ONL.browse.unsub(ONB+'lobi/+');ONL.browse.sub(ONB+'lobi/+',card);if(ONL.browse.isUp())(ONL.browse||NOBUS).pub(ONB+'ara',{t:'ara'});}
+  clearInterval(ONL.listT);var askN=0;ONL.listT=setInterval(function(){if(scr==='race'&&$('.pk-rooms')){if(ONL.browse&&ONL.browse.isUp()&&++askN%3===0)(ONL.browse||NOBUS).pub(ONB+'ara',{t:'ara'});roomList();}else clearInterval(ONL.listT);},5000);
   setTimeout(roomList,1500);EV('online/ac');}
 function liveRooms(){var now=Date.now();return Object.keys(ONL.rooms).map(function(k){return ONL.rooms[k];}).filter(function(r){return r&&r.live&&now-r.seen<LOBBY_TTL&&r.pub;})
   .sort(function(a,b){return (a.st==='open'?0:1)-(b.st==='open'?0:1)||(b.n<b.max)-(a.n<a.max)||b.n-a.n||b.seen-a.seen;});}
@@ -128,37 +134,40 @@ function roomList(){var box=$('.pk-rooms');if(!box)return;var rs=liveRooms();
 function onNickSave(){var inp=$('.pk-rnick');if(inp){SV.nick=inp.value.trim().slice(0,16);save();}}
 /* quick match fills the fullest open room first, the way matchmaking keeps rooms lively */
 function onQuick(){onNickSave();var rs=liveRooms().filter(function(r){return r.n<r.max;});if(rs.length){onJoin(rs[0].code);return;}
-  onHost({name:onNick()+L2('\'in odası',"'s room"),cfg:{lv:LV[Math.max(0,Math.min(LV.length,SV.open)-1)].name[1],w:null,mode:'normal',rounds:3,pick:'vote'},max:ONMAX,pub:true});}
+  onHost({name:roomOf(onNick()),cfg:{lv:LV[Math.max(0,Math.min(LV.length,SV.open)-1)].name[1],w:null,mode:'normal',rounds:3,pick:'vote'},max:ONMAX,pub:true});}
 /* ---- create: the room settings form (also used by the host to change settings later) */
 function midMatch(st){return !!(st&&st.round>0&&st.phase!=='final');}
-function onCreateScreen(edit){var s=$('[data-s="race"]'),st=edit&&ONL.st,c=st?st.cfg:{mode:'normal',rounds:3,pick:'fix'},pk=pickOf(c),lock=edit&&midMatch(st),sel=c.w?'w:'+((CUSTOM&&CUSTOM.E&&CUSTOM.E.id)||''):c.lv?'n:'+((lvRef(c)||{}).i):null;
+function onCreateScreen(edit){var s=$('[data-s="race"]'),st=edit&&ONL.st,c=st?st.cfg:{mode:'normal',rounds:3,pick:'fix'},pk=pickOf(c),lock=edit&&midMatch(st),sel=null,cur='';
+  if(edit&&c.w){var mine=(SV.my||[]).filter(function(E){return E.proof&&E.proof.ok&&encLevel(E)===c.w;})[0];if(mine)sel='w:'+mine.id;else{sel='c:';cur=cfgName(c);}}
+  else if(c.lv){var ri=(lvRef(c)||{}).i;if(ri!=null&&ri<Math.min(LV.length,SV.open))sel='n:'+ri;else if(edit){sel='c:';cur=cfgName(c);}}
   var dis=lock?' disabled':'';
   s.innerHTML='<div class="pk-card pk-onl"><p class="pk-h"><small>⚔ '+(edit?L2('ODA AYARLARI','ROOM SETTINGS'):L2('YENİ ODA','NEW ROOM'))+'</small>'+(edit?esc(st.name):L2('Oda kur','Create a room'))+'</p>'
-   +(edit?'':'<label class="pk-nick">'+L2('Oda adı','Room name')+'<input type="text" class="pk-onname" maxlength="24" value="'+esc(onNick()+L2('\'in odası',"'s room"))+'"></label>')
+   +(edit?'':'<label class="pk-nick">'+L2('Oda adı','Room name')+'<input type="text" class="pk-onname" maxlength="24" value="'+esc(roomOf(onNick()))+'"></label>')
    +'<div class="pk-nick pk-mode">'+L2('Bölüm seçimi','Level pick')+[['fix','📍 '+L2('Seçtiğim','My pick')],['rand','🎲 '+L2('Her tur rastgele','Random each round')],['vote','🗳 '+L2('Her tur oylama','Vote each round')]].map(function(o){return '<label><input type="radio" name="pkpick" value="'+o[0]+'"'+(pk===o[0]?' checked':'')+'> '+o[1]+'</label>';}).join('')+'</div>'
-   +'<label class="pk-nick pk-lvrow">'+L2('İlk bölüm','First level')+'<select class="pk-racelv">'+lvOptions(sel)+'</select></label>'
+   +'<label class="pk-nick pk-lvrow">'+L2('İlk bölüm','First level')+'<select class="pk-racelv">'+(cur?'<option value="c:" selected>'+esc(cur)+'</option>':'')+lvOptions(sel)+'</select></label>'
    +modeRadios(c.mode).replace(/<input /g,'<input'+dis+' ')
    +'<div class="pk-nick pk-mode">'+L2('Maç','Match')+[1,3,5].map(function(n){return '<label><input type="radio" name="pkrounds" value="'+n+'"'+((c.rounds||1)===n?' checked':'')+dis+'> '+(n===1?L2('Tek tur','1 round'):n+' '+L2('tur','rounds'))+'</label>';}).join('')+'</div>'
    +(lock?'<p class="pk-sub">'+L2('Maç sürerken tur sayısı ve mod değişmez; bölüm değişebilir.','During a match the rounds and the mode stay; the level can change.')+'</p>':'')
    +(edit?'':'<div class="pk-nick pk-mode">'+L2('Oyuncu','Players')+[2,3,4].map(function(n){return '<label><input type="radio" name="pkmax" value="'+n+'"'+(n===ONMAX?' checked':'')+'> '+n+'</label>';}).join('')+'</div>'
      +'<div class="pk-nick pk-mode">'+L2('Görünürlük','Visibility')+'<label><input type="radio" name="pkpub" value="1" checked> 🌐 '+L2('Herkese açık','Public')+'</label><label><input type="radio" name="pkpub" value="0"> 🔗 '+L2('Sadece link','Link only')+'</label></div>')
-   +'<p class="pk-sub pk-fmt">'+L2('Puan: 1. 8 · 2. 5 · 3. 3 · 4. 1 · bitiremeyen 0. Kimse yetişemeyecekse maç erken biter; eşitlikte uzatma turu oynanır.','Points: 1st 8 · 2nd 5 · 3rd 3 · 4th 1 · no finish 0. The match ends early once nobody can catch up; a tie goes to a sudden-death round.')+'</p>'
+   +'<p class="pk-sub pk-fmt">'+L2('Puan: 1. 8 · 2. 5 · 3. 3 · 4. 1 (3 kişide 6·3·1, 2 kişide 4·1) · bitiremeyen 0. Kimse yetişemeyecekse maç erken biter; eşitlikte uzatma turu oynanır.','Points: 1st 8 · 2nd 5 · 3rd 3 · 4th 1 (3 players 6·3·1, 2 players 4·1) · no finish 0. The match ends early once nobody can catch up; a tie goes to a sudden-death round.')+'</p>'
    +'<p class="pk-onmsg pk-sub" aria-live="polite"></p>'
    +'<div class="pk-acts"><button class="pk-btn pri" data-act="'+(edit?'onsave':'onopen')+'" type="button">'+(edit?L2('Kaydet','Save'):L2('Odayı aç','Open the room'))+'</button><button class="pk-btn" data-act="'+(edit?'onroom':'online')+'" type="button">← '+L2('Geri','Back')+'</button></div></div>';
   show('race');var lvrow=s.querySelector('.pk-lvrow');var sync=function(){var v=(s.querySelector('input[name=pkpick]:checked')||{}).value;lvrow.style.display=v==='vote'?'none':'';lvrow.firstChild.textContent=v==='rand'?L2('İlk bölüm','First level'):L2('Bölüm','Level');};
   [].forEach.call(s.querySelectorAll('input[name=pkpick]'),function(x){x.addEventListener('change',sync);});sync();}
 function onReadForm(){var g=function(q){var e=$('[data-s="race"] '+q);return e?e.value:null;},sel=g('.pk-racelv')||'n:0',pk=g('input[name=pkpick]:checked')||'fix',
     cfg={mode:g('input[name=pkmode]:checked')==='rahat'?'rahat':'normal',rounds:+(g('input[name=pkrounds]:checked')||1),pick:pk,rand:pk==='rand',lv:null,w:null};
-  if(sel.slice(0,2)==='w:'){var E=(SV.my||[]).filter(function(x){return x.id===sel.slice(2);})[0];if(E)cfg.w=encLevel(E);}else cfg.lv=LV[+sel.slice(2)].name[1];
+  if(sel==='c:'&&ONL.st){cfg.lv=ONL.st.cfg.lv;cfg.w=ONL.st.cfg.w;}
+  else if(sel.slice(0,2)==='w:'){var E=(SV.my||[]).filter(function(x){return x.id===sel.slice(2);})[0];if(E)cfg.w=encLevel(E);}else cfg.lv=LV[+sel.slice(2)].name[1];
   if(pk==='vote'&&cfg.w){cfg.w=null;cfg.lv=LV[0].name[1];}
-  return {name:(g('.pk-onname')||'').trim().slice(0,24)||onNick()+L2('\'in odası',"'s room"),cfg:cfg,max:+(g('input[name=pkmax]:checked')||ONMAX),pub:g('input[name=pkpub]:checked')!=='0'};}
+  return {name:(g('.pk-onname')||'').trim().slice(0,24)||roomOf(onNick()),cfg:cfg,max:+(g('input[name=pkmax]:checked')||ONMAX),pub:g('input[name=pkpub]:checked')!=='0'};}
 
 /* ---- host: owns the state. ep counts host changes, v counts updates; both only grow, so no clock is ever compared */
-function pubH(o){o.by=ONL.me;if(ONL.bus)ONL.bus.pub(onTopic('h'),o);}
+function pubH(o){o.by=ONL.me;if(ONL.bus)(ONL.bus||NOBUS).pub(onTopic('h'),o);}
 function hostWill(code){return {will:{topic:ONB+'lobi/'+code,msg:'',obj:null,retain:true}};}
 function guestWill(code,id){return {will:{topic:ONB+'oda/'+code+'/u',msg:JSON.stringify({t:'bye',id:id}),obj:{t:'bye',id:id},retain:false}};}
 function hostSubs(){var b=ONL.bus;b.sub(onTopic('u'),hostIn);b.sub(onTopic('p'),posIn);b.sub(onTopic('h'),evIn);b.sub(onTopic('m'),chatIn);b.sub(onTopic('s'),hostStateIn);
-  b.sub(ONB+'ara',function(){if(ONL.role==='host'&&ONL.st&&ONL.st.pub)ONL.bus.pub(ONB+'lobi/'+ONL.st.code,lobbyCard(),true);});}
+  b.sub(ONB+'ara',function(){if(ONL.role==='host'&&ONL.st&&ONL.st.pub)(ONL.bus||NOBUS).pub(ONB+'lobi/'+ONL.st.code,lobbyCard(),true);});}
 function guestSubs(){var b=ONL.bus;b.sub(onTopic('s'),stIn);b.sub(onTopic('h'),evIn);b.sub(onTopic('p'),posIn);b.sub(onTopic('m'),chatIn);}
 function startBeat(){clearInterval(ONL.beat);var n=0;ONL.beat=setInterval(function(){if(ONL.role!=='host'||!ONL.st)return;var s=ONL.st,now=Date.now(),gone=false;
     pubH({t:'hb'});
@@ -178,7 +187,7 @@ function hostPush(beatOnly){var s=ONL.st;if(!s||ONL.role!=='host'||!ONL.bus)retu
     var go=s.phase==='result'&&readyNeed(s).ok;if(go&&!ONL.autoT){ONL.autoT=setTimeout(function(){ONL.autoT=null;var s2=ONL.st;if(ONL.role==='host'&&s2&&s2.phase==='result'&&readyNeed(s2).ok)hostStart();},3000);}
     if(!go&&ONL.autoT){clearTimeout(ONL.autoT);ONL.autoT=null;}s.auto=go?1:0;
     s.v=(s.v||0)+1;s.left=ONL.endAt?Math.max(0,ONL.endAt-Date.now()):null;s.why=ONL.endAt?ONL.endWhy:null;}
-  if(s.pub)ONL.bus.pub(ONB+'lobi/'+s.code,lobbyCard(),true);if(!beatOnly){ONL.bus.pub(onTopic('s'),s,true);stIn(s);}}
+  if(s.pub)(ONL.bus||NOBUS).pub(ONB+'lobi/'+s.code,lobbyCard(),true);if(!beatOnly){(ONL.bus||NOBUS).pub(onTopic('s'),s,true);stIn(s);}}
 function hostClearT(){clearTimeout(ONL.endT);ONL.endT=null;ONL.endAt=null;ONL.endWhy=null;}
 function hostEndAt(ms,why){clearTimeout(ONL.endT);ONL.endAt=Date.now()+ms;ONL.endWhy=why;ONL.endT=setTimeout(hostEndRound,ms);}
 function endCheck(s){if(!s||s.phase!=='race'||ONL.role!=='host')return;var ids=s.players.map(function(p){return p.id;}),left=s.racers.filter(function(id){return ids.indexOf(id)>=0&&!s.res.some(function(r){return r.id===id;});});
@@ -248,9 +257,9 @@ function becomeHost(s,takeover){var old=ONL.bus;ONL.role='host';clearInterval(ON
   if(old)setTimeout(function(){try{old.close();}catch(e){}},400);
   ONL.bus.onUp(function(){hostPush();});setTimeout(function(){hostPush(true);},1500);startBeat();
   flash(L2('Oda artık sende','You run the room now'),'👑');endCheck(s);}
-function demoteToGuest(){var old=ONL.bus;hostClearT();clearInterval(ONL.beat);clearTimeout(ONL.autoT);ONL.autoT=null;ONL.role='guest';
+function demoteToGuest(){if(ONL.role!=='host')return;var old=ONL.bus;hostClearT();clearInterval(ONL.beat);clearTimeout(ONL.autoT);ONL.autoT=null;ONL.role='guest';
   ONL.bus=newBus(guestWill(ONL.code,ONL.me));guestSubs();ONL.hostSeen=Date.now();startWatch();
-  ONL.bus.onUp(function(){ONL.bus.pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});});
+  ONL.bus.onUp(function(){(ONL.bus||NOBUS).pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});});
   setTimeout(function(){try{old.close();}catch(e){}},400);}
 /* a host that hears a newer host (it was offline and someone took over) steps down */
 function hostStateIn(s){if(!s||s.code!==ONL.code||!ONL.st||ONL.role!=='host'||s.host===ONL.me)return;var e1=s.ep||0,e0=ONL.st.ep||0;
@@ -272,7 +281,7 @@ function stIn(s){if(!s||s.code!==ONL.code)return;var prev=ONL.st,now=Date.now();
     if(ONL.joinTry&&isIn){clearInterval(ONL.joinTry);ONL.joinTry=null;}
     if(s.host===ONL.me){becomeHost(s,false);}
     /* dropped from the list without a kick (a lost connection): ask to come back */
-    else if(wasIn&&!isIn){ONL.bus.pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});return;}}
+    else if(wasIn&&!isIn){(ONL.bus||NOBUS).pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});return;}}
   var racer=s.phase==='race'&&(s.racers||[]).indexOf(ONL.me)>=0;
   resendRes();
   if(G&&G.race){if(s.phase!=='race'||s.round!==G.race){G.race=0;var fin=ONL.fin&&ONL.fin.round===s.round;setTimeout(function(){G=null;roomScreen();},fin?200:900);if(!fin)flash(L2('Tur bitti','Round over'),'🏁');}else rchip();return;}
@@ -295,24 +304,24 @@ function evIn(m){if(!m)return;var st=ONL.st,fromHost=!!(st&&m.by===st.host);if(f
   else if(m.t==='emo'){var em=String(m.e||'');if(EMOS.indexOf(em)>=0){flash(String(m.from||'').slice(0,16)+': '+em,em);}}}
 var POS={};
 function posIn(m){if(!m||!m.id||m.id===ONL.me)return;POS[m.id]=m;rchip();var now=Date.now();if(ONL.st&&ONL.st.phase==='race'&&$('.pk-owait')&&now-(ONL.ltT||0)>300){ONL.ltT=now;liveTick();}}
-function onSend(t,o){o=o||{};o.t=t;o.id=ONL.me;if(ONL.role==='host')hostIn(o);else if(ONL.bus)ONL.bus.pub(onTopic('u'),o);}
+function onSend(t,o){o=o||{};o.t=t;o.id=ONL.me;if(ONL.role==='host')hostIn(o);else if(ONL.bus)(ONL.bus||NOBUS).pub(onTopic('u'),o);}
 function onPos(g){if(!ONL.bus||!g.race)return;var now=Date.now();if(now-ONL.lastPos<100)return;ONL.lastPos=now;
-  ONL.bus.pub(onTopic('p'),{id:ONL.me,x:+g.p[0].toFixed(2),y:+g.p[1].toFixed(2),d:g.dead>0?1:0,k:g.keys.filter(Boolean).length,dc:g.deaths});}
+  (ONL.bus||NOBUS).pub(onTopic('p'),{id:ONL.me,x:+g.p[0].toFixed(2),y:+g.p[1].toFixed(2),d:g.dead>0?1:0,k:g.keys.filter(Boolean).length,dc:g.deaths});}
 
 /* ---- joining */
 function onJoin(code){onNickSave();code=String(code||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,6);if(code.length!==6)return onMsg(L2('Oda kodu 6 karakter.','A room code has 6 characters.'),1);
   onlLeaveRoom(true);ONL.role='guest';ONL.code=code;ONL.me=onTabId();ONL.goRound=null;ONL.fin=null;ONL.gaveUp=0;
   ONL.bus=newBus(guestWill(code,ONL.me));ONL.st=null;ONL.chat=[];guestSubs();
   var s=$('[data-s="race"]');s.innerHTML='<div class="pk-card pk-ojoin"><p class="pk-h"><small>⚔ '+L2('ODAYA KATIL','JOINING')+' · '+esc(code)+'</small>'+L2('Bağlanıyor…','Connecting…')+'</p><p class="pk-onmsg pk-sub"></p><div class="pk-acts"><button class="pk-btn" data-act="online" type="button">'+L2('Vazgeç','Cancel')+'</button></div></div>';show('race');
-  var tries=0,say=function(){if(ONL.bus)ONL.bus.pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});};
+  var tries=0,say=function(){if(ONL.bus)(ONL.bus||NOBUS).pub(onTopic('u'),{t:'join',id:ONL.me,nick:onNick()});};
   /* on every (re)connect: say hello again, so a dropped connection rejoins on its own */
   ONL.bus.onUp(function(){say();if(ONL.st&&byId(ONL.st,ONL.me))return;clearInterval(ONL.joinTry);tries=0;ONL.joinTry=setInterval(function(){if(++tries>8){clearInterval(ONL.joinTry);ONL.joinTry=null;if(!ONL.st||!byId(ONL.st,ONL.me))onMsg(L2('Oda bulunamadı ya da kapanmış.','Room not found or closed.'),1);return;}say();},2000);});
   ONL.hostSeen=Date.now();startWatch();EV('online/katil');}
 function onlLeaveRoom(quiet){clearInterval(ONL.joinTry);ONL.joinTry=null;clearInterval(ONL.beat);clearInterval(ONL.watch);clearTimeout(ONL.autoT);ONL.autoT=null;hostClearT();
   if(ONL.bus){if(ONL.role==='host'){var s=ONL.st,heir=s&&s.players.filter(function(p){return p.id!==ONL.me&&!p.off;})[0];
       /* leaving with others still here hands the room over instead of closing it */
-      if(!(heir&&handOver(heir.id,true))){try{ONL.bus.pub(ONB+'lobi/'+ONL.code,null,true);ONL.bus.pub(onTopic('s'),null,true);pubH({t:'closed'});}catch(e){}}}
-    else if(ONL.role==='guest'){try{ONL.bus.pub(onTopic('u'),{t:'bye',id:ONL.me,hard:1});}catch(e){}}
+      if(!(heir&&handOver(heir.id,true))){try{(ONL.bus||NOBUS).pub(ONB+'lobi/'+ONL.code,null,true);(ONL.bus||NOBUS).pub(onTopic('s'),null,true);pubH({t:'closed'});}catch(e){}}}
+    else if(ONL.role==='guest'){try{(ONL.bus||NOBUS).pub(onTopic('u'),{t:'bye',id:ONL.me,hard:1});}catch(e){}}
     var b=ONL.bus;setTimeout(function(){try{b.close();}catch(e){}},300);}
   ONL.bus=null;ONL.role=null;ONL.code=null;ONL.st=null;ONL.fin=null;ONL.goRound=null;ONL.deadline=null;POS={};}
 try{addEventListener('pagehide',function(){if(ONL.bus)onlLeaveRoom(true);});}catch(e){}
@@ -326,9 +335,9 @@ function pcol(st,id){var i=st?st.players.map(function(p){return p.id;}).indexOf(
 function chatHtml(){return (ONL.chat||[]).slice(-30).map(function(l){return '<p'+(l.id===ONL.me?' class="me"':'')+'><b style="color:rgb('+pcol(ONL.st,l.id)+')">'+esc(l.nick)+'</b> '+esc(l.x)+'</p>';}).join('')||'<p class="pk-sub">'+L2('Henüz mesaj yok. Selam ver!','No messages yet. Say hi!')+'</p>';}
 function chatBlock(emo){return '<div class="pk-chat"><div class="pk-chatlog" aria-live="polite">'+chatHtml()+'</div><form class="pk-chatf">'+(emo?'<span class="pk-emos">'+EMOS.slice(0,4).map(function(e){return '<button type="button" data-act="onemo" data-i="'+e+'" aria-label="'+e+'">'+e+'</button>';}).join('')+'</span>':'')+'<input type="text" class="pk-chatin" maxlength="120" enterkeyhint="send" placeholder="'+L2('Mesaj yaz…','Write a message…')+'" aria-label="'+L2('Mesaj','Message')+'"><button class="pk-btn" type="submit">'+L2('Gönder','Send')+'</button></form></div>';}
 function chatSend(){var inp=$('.pk-chatin');if(!inp||!ONL.bus)return;var x=inp.value.replace(/\s+/g,' ').trim().slice(0,120);if(!x)return;var now=Date.now();if(now-(ONL.chatT||0)<900){onMsg(L2('Biraz yavaş: saniyede bir mesaj.','Slow down: one message a second.'),1);return;}
-  ONL.chatT=now;inp.value='';ONL.bus.pub(onTopic('m'),{id:ONL.me,n:onNick(),x:x});inp.focus();}
+  ONL.chatT=now;inp.value='';(ONL.bus||NOBUS).pub(onTopic('m'),{id:ONL.me,n:onNick(),x:x});inp.focus();}
 /* re-rendering keeps what you were typing and where the chat was scrolled */
-function paint(h){var bn=$('.pk-banner');if(bn)bn.classList.remove('on');var s=$('[data-s="race"]'),old=$('.pk-chatin'),keep=old?old.value:'',foc=old&&document.activeElement===old;s.innerHTML=h;show('race');
+function paint(h){var bn=$('.pk-banner');if(bn)bn.classList.remove('on');rchip();var s=$('[data-s="race"]'),old=$('.pk-chatin'),keep=old?old.value:'',foc=old&&document.activeElement===old;s.innerHTML=h;show('race');
   var ni=$('.pk-chatin'),lg=$('.pk-chatlog');if(lg)lg.scrollTop=lg.scrollHeight;if(ni){ni.value=keep;if(foc)ni.focus();ni.closest('form').addEventListener('submit',function(e){e.preventDefault();chatSend();});}}
 
 /* ---- the room screen: standings, round result, vote, settings, chat */
@@ -376,7 +385,7 @@ function roomScreen(){var st=ONL.st;if(!st)return;var host=ONL.role==='host',me=
     +'<button class="pk-btn" data-act="onleave" type="button">'+(host&&st.players.length<2?L2('Kapat','Close'):L2('Ayrıl','Leave'))+'</button></div></div>';
   paint(h);}
 /* the match at a glance: one column per round */
-function histGrid(st,stand){var H=st.hist;return '<div class="pk-hist"><table><tr><th></th>'+H.map(function(x,k){return '<th>'+(x.ot?'U':k+1)+'</th>';}).join('')+'<th>Σ</th></tr>'
+function histGrid(st,stand){var H=st.hist;return '<div class="pk-hist"><table><tr><th></th>'+H.map(function(x,k){return '<th'+(x.ot?' title="'+L2('Uzatma','Sudden death')+'"':'')+'>'+(x.ot?L2('U','SD'):k+1)+'</th>';}).join('')+'<th>Σ</th></tr>'
   +stand.map(function(p){return '<tr'+(p.id===ONL.me?' class="me"':'')+'><td><i style="background:rgb('+pcol(st,p.id)+')"></i>'+esc(p.nick)+'</td>'+H.map(function(x){var k=-1;x.r.forEach(function(r,j){if(r.id===p.id)k=j;});var r=x.r[k];
       return '<td>'+(!r?'':r.t==null?'—':k===0?'🥇':k+1)+'</td>';}).join('')+'<td><b>'+(p.pts||0)+'</b></td></tr>';}).join('')+'</table></div>';}
 /* while a round runs, for those who finished, gave up or watch: everyone's progress, live */

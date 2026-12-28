@@ -72,9 +72,10 @@ function shareCard(cv,text,url,fname){var done=function(){};
     if(!navigator.share){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname||'paket.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);}},'image/png');}
 
 /* ---- after a clear: the share screen with the card, a name box and the challenge link */
-var LASTRUN=null;
-function shareScreen(){var r=LASTRUN;if(!r)return;var s=$('[data-s="share"]'),th=ACT[actOf(r.i)];
-  var cv=cardCanvas({col:th.c,lv:PK.load(LV[r.i]),path:r.rec,kicker:L2('BÖLÜM ','LEVEL ')+String(r.i+1).padStart(2,'0')+' · '+L2('PERDE ','ACT ')+(actOf(r.i)+1)+' · '+th.n[tr()?0:1].toUpperCase(),title:nm(r.i),
+var LASTRUN=null,SHAREBACK='clear';
+/* the share screen opens from a level's clear screen or from a won challenge; Back returns to that screen */
+function shareScreen(){var r=LASTRUN;if(!r)return;if(scr==='clear'||scr==='chal')SHAREBACK=scr;var s=$('[data-s="share"]'),th=ACT[actOf(r.i)];
+  var cv=cardCanvas({col:th.c,lv:PK.load(LV[r.i]),path:r.rec,kicker:L2('BÖLÜM ','LEVEL ')+String(r.i+1).padStart(2,'0')+' · '+L2('PERDE ','ACT ')+(actOf(r.i)+1)+' · '+upTR(th.n[tr()?0:1]),title:nm(r.i),
     stats:[[r.time.toFixed(2),L2('saniye','seconds')],[String(r.deaths),L2('ölüm','deaths')]],stars:r.stars,line:L2('Beni geçebilir misin?','Can you beat me?')+(r.flags?' '+L2('(yardımlı)','(assisted)'):'')});
   s.innerHTML='<div class="pk-card pk-share"><p class="pk-h"><small>'+L2('MEYDAN OKU','CHALLENGE')+'</small>'+L2('Arkadaşın seni geçebilir mi?','Can a friend beat you?')+'</p>'
    +'<img class="pk-cardimg" alt="" src="'+cv.toDataURL('image/png')+'">'
@@ -84,7 +85,7 @@ function shareScreen(){var r=LASTRUN;if(!r)return;var s=$('[data-s="share"]'),th
   show('share');}
 function chalSend(){var r=LASTRUN;if(!r)return;var inp=$('.pk-nick input');if(inp){SV.nick=inp.value.trim().slice(0,16);save();}
   var url=r.url();var th=ACT[actOf(r.i)];
-  var cv=cardCanvas({col:th.c,lv:PK.load(LV[r.i]),path:r.rec,kicker:(SV.nick?SV.nick.toUpperCase()+' · ':'')+L2('MEYDAN OKUYOR','CHALLENGES YOU'),title:nm(r.i),
+  var cv=cardCanvas({col:th.c,lv:PK.load(LV[r.i]),path:r.rec,kicker:(SV.nick?upTR(SV.nick)+' · ':'')+L2('MEYDAN OKUYOR','CHALLENGES YOU'),title:nm(r.i),
     stats:[[r.time.toFixed(2),L2('saniye','seconds')],[String(r.deaths),L2('ölüm','deaths')]],stars:r.stars,line:L2('Beni geçebilir misin? Linke dokun.','Can you beat me? Tap the link.')});
   shareCard(cv,'⚔ Paket · '+nm(r.i)+' · '+r.time.toFixed(2)+' '+L2('sn','s')+' · '+r.deaths+' '+L2('ölüm','deaths')+'\n'+L2('Beni geçebilir misin?','Can you beat me?'),url,'paket-meydan.png');EV('meydan/gonder/'+(r.i+1));}
 
@@ -121,7 +122,7 @@ function modeName(m){return m==='rahat'?L2('Rahat mod','Relaxed mode'):L2('Norma
 function competeWin(g){AU.play('win');BUZ([20,40,20,40,60]);
   if(g.race){onlineWin(g);return;}
   var c=g.chal,mine=+g.time.toFixed(2),win=mine<c.time||(mine===c.time&&g.deaths<c.deaths);LASTRUN=runOf(g);
-  setTimeout(function(){var s=$('[data-s="chal"]'),d=Math.abs(mine-c.time).toFixed(2);
+  setTimeout(function(){if(G!==g)return;var s=$('[data-s="chal"]'),d=Math.abs(mine-c.time).toFixed(2);
     s.innerHTML='<div class="pk-card"><p class="pk-h"><small>⚔ '+esc(nm(c.i))+'</small>'+(win?L2('Geçtin! ','You won! ')+d+' '+L2('sn daha hızlı','s faster'):L2('Bu sefer olmadı: ','Not this time: ')+d+' '+L2('sn geride','s behind'))+'</p>'
      +'<div class="pk-res"><div><b>'+mine.toFixed(2)+'</b><span>'+L2('sen','you')+' · '+g.deaths+' '+L2('ölüm','deaths')+'</span></div><div><b>'+c.time.toFixed(2)+'</b><span>'+esc(c.nick||L2('rakip','rival'))+' · '+c.deaths+' '+L2('ölüm','deaths')+'</span></div></div>'
      +'<div class="pk-acts" style="margin-top:16px">'+(win?'<button class="pk-btn pri" data-act="chalback" type="button">⚔ '+L2('Ona geri meydan oku','Challenge them back')+'</button>':'<button class="pk-btn pri" data-act="chalgo" type="button">↻ '+L2('Tekrar dene','Try again')+'</button>')+'<button class="pk-btn" data-act="title" type="button">⌂ '+L2('Ana menü','Main menu')+'</button></div></div>';
@@ -142,7 +143,7 @@ function competeHash(h){var m=/[#&]meydan=([A-Za-z0-9_.-]+)/.exec(h);if(m){G=nul
 function competeAct(a,i){
   if(a==='chalmake'){shareScreen();return true;}
   if(a==='chalsend'){chalSend();return true;}
-  if(a==='clearback'){show('clear');return true;}
+  if(a==='clearback'){show(SHAREBACK);return true;}
   if(a==='chalgo'){chalGo();return true;}
   if(a==='chalback'){shareScreen();return true;}
   if(a==='chalcopy'){var r=LASTRUN;if(r){var inp=$('.pk-nick input');if(inp){SV.nick=inp.value.trim().slice(0,16);save();}copyText(r.url());}return true;}
