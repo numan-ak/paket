@@ -4,6 +4,8 @@
 
 Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. *The World's Hardest Game*'den esinlenen, sıfırdan yazılmış bir tarayıcı oyunu.
 
+> A browser game: you are a data packet slipping past firewall scanners. 40 levels, each proven solvable by a built-in solver, a daily level, ghost races, online rooms for up to four players and a level editor that shares levels as links. Installs on a phone and works offline.
+
 ![Ana menü](docs/menu.jpg)
 
 ## Neler var
@@ -59,8 +61,10 @@ iPhone'da Safari tam ekrana izin vermez. Bunun yerine **Paylaş → Ana Ekrana E
 
 Oynamak için derleme gerekmez; klasörü herhangi bir statik sunucuyla aç (`python3 -m http.server`). Kaynağı değiştirdiysen `cd src && node build.js && mv game.js ..` ile yeniden derle; derleme her bölümü çözücüden geçirir ve çözülemeyen bölüm varsa durur.
 
+## Yazar
+
+**Numan AK** · [numanak.com](https://numanak.com) · [GitHub](https://github.com/numan-ak) · [LinkedIn](https://www.linkedin.com/in/numan-ak) · [hello@numanak.com](mailto:hello@numanak.com)
+
 ## Lisans
 
-Kod MIT lisanslı (bkz. `LICENSE`). Ses kayıtları [Kenney](https://kenney.nl) paketlerinden alındı ve CC0'dır.
-
-Tasarım ve kod: [Numan AK](https://numanak.com/)
+Kod [MIT](LICENSE). Ses kayıtları [Kenney](https://kenney.nl) paketlerinden alındı ve CC0'dır; ayrıntı [ASSETS.md](ASSETS.md).
