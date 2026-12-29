@@ -33,7 +33,7 @@ cut(/<script>window\.goatcounter[\s\S]*?<\/script>\n?/, 'analytics config');
 cut(/<script data-goatcounter[^>]*><\/script>\n?/, 'analytics');
 cut(/\s*if\('serviceWorker' in navigator[^\n]*\n/, 'service worker');
 html = html.replace(/window\.PAKET_URL=[^;]*;/,
-  "window.PAKET_URL='https://numan-ak.github.io/paket/'; /* shared links open the web version */ window.PAKET_APP=1;");
+  "window.PAKET_URL='https://numanak.com/paket/'; /* shared links open the web version */ window.PAKET_APP=1;");
 if (!/PAKET_APP=1/.test(html)) throw new Error('PAKET_URL line not found in index.html');
 html = html.replace(/<script src="game\.js/, '<script src="native.js"></script>\n<script src="game.js');
 writeFileSync(join(out, 'index.html'), html);

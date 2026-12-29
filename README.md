@@ -1,6 +1,6 @@
 # Paket · güvenlik duvarından kaç
 
-**[▶ Tarayıcıda oyna: numan-ak.github.io/paket](https://numan-ak.github.io/paket/)** · telefona uygulama olarak kurulur, çevrimdışı çalışır.
+**[▶ Tarayıcıda oyna: numanak.com/paket](https://numanak.com/paket/)** · telefona uygulama olarak kurulur, çevrimdışı çalışır.
 
 Bir veri paketisin. Kırmızı tarayıcılara değmeden anahtarları topla ve çıkışa ulaş. *The World's Hardest Game*'den esinlenen, sıfırdan yazılmış bir tarayıcı oyunu.
 
@@ -63,4 +63,4 @@ Oynamak için derleme gerekmez; klasörü herhangi bir statik sunucuyla aç (`py
 
 Kod MIT lisanslı (bkz. `LICENSE`). Ses kayıtları [Kenney](https://kenney.nl) paketlerinden alındı ve CC0'dır.
 
-Tasarım ve kod: [Numan AK](https://numan-ak.github.io/)
+Tasarım ve kod: [Numan AK](https://numanak.com/)

@@ -1,12 +1,12 @@
 /* Paket: overlay, rendering, input, menus. Opened with window.Paket.open() */
 (function(){
-var SFXBASE=window.PAKET_URL?'./assets/':(/github\.io$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numan-ak.github.io/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
+var SFXBASE=window.PAKET_URL?'./assets/':(/(github\.io|numanak\.com)$/.test(location.hostname)||/^localhost|^127\./.test(location.hostname)?'/':'https://numanak.com/')+'assets/',LV=PK_LEVELS,PAR=PK_PAR,CELL=40,GW=PK.W*CELL,GH=PK.H*CELL,STEP=1/120;
 var tr=function(){return (window.lang?window.lang():(document.documentElement.lang||'tr'))!=='en';};
 function L2(a,b){return tr()?a:b;}
 /* Turkish capitals: i → İ (String.toUpperCase gives a dotless I) */
 function upTR(t){return (tr()?t.replace(/i/g,'İ'):t).toUpperCase();}
 var DLY=99,DAILY=null;
-/* set by the standalone page (numan-ak.github.io/paket/): the game owns the whole page there */
+/* set by the standalone page (numanak.com/paket/): the game owns the whole page there */
 var STANDALONE_URL=window.PAKET_URL||null;
 /* app-store builds set PAKET_APP and a PaketNative(event,data) hook: haptics, Game Center, native share */
 var APP=!!window.PAKET_APP;function NAT(e,d){try{if(window.PaketNative)window.PaketNative(e,d||{});}catch(x){}}
@@ -698,7 +698,7 @@ function title(){if(UPD){location.reload();return;}leaving();EDIT=null;setTimeou
    +'<div class="pk-tiles">'+tile('select','⌗',L2('Bölümler','Levels'),L2('%'+pct+' tamam',pct+'% done'))+tile('ws','✎',L2('Atölye','Workshop'),L2('Kendi bölümün','Your own levels'),'new')+tile('badges','🏅',L2('Rozetler','Badges'),nBadges()+' / '+BADGES.length)
    +tile('help','?',L2('Nasıl oynanır','How to play'),touch?L2('sürükle ve kaç','drag to move'):L2('ok tuşları · WASD','arrows · WASD'))+tile('opts','⚙',L2('Ayarlar','Settings'),L2('ses, müzik, rahat mod','sound, music, relaxed'))
    +(fsT?(fsOk()?tile('fs','⛶',L2('Tam ekran','Fullscreen'),L2('yatay oyna','play sideways')):tile('fs','⟳',L2('Yatay mod','Landscape'),SV.opt.land?L2('açık','on'):L2('kapalı','off'))):tile('race','⚔',L2('Yarış','Race'),L2('canlı · meydan oku','live · challenge'),'new'))+'</div></div>'
-   +'<p class="pk-cred">'+L2('The World\'s Hardest Game\'den esinlenildi · tasarım ve kod: ','Inspired by The World\'s Hardest Game · design and code by ')+'<a href="https://numan-ak.github.io/" target="_blank" rel="noopener">Numan AK</a> · '+L2('ses kayıtları: Kenney (CC0)','recorded sounds: Kenney (CC0)')+'</p></div>';
+   +'<p class="pk-cred">'+L2('The World\'s Hardest Game\'den esinlenildi · tasarım ve kod: ','Inspired by The World\'s Hardest Game · design and code by ')+'<a href="https://numanak.com/" target="_blank" rel="noopener">Numan AK</a> · '+L2('ses kayıtları: Kenney (CC0)','recorded sounds: Kenney (CC0)')+'</p></div>';
   G=null;show('title');}
 function about(){var s=$('[data-s="fsh"]');
   s.innerHTML='<div class="pk-card"><p class="pk-h"><small>'+L2('HAKKINDA','ABOUT')+'</small>'+L2('Paket nasıl yapıldı','How Paket was made')+'</p><div class="pk-help">'
@@ -706,7 +706,7 @@ function about(){var s=$('[data-s="fsh"]');
    +'<div><b>🎲</b><span>'+L2('Zorluk, tereddüt eden ve fazla kayan bir insan modeliyle yüzlerce kez oynatılarak ölçüldü; bölümler bu sayıya göre sıralandı.','Difficulty was measured by letting a human model that hesitates and overshoots play each level hundreds of times; the order follows that number.')+'</span></div>'
    +'<div><b>☀</b><span>'+L2('Günün paketi tarihten üretilir, aynı çözücüyle doğrulanır; herkes aynı bölümü oynar.','The daily packet is generated from the date and checked by the same solver; everyone gets the same level.')+'</span></div>'
    +'<div><b>✎</b><span>'+L2('Atölyede yaptığın bölüm linkin içinde taşınır; sunucu yok, veri toplanmaz.','A workshop level travels inside its link: no server, no accounts.')+'</span></div></div>'
-   +'<p class="pk-sub pk-legal"><a href="https://numan-ak.github.io/paket/gizlilik.html'+(tr()?'':'#en')+'" target="_blank" rel="noopener">'+L2('Gizlilik','Privacy')+'</a> · <a href="https://numan-ak.github.io/paket/kurallar.html'+(tr()?'':'#en')+'" target="_blank" rel="noopener">'+L2('Kullanım koşulları','Terms of use')+'</a> · <a href="mailto:numanak42@gmail.com">'+L2('Destek','Support')+'</a></p>'
+   +'<p class="pk-sub pk-legal"><a href="https://numanak.com/paket/gizlilik.html'+(tr()?'':'#en')+'" target="_blank" rel="noopener">'+L2('Gizlilik','Privacy')+'</a> · <a href="https://numanak.com/paket/kurallar.html'+(tr()?'':'#en')+'" target="_blank" rel="noopener">'+L2('Kullanım koşulları','Terms of use')+'</a> · <a href="mailto:hello@numanak.com">'+L2('Destek','Support')+'</a></p>'
    +'<div class="pk-acts"><a class="pk-btn" href="https://github.com/numan-ak/paket" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">GitHub</a><button class="pk-btn pri" data-act="title" type="button">← '+L2('Geri','Back')+'</button></div></div>';show('fsh');}
 function select(){leaving();var s=$('[data-s="select"]'),h='';
   var TC=ACT.map(function(a){return 'rgb('+a.c+')';}),tot=0;

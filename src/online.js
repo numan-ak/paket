@@ -16,7 +16,7 @@ var ONL={bus:null,role:null,code:null,me:null,st:null,rooms:{},browse:null,joinT
 
 /* ---- moderation: profanity filter, block (mute) and report. Everything typed by other players
    (chat, nicknames, room names) is filtered on the reader's own device, so a modified client cannot get round it. */
-var BAN_URL='https://numan-ak.github.io/paket/ban.json',REPORT_TO='numanak42@gmail.com',RULES_URL='https://numan-ak.github.io/paket/kurallar.html',PRIV_URL='https://numan-ak.github.io/paket/gizlilik.html';
+var BAN_URL='https://numanak.com/paket/ban.json',REPORT_TO='hello@numanak.com',RULES_URL='https://numanak.com/paket/kurallar.html',PRIV_URL='https://numanak.com/paket/gizlilik.html';
 var BADW=('amk aq amq amina aminako aminakoyim amcik orospu orosbu oruspu oc pic yarak yaram dalyarak gavat kahpe kaltak ibne pezevenk pust yavsak kancik '
  +'siktir siktirgit sikerim sikeyim sikiyim sikik sikis sikim sokarim gotveren gotlek serefsiz '
  +'fuck fck fuk fucker motherfucker shit bitch cunt nigger nigga fag faggot retard whore slut dick cock pussy asshole bastard rape').split(' ');

@@ -83,9 +83,9 @@ Toplam puan 800. Apple'ın sınırı 1000.
 | Alt başlık (30) | Zor ama adil bir kaçış oyunu | A hard but fair escape game |
 | Kategori | Games → Action, ikincil: Games → Puzzle | |
 | Fiyat | Ücretsiz | |
-| Gizlilik politikası | https://numan-ak.github.io/paket/gizlilik.html | https://numan-ak.github.io/paket/gizlilik.html#en |
-| Destek URL'si | https://numan-ak.github.io/paket/kurallar.html | aynı |
-| Pazarlama URL'si | https://numan-ak.github.io/paket/ | aynı |
+| Gizlilik politikası | https://numanak.com/paket/gizlilik.html | https://numanak.com/paket/gizlilik.html#en |
+| Destek URL'si | https://numanak.com/paket/kurallar.html | aynı |
+| Pazarlama URL'si | https://numanak.com/paket/ | aynı |
 | Telif | © 2026 Numan AK | |
 
 **Anahtar kelimeler (100 karakter, virgülle, boşluksuz)**
@@ -157,12 +157,12 @@ Paket is a single-player skill game with an optional online race mode. No login 
 Native features: Game Center leaderboard (paket_stars) and 12 achievements, haptic feedback on deaths/wins/achievements, the iOS share sheet for results and challenge links, full offline play (all game files are bundled in the app).
 
 User-generated content (online race chat, nicknames, room names) complies with guideline 1.2:
-- Players must accept the house rules / terms (zero tolerance for objectionable content) before entering online racing: https://numan-ak.github.io/paket/kurallar.html#en
+- Players must accept the house rules / terms (zero tolerance for objectionable content) before entering online racing: https://numanak.com/paket/kurallar.html#en
 - Offensive words are filtered on every device.
 - Any player can be blocked (⋯ next to the player → Block) and reported (⋯ → Report). Reporting also blocks them.
 - Reports are reviewed within 24 hours; offending devices are added to a ban list the app downloads, which stops them from creating or joining rooms and hides their messages.
 - Chat can be turned off in Settings.
-- Contact: numanak42@gmail.com
+- Contact: hello@numanak.com
 
 To try online racing alone: Race → Create → Open room. A second device can join with the 6-character room code.
 ```
@@ -199,9 +199,9 @@ Her dil için 6 görüntü var, sırasıyla yükle.
 | Tam açıklama | App Store açıklamasıyla aynı. "Game Center" satırını "Rozetler ve başarımlar" yap. | Same as the App Store text. Change the "Game Center" line to "Badges and achievements". |
 | Kategori | Oyun → Aksiyon | |
 | Etiketler | Arcade, Beceri, Bulmaca, Tek oyunculu, Çok oyunculu | |
-| E-posta | numanak42@gmail.com | |
-| Web sitesi | https://numan-ak.github.io/paket/ | |
-| Gizlilik politikası | https://numan-ak.github.io/paket/gizlilik.html | |
+| E-posta | hello@numanak.com | |
+| Web sitesi | https://numanak.com/paket/ | |
+| Gizlilik politikası | https://numanak.com/paket/gizlilik.html | |
 
 **Görseller:**
 - Uygulama ikonu: `store/play-icon-512.png` (512×512)
@@ -251,7 +251,7 @@ Sonraki sürümlerde `android/app/build.gradle` içinde `versionCode`'u 1 artır
 
 ## 5. Bildirimler ve engel listesi
 
-Bir oyuncu 🚩 ile bildirilince `numanak42@gmail.com` adresine e-posta gelir. E-postada oyuncunun cihaz kimliği (12 harf) bulunur.
+Bir oyuncu 🚩 ile bildirilince `hello@numanak.com` adresine e-posta gelir. E-postada oyuncunun cihaz kimliği (12 harf) bulunur.
 
 Kuralı çiğnediyse kimliği `ban.json` dosyasındaki `ids` listesine ekle ve gönder:
 ```json
